@@ -3,6 +3,7 @@ from decimal import Decimal
 
 from fastapi import APIRouter, HTTPException
 from sqlalchemy import delete, func, select
+from sqlalchemy.exc import IntegrityError
 
 from app.deps import SessionDep, get_firm_or_404
 from app.models import AdvanceRate, Case, ConcentrationLimit, Facility, Firm
@@ -15,14 +16,17 @@ router = APIRouter(tags=["write"])
 
 @router.post("/firms", response_model=FirmDetail, status_code=201)
 def create_firm(body: FirmCreate, session: SessionDep):
-    if session.scalar(select(Firm).where(Firm.name == body.name)) is not None:
-        raise HTTPException(
-            status_code=409, detail=f"A firm named {body.name!r} already exists"
-        )
-
     firm = Firm(name=body.name, state=body.state)
     session.add(firm)
-    session.flush()  # assigns firm.id
+    try:
+        # The database enforces unique names, so two simultaneous requests
+        # cannot both succeed.
+        session.flush()  # assigns firm.id
+    except IntegrityError:
+        session.rollback()
+        raise HTTPException(
+            status_code=409, detail=f"A firm named {body.name!r} already exists"
+        ) from None
 
     facility = Facility(
         firm_id=firm.id,

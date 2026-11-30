@@ -1,5 +1,6 @@
 """FastAPI application: the web layer over the engine."""
 from fastapi import FastAPI, Query
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import func, select
 
 from app.analytics import router as analytics_router
@@ -15,6 +16,16 @@ app = FastAPI(
     "over synthetic data.",
     version="0.1.0",
 )
+
+# The React dashboard (Phase 6) will run on a different port than the API.
+# 5173 is the default for the Vite dev server; change it if yours differs.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(analytics_router)
 app.include_router(writes_router)
 app.include_router(cases_router)

@@ -118,11 +118,11 @@ def test_simulation_matches_report(client):
     params = {"mass_tort_correlation": 0.3, "class_action_correlation": 0.2}
     body = client.get(f"/firms/{bravo}/simulation", params=params).json()
     assert body["n_scenarios"] == 10_000
-    assert body["mean"] == pytest.approx(10_526_278, abs=1)
-    assert body["p10"] == pytest.approx(5_805_401, abs=1)
-    assert body["p50"] == pytest.approx(10_857_586, abs=1)
-    assert body["p90"] == pytest.approx(15_030_523, abs=1)
-    assert body["shortfall_probability"] == pytest.approx(0.0025)
+    assert body["mean"] == pytest.approx(10_501_175, abs=1)
+    assert body["p10"] == pytest.approx(5_719_728, abs=1)
+    assert body["p50"] == pytest.approx(10_829_479, abs=1)
+    assert body["p90"] == pytest.approx(15_049_668, abs=1)
+    assert body["shortfall_probability"] == pytest.approx(0.0022)
 
 
 @pytest.mark.parametrize(

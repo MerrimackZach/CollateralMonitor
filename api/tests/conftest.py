@@ -1,4 +1,4 @@
-"""Shared test setup: each API test runs inside a transaction that is rolled back."""
+"""Shared test setup: each test runs inside a transaction that is rolled back."""
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
@@ -9,11 +9,20 @@ from app.main import app
 
 
 @pytest.fixture
-def client():
+def session():
     connection = engine.connect()
-    outer = connection.begin()  # everything below happens inside this transaction
-    session = Session(bind=connection, join_transaction_mode="create_savepoint")
+    outer = connection.begin()  # everything a test does happens inside this
+    db = Session(bind=connection, join_transaction_mode="create_savepoint")
+    try:
+        yield db
+    finally:
+        db.close()
+        outer.rollback()  # undo every change the test made
+        connection.close()
 
+
+@pytest.fixture
+def client(session):
     def override_get_session():
         yield session
 
@@ -23,6 +32,3 @@ def client():
             yield test_client
     finally:
         app.dependency_overrides.clear()
-        session.close()
-        outer.rollback()  # undo every change the test made
-        connection.close()
