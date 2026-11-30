@@ -111,3 +111,75 @@ Nine simulations of 10,000 scenarios (90,000 total) ran in 0.60 seconds, includi
 - Shortfall compares raw simulated value to the balance. The real covenant uses value counted after concentration caps.
 
 **Next:** covenant breach probability (how often coverage falls below 1.5x under simulation), then Phase 5, the API.
+
+---
+
+### Day 4: REST API, integration tests, and Docker (Phase 5)
+
+**Goal:** Put a web API in front of the engine so a dashboard can use it, and prove it returns the same numbers as the analysis scripts.
+
+**Done**
+- **FastAPI app with 14 endpoints** (table below). The analytics endpoints load data with the existing service functions and call the same engine functions as the report scripts, so the API adds no financial logic of its own.
+- **Validation at the door:** request bodies are checked against schemas before anything reaches the database or the engine. Case types and stages must come from a fixed list, states must be two capital letters, money must fit the database columns, `filed_date` cannot be in the future, and outstanding balance cannot exceed the commitment.
+- **Business rules:** a case cannot move backward in stage, a case can only be reached through the firm that owns it, and a firm that still has cases cannot be deleted.
+- **Consistent errors:** 404 for missing records, 409 for conflicts (duplicate firm name, firm with no facility, deleting a firm with cases, stage moving backward), 422 for invalid input.
+- **Auto-generated API docs** (OpenAPI) at `/docs`, with a try-it-out button on every endpoint.
+- **Money as exact decimal strings** (like `"2861249.48"`), so the engine's exact `Decimal` math is not turned into floats at the last step.
+- **CORS** configured for the dashboard's dev server (`localhost:5173`).
+- **API container in Docker Compose:** one command now starts the database and the API. The database has a healthcheck, the API waits for it, and the container applies pending migrations at startup.
+
+| Method | Path | What it does |
+|---|---|---|
+| GET | `/health` | liveness check |
+| GET | `/firms` | list firms |
+| GET | `/firms/{id}` | firm with case count and credit facility |
+| GET | `/firms/{id}/cases` | list cases, with filters and paging |
+| GET | `/firms/{id}/valuation` | projected fees, expected fees, present value, by case type |
+| GET | `/firms/{id}/borrowing-base` | borrowing base, available credit, coverage ratio, breach flag, deficiency |
+| GET | `/firms/{id}/simulation` | Monte Carlo run with scenario count, seed, and correlation settings |
+| POST | `/firms` | create a firm and its facility |
+| PATCH | `/firms/{id}/facility` | update commitment, balance, or minimum coverage |
+| DELETE | `/firms/{id}` | delete a firm that has no cases |
+| POST | `/firms/{id}/cases` | add a case |
+| GET | `/firms/{id}/cases/{case_id}` | fetch one case |
+| PATCH | `/firms/{id}/cases/{case_id}` | update stage, fee, or jurisdiction |
+| DELETE | `/firms/{id}/cases/{case_id}` | delete a case |
+
+**Testing:** 101 tests, all passing (60 new today, 41 from Phases 1-4).
+
+| File | Tests | Covers |
+|---|---|---|
+| `test_api.py` | 41 | every endpoint, validation rules, and API results checked against the report numbers |
+| `test_edges.py` | 14 | firms with no facility, filters and paging, fee ranges, the data generator, the report scripts, re-running the seed |
+| `test_errors.py` | 5 | duplicate names, case load order, CORS |
+| Earlier phases | 41 | valuation, borrowing base, covenants, simulation |
+
+Each API test runs inside a database transaction that is rolled back when the test ends, so tests create and delete firms freely and the seeded demo data is never changed. Line coverage is 97% across `app` and `engine`. Every API and engine module is at 100%. The uncovered lines are the entry points of the command-line scripts and the part of `seed.py` that creates a brand-new firm, which only runs against an empty database.
+
+**Findings**
+- **The API reproduces the analysis scripts.** Valuation, Bravo's borrowing base ($2,861,249.48, coverage 2.67x, deficiency $138,750.52), and the simulation results match the report scripts, and tests now enforce that.
+- **A test caught a reproducibility bug.** The simulation gives each case its own slice of one seeded random stream, so the order cases are read in decides which case gets which draws. That order was never specified. Sorting cases by id changed Bravo's results slightly and left Alpha's and Charlie's identical: at moderate correlation Bravo's mean moved from $10,526,278 to $10,501,175 and its shortfall from 0.25% to 0.22%, and at high correlation its shortfall moved from 1.86% to 1.61%. The Day 3 table has been corrected.
+- **Small probabilities carry sampling noise.** That shift is within the noise of 10,000 scenarios, so a figure like 1.6% should be read as roughly 1.5% to 1.9%.
+- **Coverage is not correctness.** It measures which lines ran. The tests that compare API output against independently produced report numbers gave the most confidence.
+- **Database ids are never reused** after a delete, so scripts and tests must read ids from replies instead of assuming them.
+
+**Design decisions**
+- The API is a thin layer. All financial logic stays in `api/engine/`, which still has no web or database dependencies.
+- Firm creation lets the database's unique constraint decide on duplicate names, instead of checking first and inserting after. Two simultaneous requests cannot both succeed.
+- The API's list of allowed case types and stages is a second copy of the engine's, and a test fails if the two ever differ.
+- Simulation is a GET with query parameters, because it changes no data and the same seed always gives the same answer.
+
+**Known limitations**
+- One credit facility per firm is assumed, and the loaders look firms up by name.
+- There is no authentication. The data is synthetic and the API is for local use.
+- The simulation holds each fee at the case's projected fee, and the correlation settings are illustrative, not estimated from data.
+- The simulation endpoint returns summary statistics only, with no distribution to chart yet.
+- Our own errors return `detail` as text, while FastAPI's automatic 422 errors return it as a list. The dashboard will need to handle both.
+- The test client shows a deprecation warning from a library dependency. Tests pass, and it should be revisited before shipping.
+
+**Next**
+1. Two small additions before the dashboard: covenant breach probability in the simulation (how often coverage would fall below 1.5x, first as a labeled approximation using raw simulated value), and histogram bins in the simulation response so the dashboard can draw the whole distribution.
+2. Phase 6, the React dashboard: scaffold in `/web`, typed API client, portfolio overview, composition and concentration charts, case aging view, simulation distribution chart, covenant alert panel.
+3. Phase 7, the PDF summary and export button.
+4. Phase 8, GitHub Actions CI, README diagram and screenshots, demo, resume bullets.
+5. Stretch phase, the richer transition model.
