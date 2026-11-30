@@ -86,9 +86,9 @@ Litigation portfolio collateral monitoring and valuation platform. This is built
 | Alpha | independent | 7.44 | 3.83 | 7.32 | 10.77 | 0.00% |
 | Alpha | moderate | 7.46 | 3.57 | 7.38 | 10.88 | 0.02% |
 | Alpha | high | 7.45 | 2.94 | 7.46 | 10.96 | 0.05% |
-| Bravo | independent | 10.46 | 5.96 | 10.98 | 14.62 | 0.00% |
-| Bravo | moderate | 10.53 | 5.81 | 10.86 | 15.03 | 0.25% |
-| Bravo | high | 10.54 | 5.43 | 10.90 | 15.52 | 1.86% |
+| Bravo | independent | 10.49 | 6.00 | 11.05 | 14.60 | 0.00% |
+| Bravo | moderate | 10.50 | 5.72 | 10.83 | 15.05 | 0.22% |
+| Bravo | high | 10.52 | 5.35 | 10.85 | 15.59 | 1.61% |
 | Charlie | independent | 32.06 | 23.25 | 32.01 | 40.08 | 0.00% |
 | Charlie | moderate | 32.02 | 21.64 | 32.30 | 41.35 | 0.00% |
 | Charlie | high | 32.04 | 19.89 | 32.63 | 42.27 | 0.00% |
@@ -96,10 +96,10 @@ Litigation portfolio collateral monitoring and valuation platform. This is built
 Nine simulations of 10,000 scenarios (90,000 total) ran in 0.60 seconds, including database loads.
 
 **Findings**
-- Simulated means stay within about 1.5% of the Phase 2 values in every run. They sit slightly above because random timelines are discounted one by one, and averaging those discounts gives a bit more than discounting the average timeline.
-- Correlation changes the spread, not the average. Going from independent to high, P10 falls 23% for Alpha, 9% for Bravo, and 14% for Charlie, while P90 rises.
+- Simulated means stay within 1.3% of the Phase 2 values in every run. They sit slightly above because random timelines are discounted one by one, and averaging those discounts gives a bit more than discounting the average timeline.
+- Correlation changes the spread, not the average. Going from independent to high, P10 falls 23% for Alpha, 11% for Bravo, and 14% for Charlie, while P90 rises.
 - Case count is a poor measure of diversification. Class actions are 68% of Alpha's present value, 43% of Bravo's (from just 2 cases), and 50% of Charlie's (spread over 8 cases). Bravo has about 290 cases, yet its spread is nearly as wide as Alpha's.
-- Only Bravo shows a meaningful shortfall: 0.25% at moderate correlation and 1.86% at high. It combines a high balance relative to its collateral with a wide spread. Charlie borrows a similar share but has the tightest spread, so it never falls short.
+- Only Bravo shows a meaningful shortfall: 0.22% at moderate correlation and 1.61% at high. It combines a high balance relative to its collateral with a wide spread. Charlie borrows a similar share but has the tightest spread, so it never falls short.
 
 **Design decisions**
 - Simulation code lives in `api/engine/` with no database or web dependencies, like the rest of the engine.
