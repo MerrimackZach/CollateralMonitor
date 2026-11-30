@@ -1,0 +1,64 @@
+"""FastAPI application: the web layer over the engine."""
+from fastapi import FastAPI, Query
+from sqlalchemy import func, select
+
+from app.analytics import router as analytics_router
+from app.deps import SessionDep, get_firm_or_404
+from app.models import Case, Facility, Firm
+from app.schemas import CaseOut, FacilityOut, FirmDetail, FirmOut
+
+app = FastAPI(
+    title="Litigation Portfolio Collateral Monitor",
+    description="Valuation, borrowing base, covenant and simulation endpoints "
+    "over synthetic data.",
+    version="0.1.0",
+)
+app.include_router(analytics_router)
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.get("/firms", response_model=list[FirmOut])
+def list_firms(session: SessionDep):
+    return session.scalars(select(Firm).order_by(Firm.name)).all()
+
+
+@app.get("/firms/{firm_id}", response_model=FirmDetail)
+def get_firm(firm_id: int, session: SessionDep):
+    firm = get_firm_or_404(session, firm_id)
+    case_count = session.scalar(
+        select(func.count()).select_from(Case).where(Case.firm_id == firm_id)
+    )
+    facility = session.scalar(select(Facility).where(Facility.firm_id == firm_id))
+    return FirmDetail(
+        id=firm.id,
+        name=firm.name,
+        state=firm.state,
+        case_count=case_count,
+        facility=FacilityOut.model_validate(facility) if facility else None,
+    )
+
+
+@app.get("/firms/{firm_id}/cases", response_model=list[CaseOut])
+def list_cases(
+    firm_id: int,
+    session: SessionDep,
+    case_type: str | None = None,
+    stage: str | None = None,
+    jurisdiction: str | None = None,
+    limit: int = Query(50, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+):
+    get_firm_or_404(session, firm_id)
+    query = select(Case).where(Case.firm_id == firm_id)
+    if case_type:
+        query = query.where(Case.case_type == case_type)
+    if stage:
+        query = query.where(Case.stage == stage)
+    if jurisdiction:
+        query = query.where(Case.jurisdiction == jurisdiction)
+    query = query.order_by(Case.id).limit(limit).offset(offset)
+    return session.scalars(query).all()
