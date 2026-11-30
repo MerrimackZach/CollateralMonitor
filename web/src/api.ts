@@ -1,0 +1,38 @@
+import type { BorrowingBase, Firm, FirmDetail, Valuation } from "./types";
+
+const BASE_URL: string =
+  import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
+
+// The API reports errors two ways: a plain message, or (for invalid input)
+// a list of problems. This turns either into one readable string.
+function describeError(status: number, body: unknown): string {
+  const detail = (body as { detail?: unknown } | null)?.detail;
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) {
+    return detail
+      .map((d: { msg?: string }) => d.msg ?? "invalid input")
+      .join("; ");
+  }
+  return `Request failed with status ${status}`;
+}
+
+async function get<T>(path: string): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(`${BASE_URL}${path}`);
+  } catch {
+    throw new Error(`Could not reach the API at ${BASE_URL}. Is it running?`);
+  }
+  if (!response.ok) {
+    const body: unknown = await response.json().catch(() => null);
+    throw new Error(describeError(response.status, body));
+  }
+  return (await response.json()) as T;
+}
+
+export const listFirms = () => get<Firm[]>("/firms");
+export const getFirm = (id: number) => get<FirmDetail>(`/firms/${id}`);
+export const getValuation = (id: number) =>
+  get<Valuation>(`/firms/${id}/valuation`);
+export const getBorrowingBase = (id: number) =>
+  get<BorrowingBase>(`/firms/${id}/borrowing-base`);
