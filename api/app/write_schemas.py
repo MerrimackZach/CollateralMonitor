@@ -1,13 +1,36 @@
 """Request bodies for the write endpoints, with their validation rules."""
+from datetime import date
 from decimal import Decimal
-from typing import Annotated
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    field_validator,
+    model_validator,
+)
 
 # Matches the database columns: Numeric(14, 2) holds 12 digits and 2 decimals.
 Money = Annotated[Decimal, Field(ge=0, max_digits=14, decimal_places=2)]
 PositiveMoney = Annotated[Decimal, Field(gt=0, max_digits=14, decimal_places=2)]
 CoverageRatio = Annotated[Decimal, Field(ge=1, le=10, max_digits=5, decimal_places=2)]
+
+# Keep these in step with engine/transition.py (a test will check this).
+CaseType = Literal["mass_tort", "class_action", "pi"]
+Stage = Literal["filed", "discovery", "settlement_talks"]
+STAGE_ORDER = {"filed": 0, "discovery": 1, "settlement_talks": 2}
+
+Jurisdiction = Annotated[str, Field(pattern=r"^[A-Z]{2}$")]  # like NY
+
+
+def _reject_nulls_and_empty(model: BaseModel) -> None:
+    """For PATCH bodies: something must be sent, and nothing may be null."""
+    if not model.model_fields_set:
+        raise ValueError("send at least one field to change")
+    for name in model.model_fields_set:
+        if getattr(model, name) is None:
+            raise ValueError(f"{name} cannot be null")
 
 
 class FirmCreate(BaseModel):
@@ -35,8 +58,36 @@ class FacilityUpdate(BaseModel):
     min_coverage_ratio: CoverageRatio | None = None
 
     @model_validator(mode="after")
-    def no_nulls(self):
-        for name in self.model_fields_set:
-            if getattr(self, name) is None:
-                raise ValueError(f"{name} cannot be null")
+    def check_fields(self):
+        _reject_nulls_and_empty(self)
+        return self
+
+
+class CaseCreate(BaseModel):
+    """A new case for a firm."""
+
+    case_type: CaseType
+    stage: Stage
+    filed_date: date
+    projected_fee: PositiveMoney
+    jurisdiction: Jurisdiction
+
+    @field_validator("filed_date")
+    @classmethod
+    def not_in_the_future(cls, value: date) -> date:
+        if value > date.today():
+            raise ValueError("filed_date cannot be in the future")
+        return value
+
+
+class CaseUpdate(BaseModel):
+    """Send only the fields you want to change."""
+
+    stage: Stage | None = None
+    projected_fee: PositiveMoney | None = None
+    jurisdiction: Jurisdiction | None = None
+
+    @model_validator(mode="after")
+    def check_fields(self):
+        _reject_nulls_and_empty(self)
         return self
