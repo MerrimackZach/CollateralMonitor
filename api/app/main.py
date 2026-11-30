@@ -6,6 +6,7 @@ from app.analytics import router as analytics_router
 from app.deps import SessionDep, get_firm_or_404
 from app.models import Case, Facility, Firm
 from app.schemas import CaseOut, FacilityOut, FirmDetail, FirmOut
+from app.writes import router as writes_router
 
 app = FastAPI(
     title="Litigation Portfolio Collateral Monitor",
@@ -14,6 +15,7 @@ app = FastAPI(
     version="0.1.0",
 )
 app.include_router(analytics_router)
+app.include_router(writes_router)
 
 
 @app.get("/health")
