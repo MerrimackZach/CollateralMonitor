@@ -1,4 +1,10 @@
-import type { BorrowingBase, Firm, FirmDetail, Valuation } from "./types";
+import type {
+  BorrowingBase,
+  ConcentrationReport,
+  Firm,
+  FirmDetail,
+  Valuation,
+} from "./types";
 
 const BASE_URL: string =
   import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
@@ -36,3 +42,5 @@ export const getValuation = (id: number) =>
   get<Valuation>(`/firms/${id}/valuation`);
 export const getBorrowingBase = (id: number) =>
   get<BorrowingBase>(`/firms/${id}/borrowing-base`);
+export const getConcentration = (id: number) =>
+  get<ConcentrationReport>(`/firms/${id}/concentration`);

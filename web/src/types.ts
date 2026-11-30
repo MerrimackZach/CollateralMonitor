@@ -59,3 +59,27 @@ export interface BorrowingBase {
   borrowing_base_deficiency: string;
   by_type: TypeBorrowing[];
 }
+
+export interface GroupShare {
+  name: string;
+  case_count: number;
+  present_value: string;
+  share: number; // fraction of the firm's total, 0 to 1
+}
+
+export interface TopCase {
+  rank: number;
+  case_type: string;
+  stage: string;
+  jurisdiction: string;
+  present_value: string;
+  share: number;
+}
+
+export interface ConcentrationReport {
+  firm_id: number;
+  total_present_value: string;
+  by_jurisdiction: GroupShare[];
+  by_case_type: GroupShare[];
+  top_cases: TopCase[];
+}
