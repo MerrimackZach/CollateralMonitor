@@ -3,6 +3,7 @@ from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import func, select
 
+from app.aging import router as aging_router
 from app.analytics import router as analytics_router
 from app.cases import router as cases_router
 from app.concentration import router as concentration_router
@@ -29,6 +30,7 @@ app.add_middleware(
 
 app.include_router(analytics_router)
 app.include_router(concentration_router)
+app.include_router(aging_router)
 app.include_router(writes_router)
 app.include_router(cases_router)
 
