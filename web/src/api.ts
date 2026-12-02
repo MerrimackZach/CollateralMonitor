@@ -1,4 +1,5 @@
 import type {
+  AgingReport,
   BorrowingBase,
   ConcentrationReport,
   Firm,
@@ -44,3 +45,4 @@ export const getBorrowingBase = (id: number) =>
   get<BorrowingBase>(`/firms/${id}/borrowing-base`);
 export const getConcentration = (id: number) =>
   get<ConcentrationReport>(`/firms/${id}/concentration`);
+export const getAging = (id: number) => get<AgingReport>(`/firms/${id}/aging`);

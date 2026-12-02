@@ -1,5 +1,6 @@
 import { getFirm } from "../api";
 import { useFirmData } from "../useFirmData";
+import { Aging } from "./Aging";
 import { Concentration } from "./Concentration";
 import { Overview } from "./Overview";
 
@@ -17,6 +18,7 @@ export function FirmPanel({ firmId }: { firmId: number }) {
       <p className="subtitle">{data.case_count} cases</p>
       <Overview firmId={firmId} />
       <Concentration firmId={firmId} />
+      <Aging firmId={firmId} />
     </>
   );
 }

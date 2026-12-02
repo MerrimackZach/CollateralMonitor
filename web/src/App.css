@@ -141,3 +141,48 @@ select {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+.aging-row {
+  grid-template-columns: 110px 1fr 190px;
+}
+
+.stack {
+  display: flex;
+}
+
+.seg {
+  height: 100%;
+}
+
+.seg.filed {
+  background: #93c5fd;
+}
+
+.seg.discovery {
+  background: #3b82f6;
+}
+
+.seg.settlement_talks {
+  background: #1e3a8a;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}

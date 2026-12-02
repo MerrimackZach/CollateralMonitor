@@ -83,3 +83,30 @@ export interface ConcentrationReport {
   by_case_type: GroupShare[];
   top_cases: TopCase[];
 }
+
+export interface AgingBucket {
+  label: string;
+  min_years: number;
+  max_years: number | null;
+  case_count: number;
+  present_value: string;
+  by_stage: Record<string, number>;
+}
+
+export interface OldCase {
+  rank: number;
+  case_type: string;
+  stage: string;
+  jurisdiction: string;
+  filed_date: string;
+  age_years: number;
+  present_value: string;
+}
+
+export interface AgingReport {
+  firm_id: number;
+  as_of: string;
+  case_count: number;
+  buckets: AgingBucket[];
+  oldest_cases: OldCase[];
+}
