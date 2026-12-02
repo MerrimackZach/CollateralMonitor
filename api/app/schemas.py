@@ -98,3 +98,10 @@ class SimulationOut(BaseModel):
     p90: float
     outstanding_balance: float
     shortfall_probability: float
+    min_coverage_ratio: float
+    # Value below which the coverage covenant is breached. The breach
+    # probability uses raw simulated value, so it is a lower bound.
+    covenant_line: float
+    covenant_breach_probability: float
+    bin_edges: list[float]  # one more edge than there are bins
+    bin_counts: list[int]

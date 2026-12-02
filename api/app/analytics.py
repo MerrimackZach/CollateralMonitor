@@ -134,6 +134,7 @@ def run_simulation(
         "class_action": class_action_correlation,
         "pi": pi_correlation,
     }
+    min_ratio = float(terms.min_coverage_ratio)
     result = simulate_portfolio(
         build_sim_cases(cases, MODEL),
         scenarios,
@@ -141,6 +142,7 @@ def run_simulation(
         float(DEFAULT_DISCOUNT_RATE),
         float(terms.outstanding),
         correlations=correlations,
+        min_coverage_ratio=min_ratio,
     )
 
     return SimulationOut(
@@ -155,4 +157,9 @@ def run_simulation(
         p90=result.p90,
         outstanding_balance=result.outstanding_balance,
         shortfall_probability=result.shortfall_probability,
+        min_coverage_ratio=min_ratio,
+        covenant_line=result.covenant_line,
+        covenant_breach_probability=result.covenant_breach_probability,
+        bin_edges=list(result.bin_edges),
+        bin_counts=list(result.bin_counts),
     )

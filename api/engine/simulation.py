@@ -22,6 +22,7 @@ class SimCase:
 
 
 DURATION_SIGMA = 0.5  # how spread out resolution times are
+DEFAULT_BINS = 30  # histogram bins for the distribution chart
 
 
 def _win_cutoff(win_prob: float) -> float:
@@ -77,6 +78,10 @@ class SimulationResult:
     p90: float
     outstanding_balance: float
     shortfall_probability: float
+    covenant_line: float  # value below which the coverage covenant is breached
+    covenant_breach_probability: float
+    bin_edges: tuple[float, ...]  # one more edge than there are bins
+    bin_counts: tuple[int, ...]  # scenarios falling in each bin
 
 
 def simulate_portfolio(
@@ -86,8 +91,16 @@ def simulate_portfolio(
     annual_discount_rate: float,
     outstanding_balance: float,
     correlations: dict[str, float] | None = None,
+    min_coverage_ratio: float = 0.0,
+    n_bins: int = DEFAULT_BINS,
 ) -> SimulationResult:
-    """correlations maps a group name to its rho (0 to 1). Missing groups get 0."""
+    """correlations maps a group name to its rho (0 to 1). Missing groups get 0.
+
+    The covenant line is min_coverage_ratio times the outstanding balance. It
+    is compared with raw simulated value, so the breach probability is a lower
+    bound: the real covenant counts value after concentration caps, which is
+    never more than raw value.
+    """
     correlations = correlations or {}
     for group, rho in correlations.items():
         if not 0.0 <= rho <= 1.0:
@@ -112,6 +125,11 @@ def simulate_portfolio(
     p10, p50, p90 = np.percentile(totals, [10, 50, 90])
     shortfall = float((totals < outstanding_balance).mean())
 
+    covenant_line = min_coverage_ratio * outstanding_balance
+    breach = float((totals < covenant_line).mean()) if covenant_line > 0 else 0.0
+
+    counts, edges = np.histogram(totals, bins=n_bins)
+
     return SimulationResult(
         n_scenarios=n_scenarios,
         seed=seed,
@@ -121,6 +139,10 @@ def simulate_portfolio(
         p90=float(p90),
         outstanding_balance=outstanding_balance,
         shortfall_probability=shortfall,
+        covenant_line=covenant_line,
+        covenant_breach_probability=breach,
+        bin_edges=tuple(float(e) for e in edges),
+        bin_counts=tuple(int(c) for c in counts),
     )
 
 
