@@ -183,3 +183,57 @@ Each API test runs inside a database transaction that is rolled back when the te
 3. Phase 7, the PDF summary and export button.
 4. Phase 8, GitHub Actions CI, README diagram and screenshots, demo, resume bullets.
 5. Stretch phase, the richer transition model.
+
+----------------------------------------------------
+
+### Day 5: Dashboard foundation, concentration and aging views, covenant breach probability (Phase 6, part 1)
+
+**Goal:** Start the React dashboard on top of the API, and add the API pieces the dashboard panels need.
+
+**Done**
+- **Dashboard foundation:** React and TypeScript on Vite, with ESLint. TypeScript types mirror the API's replies, and money stays an exact decimal string until the moment it is displayed. One small API client turns both of the API's error shapes (a plain message and a list of validation problems) into a readable message. A shared data-loading hook handles loading, errors, and replies that arrive late for a firm the user has already left.
+- **Portfolio overview:** five cards (present value, borrowing base, outstanding balance, available credit, coverage ratio) and two status badges. The badges show the two covenant tests separately, because a firm can pass one and fail the other. Badges use symbols as well as color.
+- **Concentration endpoint and charts:** `GET /firms/{id}/concentration` returns each jurisdiction's and case type's share of present value plus the five largest cases. The dashboard draws bars with the lending caps marked (10% single case, 60% case type, 25% jurisdiction) and flags anything above its cap.
+- **Case aging endpoint and view:** `GET /firms/{id}/aging` sorts cases into age buckets (years since filing), splits each bucket by stage, and lists the five oldest cases. The age is measured to an as-of date that defaults to today and can be pinned for tests. The dashboard shows stacked bars, darker as a case gets further along, and a table.
+- **Covenant breach probability and histogram:** the simulation response now includes how often simulated collateral falls below the covenant line (minimum coverage ratio times the balance), plus 30 histogram bins for the distribution chart. No new random numbers are drawn, so every earlier simulation result is unchanged.
+
+| Method | Path | What it does |
+|---|---|---|
+| GET | `/firms/{id}/concentration` | shares by jurisdiction and case type, plus the five largest cases |
+| GET | `/firms/{id}/aging` | cases by years since filing and stage, plus the five oldest |
+
+The simulation endpoint gained `covenant_line`, `covenant_breach_probability`, `bin_edges` and `bin_counts`.
+
+**Testing:** 122 tests, all passing (21 new today, 101 from earlier phases).
+
+| File | Tests | Covers |
+|---|---|---|
+| `test_concentration.py` | 6 | shares add up to the total, agree with the valuation endpoint, ordering, empty firm |
+| `test_aging.py` | 8 | bucket counts against an independent count, every dollar counted once, extreme dates, empty firm, bad input |
+| `test_simulation_extras.py` | 7 | histogram accounts for every scenario, breach is at least shortfall, a line set at the median breaches half the time, same seed gives the same result |
+| Earlier phases | 101 | valuation, borrowing base, covenants, simulation, API, edge cases, errors |
+
+The test that pins Bravo's exact simulation numbers kept passing after the breach and histogram change, which is the evidence that the new code did not disturb the random draws. Line coverage was last measured at 97% on Day 4 and has not been re-measured since.
+
+**Findings**
+- **Alpha is over all three caps at once.** Class actions are 67.7% of its value (cap 60%), California is 47.9% and New York 30.3% (cap 25%), and its three largest cases are 26.8%, 26.6% and 14.3% (cap 10%).
+- **The concentration charts overlap.** Two class actions make up about 86% of California's value, and one makes up about 88% of New York's. The three caps are mostly trimming the same dollars, so the charts must not be added together.
+- **Aging data checks out.** Alpha's five buckets hold 26, 20, 17, 10 and 0 cases (73 in total), and their present values add up to Alpha's exact total of $7,397,850.35.
+- **Breach comes before shortfall.** For Bravo at high correlation, simulated collateral falls below the loan balance in 1.61% of scenarios but below the 1.5x covenant line ($4.5 million) in 6.49%. Both figures carry sampling noise of a few tenths of a point at 10,000 scenarios.
+- **The synthetic data ties stage to age perfectly.** Everything under a year old is at "filed", everything from one to two years is in discovery, and so on, so the aging view's main warning sign (old cases stuck at an early stage) cannot appear in this data. That is a limit of the generator, not the code.
+
+**Design decisions**
+- The server does the calculating and the dashboard only displays, so the dashboard has no financial logic of its own.
+- Concentration and aging bars are plain CSS, with no chart library yet.
+- The API container has to be rebuilt after any API code change (`docker compose up -d --build`), because the container does not reload code automatically.
+
+**Known limitations**
+- The 10%, 60% and 25% cap lines are hard-coded in the dashboard. The real limits live in a database table that no endpoint exposes yet.
+- The breach probability compares raw simulated value to the covenant line. The real covenant counts value after the concentration caps, which is never more than raw value, so the figure is a lower bound.
+- Age is measured from the filing date, not from when a case reached its current stage, because the database does not store that.
+
+**Next**
+1. Simulation distribution chart: the histogram with the loan balance and covenant line marked, P10/P50/P90 labels, and a toggle between independent, moderate and high correlation.
+2. Covenant alert panel, labeling the breach probability as a lower bound.
+3. Phase 7, the PDF summary and export button, then Phase 8: CI, README diagram and screenshots, demo.
+4. After the build: the post-build testing plan (two tracks: model and public-data testing, and verification and hardening), then the stretch phase.
