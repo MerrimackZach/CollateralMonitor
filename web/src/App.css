@@ -186,3 +186,67 @@ select {
   height: 12px;
   border-radius: 2px;
 }
+
+.toggle {
+  display: inline-flex;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 4px 0 8px;
+}
+
+.toggle-btn {
+  font: inherit;
+  padding: 4px 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.toggle-btn.active {
+  background: #2563eb;
+  color: #fff;
+}
+
+.hist {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.hist-bar {
+  fill: #3b82f6;
+}
+
+.hist-bar.below {
+  fill: #dc2626;
+}
+
+.hist-axis {
+  stroke: currentColor;
+  opacity: 0.5;
+}
+
+.hist-label {
+  font-size: 12px;
+  fill: currentColor;
+}
+
+.hist-line-balance {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.hist-line-covenant {
+  stroke: #dc2626;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.hist-line-pct {
+  stroke: currentColor;
+  opacity: 0.45;
+  stroke-dasharray: 3 3;
+}

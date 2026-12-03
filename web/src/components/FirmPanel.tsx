@@ -3,6 +3,7 @@ import { useFirmData } from "../useFirmData";
 import { Aging } from "./Aging";
 import { Concentration } from "./Concentration";
 import { Overview } from "./Overview";
+import { Simulation } from "./Simulation";
 
 export function FirmPanel({ firmId }: { firmId: number }) {
   const { data, error, loading } = useFirmData(getFirm, firmId);
@@ -17,6 +18,7 @@ export function FirmPanel({ firmId }: { firmId: number }) {
       </h2>
       <p className="subtitle">{data.case_count} cases</p>
       <Overview firmId={firmId} />
+      <Simulation firmId={firmId} />
       <Concentration firmId={firmId} />
       <Aging firmId={firmId} />
     </>

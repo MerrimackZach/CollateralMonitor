@@ -110,3 +110,22 @@ export interface AgingReport {
   buckets: AgingBucket[];
   oldest_cases: OldCase[];
 }
+
+export interface SimulationRun {
+  firm_id: number;
+  phase2_present_value: string;
+  n_scenarios: number;
+  seed: number;
+  correlations: Record<string, number>;
+  mean: number;
+  p10: number;
+  p50: number;
+  p90: number;
+  outstanding_balance: number;
+  shortfall_probability: number;
+  min_coverage_ratio: number;
+  covenant_line: number;
+  covenant_breach_probability: number;
+  bin_edges: number[]; // one more edge than there are bins
+  bin_counts: number[];
+}

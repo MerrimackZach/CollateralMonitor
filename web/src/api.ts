@@ -4,6 +4,7 @@ import type {
   ConcentrationReport,
   Firm,
   FirmDetail,
+  SimulationRun,
   Valuation,
 } from "./types";
 
@@ -46,3 +47,13 @@ export const getBorrowingBase = (id: number) =>
 export const getConcentration = (id: number) =>
   get<ConcentrationReport>(`/firms/${id}/concentration`);
 export const getAging = (id: number) => get<AgingReport>(`/firms/${id}/aging`);
+
+// params are the correlation settings, such as { mass_tort_correlation: 0.3 }.
+export const getSimulation = (id: number, params: Record<string, number>) => {
+  const query = new URLSearchParams(
+    Object.entries(params).map(([key, value]) => [key, String(value)]),
+  ).toString();
+  return get<SimulationRun>(
+    `/firms/${id}/simulation${query ? `?${query}` : ""}`,
+  );
+};

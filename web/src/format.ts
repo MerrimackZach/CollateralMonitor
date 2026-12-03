@@ -4,9 +4,25 @@ const dollars = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
 });
 
+const compact = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
+export function formatDollars(value: number): string {
+  return dollars.format(value);
+}
+
 // Display only: the exact decimal string becomes a rounded number here.
 export function formatMoney(value: string): string {
   return dollars.format(Number(value));
+}
+
+// Short form for chart axes, like $4.5M.
+export function formatCompact(value: number): string {
+  return compact.format(value);
 }
 
 export function formatRatio(value: string | null): string {
