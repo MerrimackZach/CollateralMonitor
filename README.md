@@ -237,3 +237,95 @@ The test that pins Bravo's exact simulation numbers kept passing after the breac
 2. Covenant alert panel, labeling the breach probability as a lower bound.
 3. Phase 7, the PDF summary and export button, then Phase 8: CI, README diagram and screenshots, demo.
 4. After the build: the post-build testing plan (two tracks: model and public-data testing, and verification and hardening), then the stretch phase.
+
+------------------------------------
+
+### Day 6: Finished dashboard (Phase 6) and how to read it
+
+**Goal:** Finish the dashboard, then explain every number on it and how the numbers connect.
+
+**Done**
+- **Simulation panel, redesigned for readability.** A plain-language headline ("Out of 100 simulated futures, about X end below the covenant line and about Y end below the loan balance"), a three-color outcome bar, range bars comparing the three correlation settings, and two collapsible sections: the full histogram (now with y-axis numbers) and a table of statistics. All three settings load together, so the toggle is instant.
+- **Covenant alert panel.** A banner showing the worst status (✓ met, ! warning, ✕ action needed) over four checks: coverage covenant, cushion before a breach, borrowing base, and simulated breach risk. Each check explains itself in a sentence. The two badges that used to sit in the overview were removed because this panel replaces them.
+- **Phase 6 is complete:** overview, composition and concentration charts, case aging, simulation distribution, covenant alerts.
+
+**Testing:** the API suite is unchanged at 122 passing tests. The dashboard has no automated tests yet. It is checked with the TypeScript build, ESLint, and by comparing displayed numbers to the API and the report scripts.
+
+## How to read the dashboard
+
+The dashboard does no financial calculating. Every number comes from the API, which calls the engine.
+
+```text
+cases (synthetic)
+  -> valuation:      fee x chance of winning, discounted for time      = present value
+  -> concentration caps: limit how much one case, type or state counts = counted value
+  -> advance rates:  lend only a slice of counted value                = borrowing base
+  -> covenant tests: compare the loan to counted value and to the base
+  -> simulation:     replay the future 10,000 times with random wins and timing
+  -> dashboard panels
+```
+
+Panels and the endpoints that feed them:
+
+| Panel | Endpoint(s) |
+|---|---|
+| Firm selector and header | `/firms`, `/firms/{id}` |
+| Covenant status | `/borrowing-base`, `/simulation` (moderate correlation) |
+| Overview | `/borrowing-base` |
+| Simulated risk | `/simulation`, three runs |
+| Composition and concentration | `/concentration` |
+| Case aging | `/aging` |
+
+### One case, by hand
+
+A $40,000 mass tort in discovery has a 65% assumed chance of recovery and about 3.5 years to go. Expected value is $40,000 x 0.65 = $26,000. Discounted at 12% for 3.5 years, it is worth $26,000 / 1.12^3.5, about $17,487 today. The probabilities, durations and the 12% rate are illustrative placeholders, not measured values.
+
+### The three firms
+
+| Firm | Present value | Borrowing base | Outstanding | Available credit | Coverage | Over-advanced |
+|---|---|---|---|---|---|---|
+| Alpha | $7.40M | $1.72M | $1.5M | $225k | 2.99x | no |
+| Bravo | $10.38M | $2.86M | $3.0M | $0 | 2.67x | yes, $138,751 |
+| Charlie | $31.85M | $11.50M | $8.0M | $3.50M | 3.64x | no |
+
+### Bravo, step by step
+
+1. **Value.** Projected fees of $23.5M shrink to expected fees of $14.25M after weighting by win probabilities, and to **$10.38M present value** after discounting.
+2. **Caps.** Two class actions are about 43% of Bravo's value, so the 10% single-case cap trims each of them to 10% of the firm's total ($1,038,233 each). That excludes **$2.37M**, leaving **$8.02M counted value**.
+3. **Advance rates.** The lender counts only a slice of each case type: class actions 35%, mass torts 30%, PI 45%. Applied to counted value, that gives a **$2.86M borrowing base**.
+4. **Available credit.** The borrowing base, limited by the $5.0M commitment, minus the $3.0M balance, never below zero. Bravo's base is below its balance, so available credit is **$0**.
+5. **Coverage covenant.** Counted value divided by the balance: $8.02M / $3.0M = **2.67x**, against a 1.5x minimum. It passes.
+6. **Borrowing base test.** The balance of $3.0M is **$138,751 over** the $2.86M base. It fails.
+
+The two tests give different answers because they ask different questions. Coverage asks whether the collateral is thick enough overall, and the borrowing base asks whether the firm borrowed more than the lending rules allow, after the advance rates cut the lendable amount to a slice of value. A firm can be well covered and still over-advanced.
+
+7. **Cushion.** Counted value minus the covenant line ($1.5 x $3.0M = $4.5M) is about **$3.5M**, or **43.9%** of counted collateral that could disappear before coverage breaks.
+8. **Simulation.** The 10,000 futures at high correlation put the typical (P50) portfolio at $10.85M, a bad-but-plausible (P10) outcome at $5.35M, and a good (P90) outcome at $15.59M. Reading the outcome bar: 1.61% of futures end below the loan balance, 6.49% end below the $4.5M covenant line, and so about 93.5% stay above it. The covenant figure counts raw simulated value, not value after caps, so the true figure is higher.
+
+### What the simulation settings do
+
+| Bravo | P10 | P50 | P90 | Shortfall |
+|---|---|---|---|---|
+| Independent | $6.00M | $11.05M | $14.60M | none in 10,000 |
+| Moderate | $5.72M | $10.83M | $15.05M | 0.22% |
+| High | $5.35M | $10.85M | $15.59M | 1.61% |
+
+The averages barely move (about $10.49M to $10.52M), but the spread widens, which is the whole point of the correlation setting: cases of the same type tend to win or lose together, so bad outcomes cluster.
+
+### The other panels
+
+- **Concentration.** Alpha is over all three caps at once: class actions are 67.7% of its value (cap 60%), California is 47.9% and New York 30.3% (cap 25%), and its three largest cases are 26.8%, 26.6% and 14.3% (cap 10%). The three charts overlap, because two class actions make up most of California's value and one makes up most of New York's, so shares from different charts must not be added together.
+- **Aging.** Alpha's 73 cases fall into age buckets of 26, 20, 17, 10 and 0 cases (as of December 1, 2026), and the dollars add up to its exact present value. Age is measured from the filing date, and the buckets move as time passes because the dashboard measures to today.
+
+**Known limitations**
+- The 10%, 60% and 25% cap lines in the dashboard are hard-coded. The real limits live in a database table that no endpoint exposes yet.
+- The covenant breach probability ignores the concentration caps, so it is a lower bound.
+- The warning thresholds (under 15% cushion, or 5% simulated breach risk) are dashboard choices, not lender rules.
+- The synthetic data ties stage to age perfectly, so the aging view's main warning sign (old cases stuck at an early stage) cannot appear in it.
+- The 12% discount rate, the win probabilities and the durations are placeholders. Small probabilities carry sampling noise of a few tenths of a point.
+- Screenshots have not been added yet.
+
+**Next**
+1. Phase 7: PDF summary and export button.
+2. Phase 8: CI, README diagram and screenshots, demo. Retake the screenshots then, since the dashboard changed today.
+3. After the build: the post-build testing plan, then the stretch phase.
