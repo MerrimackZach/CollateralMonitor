@@ -2,7 +2,6 @@ import { getBorrowingBase } from "../api";
 import { formatMoney, formatRatio } from "../format";
 import { useFirmData } from "../useFirmData";
 import { StatCard } from "./StatCard";
-import { StatusBadge } from "./StatusBadge";
 
 export function Overview({ firmId }: { firmId: number }) {
   const { data, error, loading } = useFirmData(getBorrowingBase, firmId);
@@ -12,29 +11,9 @@ export function Overview({ firmId }: { firmId: number }) {
   }
   if (loading || data === null) return <p>Loading…</p>;
 
-  const overAdvanced = Number(data.borrowing_base_deficiency) > 0;
-
   return (
     <section>
       <h3>Overview</h3>
-      <div className="badges">
-        <StatusBadge
-          ok={!data.coverage_breached}
-          label={
-            data.coverage_breached
-              ? "Coverage covenant breached"
-              : "Coverage covenant met"
-          }
-        />
-        <StatusBadge
-          ok={!overAdvanced}
-          label={
-            overAdvanced
-              ? `Over-advanced by ${formatMoney(data.borrowing_base_deficiency)}`
-              : "Within borrowing base"
-          }
-        />
-      </div>
       <div className="cards">
         <StatCard
           label="Present value"

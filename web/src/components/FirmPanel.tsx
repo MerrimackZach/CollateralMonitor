@@ -2,6 +2,7 @@ import { getFirm } from "../api";
 import { useFirmData } from "../useFirmData";
 import { Aging } from "./Aging";
 import { Concentration } from "./Concentration";
+import { CovenantAlerts } from "./CovenantAlerts";
 import { Overview } from "./Overview";
 import { Simulation } from "./Simulation";
 
@@ -17,6 +18,7 @@ export function FirmPanel({ firmId }: { firmId: number }) {
         {data.name} ({data.state})
       </h2>
       <p className="subtitle">{data.case_count} cases</p>
+      <CovenantAlerts firmId={firmId} />
       <Overview firmId={firmId} />
       <Simulation firmId={firmId} />
       <Concentration firmId={firmId} />
