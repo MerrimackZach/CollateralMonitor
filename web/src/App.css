@@ -250,3 +250,79 @@ select {
   opacity: 0.45;
   stroke-dasharray: 3 3;
 }
+
+.headline {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 8px 0 12px;
+}
+
+.outcome {
+  display: flex;
+  height: 26px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #d1d5db;
+}
+
+.outcome-seg {
+  height: 100%;
+}
+
+.outcome-seg.above {
+  background: #16a34a;
+}
+
+.outcome-seg.between {
+  background: #f59e0b;
+}
+
+.outcome-seg.below {
+  background: #dc2626;
+  min-width: 3px;
+}
+
+.outcome-legend {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 0.9rem;
+}
+
+.range-bar {
+  fill: #93c5fd;
+}
+
+.range-bar.selected {
+  fill: #2563eb;
+}
+
+.range-median {
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.hist-label.strong {
+  font-weight: 700;
+}
+
+.hist-grid {
+  stroke: currentColor;
+  opacity: 0.12;
+}
+
+.details {
+  margin: 12px 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 4px 12px;
+}
+
+.details summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 0;
+}
