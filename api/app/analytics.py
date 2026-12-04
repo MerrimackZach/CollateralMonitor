@@ -6,15 +6,28 @@ from sqlalchemy.orm import Session
 
 from app.deps import SessionDep, get_firm_or_404
 from app.schemas import (
+    AlertSimulationOut,
     BorrowingBaseOut,
+    CheckOut,
+    CovenantStatusOut,
+    CushionOut,
+    OutcomeBandsOut,
     SimulationOut,
+    ThresholdsOut,
     TypeBorrowingOut,
     TypeValuationOut,
     ValuationOut,
 )
 from app.services import FacilityTerms, load_case_inputs, load_facility_terms
-from engine.borrowing_base import compute_borrowing_base
-from engine.covenants import check_covenants
+from engine.borrowing_base import BorrowingBaseResult, compute_borrowing_base
+from engine.covenants import CovenantResult, check_covenants
+from engine.inputs import CaseInput
+from engine.monitoring import (
+    WATCH_BREACH_PROBABILITY,
+    WATCH_CUSHION_SHARE,
+    covenant_status,
+    outcome_bands,
+)
 from engine.simulation import build_sim_cases, simulate_portfolio
 from engine.transition import LookupTransitionModel
 from engine.valuation import DEFAULT_DISCOUNT_RATE, value_portfolio
@@ -24,12 +37,39 @@ router = APIRouter(prefix="/firms/{firm_id}", tags=["analytics"])
 MODEL = LookupTransitionModel()
 ZERO = Decimal("0")
 
+# The simulation behind the covenant alerts: the "moderate" setting the
+# dashboard uses, with the same scenario count and seed as /simulation's defaults.
+ALERT_CORRELATIONS = {"mass_tort": 0.3, "class_action": 0.2, "pi": 0.0}
+ALERT_SCENARIOS = 10_000
+ALERT_SEED = 42
+
 
 def _facility_terms(session: Session, firm_name: str) -> FacilityTerms:
     try:
         return load_facility_terms(session, firm_name)
     except ValueError as exc:  # raised when the firm has no facility
         raise HTTPException(status_code=409, detail=str(exc)) from None
+
+
+def _base_and_covenants(
+    cases: list[CaseInput], terms: FacilityTerms
+) -> tuple[BorrowingBaseResult, CovenantResult]:
+    """Value the cases, then run the borrowing base and the covenant checks."""
+    valuation = value_portfolio(cases, MODEL)
+    base = compute_borrowing_base(
+        cases,
+        valuation.case_valuations,
+        advance_rates=terms.advance_rates,
+        concentration_limits=terms.concentration_limits,
+        commitment=terms.commitment,
+        outstanding=terms.outstanding,
+    )
+    cov = check_covenants(
+        base,
+        outstanding=terms.outstanding,
+        min_coverage_ratio=terms.min_coverage_ratio,
+    )
+    return base, cov
 
 
 @router.get("/valuation", response_model=ValuationOut)
@@ -74,21 +114,7 @@ def get_borrowing_base(firm_id: int, session: SessionDep):
     firm = get_firm_or_404(session, firm_id)
     cases = load_case_inputs(session, firm.name)
     terms = _facility_terms(session, firm.name)
-
-    valuation = value_portfolio(cases, MODEL)
-    base = compute_borrowing_base(
-        cases,
-        valuation.case_valuations,
-        advance_rates=terms.advance_rates,
-        concentration_limits=terms.concentration_limits,
-        commitment=terms.commitment,
-        outstanding=terms.outstanding,
-    )
-    cov = check_covenants(
-        base,
-        outstanding=terms.outstanding,
-        min_coverage_ratio=terms.min_coverage_ratio,
-    )
+    base, cov = _base_and_covenants(cases, terms)
 
     return BorrowingBaseOut(
         firm_id=firm.id,
@@ -112,6 +138,73 @@ def get_borrowing_base(firm_id: int, session: SessionDep):
             )
             for case_type, t in sorted(base.by_type.items())
         ],
+    )
+
+
+@router.get("/covenant-status", response_model=CovenantStatusOut)
+def get_covenant_status(firm_id: int, session: SessionDep):
+    firm = get_firm_or_404(session, firm_id)
+    cases = load_case_inputs(session, firm.name)
+    terms = _facility_terms(session, firm.name)
+    base, cov = _base_and_covenants(cases, terms)
+
+    # Only simulate when there is a loan: with nothing outstanding there is no
+    # covenant line to fall below.
+    sim = None
+    if terms.outstanding > ZERO:
+        sim = simulate_portfolio(
+            build_sim_cases(cases, MODEL),
+            ALERT_SCENARIOS,
+            ALERT_SEED,
+            float(DEFAULT_DISCOUNT_RATE),
+            float(terms.outstanding),
+            correlations=ALERT_CORRELATIONS,
+            min_coverage_ratio=float(terms.min_coverage_ratio),
+        )
+
+    status = covenant_status(
+        counted_value=base.counted_value,
+        outstanding=terms.outstanding,
+        min_coverage_ratio=terms.min_coverage_ratio,
+        coverage_breached=cov.coverage_breached,
+        borrowing_base_deficiency=cov.borrowing_base_deficiency,
+        breach_probability=sim.covenant_breach_probability if sim else None,
+    )
+
+    return CovenantStatusOut(
+        firm_id=firm.id,
+        level=status.level,
+        checks=[CheckOut(key=c.key, level=c.level) for c in status.checks],
+        outstanding=terms.outstanding,
+        counted_value=base.counted_value,
+        coverage_ratio=cov.coverage_ratio,
+        min_coverage_ratio=cov.min_coverage_ratio,
+        borrowing_base=base.borrowing_base,
+        available_credit=base.available_credit,
+        borrowing_base_deficiency=cov.borrowing_base_deficiency,
+        cushion=(
+            CushionOut(
+                covenant_line=status.cushion.covenant_line,
+                amount=status.cushion.amount,
+                share=float(status.cushion.share),
+            )
+            if status.cushion
+            else None
+        ),
+        simulation=(
+            AlertSimulationOut(
+                n_scenarios=sim.n_scenarios,
+                seed=sim.seed,
+                correlations=ALERT_CORRELATIONS,
+                breach_probability=sim.covenant_breach_probability,
+            )
+            if sim
+            else None
+        ),
+        thresholds=ThresholdsOut(
+            watch_cushion_share=float(WATCH_CUSHION_SHARE),
+            watch_breach_probability=WATCH_BREACH_PROBABILITY,
+        ),
     )
 
 
@@ -145,6 +238,10 @@ def run_simulation(
         min_coverage_ratio=min_ratio,
     )
 
+    bands = outcome_bands(
+        result.shortfall_probability, result.covenant_breach_probability
+    )
+
     return SimulationOut(
         firm_id=firm.id,
         phase2_present_value=value_portfolio(cases, MODEL).total_present_value,
@@ -160,6 +257,11 @@ def run_simulation(
         min_coverage_ratio=min_ratio,
         covenant_line=result.covenant_line,
         covenant_breach_probability=result.covenant_breach_probability,
+        outcome_bands=OutcomeBandsOut(
+            above_line=bands.above_line,
+            between=bands.between,
+            below_loan=bands.below_loan,
+        ),
         bin_edges=list(result.bin_edges),
         bin_counts=list(result.bin_counts),
     )

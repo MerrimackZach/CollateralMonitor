@@ -3,6 +3,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict
 
+from engine.monitoring import Level
+
 
 class FirmOut(BaseModel):
     """How a firm appears in API replies."""
@@ -86,6 +88,14 @@ class BorrowingBaseOut(BaseModel):
     by_type: list[TypeBorrowingOut]
 
 
+class OutcomeBandsOut(BaseModel):
+    """Shares of simulated futures in each band of the outcome bar. They add up to 1."""
+
+    above_line: float  # at or above the covenant line
+    between: float  # below the covenant line but above the loan balance
+    below_loan: float  # below the loan balance (a shortfall)
+
+
 class SimulationOut(BaseModel):
     firm_id: int
     phase2_present_value: Decimal
@@ -103,5 +113,52 @@ class SimulationOut(BaseModel):
     # probability uses raw simulated value, so it is a lower bound.
     covenant_line: float
     covenant_breach_probability: float
+    outcome_bands: OutcomeBandsOut
     bin_edges: list[float]  # one more edge than there are bins
     bin_counts: list[int]
+
+class CheckOut(BaseModel):
+    """One row of the covenant alert panel."""
+
+    key: str  # "coverage", "cushion", "borrowing_base" or "simulated_breach"
+    level: Level
+
+
+class CushionOut(BaseModel):
+    """How far counted collateral could fall before the coverage covenant breaks."""
+
+    covenant_line: Decimal  # minimum ratio x outstanding
+    amount: Decimal  # counted value minus the line; negative means below it
+    share: float  # amount as a fraction of counted value
+
+
+class AlertSimulationOut(BaseModel):
+    """The simulation run behind the simulated breach check."""
+
+    n_scenarios: int
+    seed: int
+    correlations: dict[str, float]
+    breach_probability: float  # a lower bound, as in SimulationOut
+
+
+class ThresholdsOut(BaseModel):
+    """Monitoring choices for when to warn. Not lender rules."""
+
+    watch_cushion_share: float
+    watch_breach_probability: float
+
+
+class CovenantStatusOut(BaseModel):
+    firm_id: int
+    level: Level  # the worst level among the checks
+    checks: list[CheckOut]
+    outstanding: Decimal
+    counted_value: Decimal
+    coverage_ratio: Decimal | None  # None when nothing is outstanding
+    min_coverage_ratio: Decimal
+    borrowing_base: Decimal
+    available_credit: Decimal
+    borrowing_base_deficiency: Decimal
+    cushion: CushionOut | None  # None when nothing is outstanding or nothing counts
+    simulation: AlertSimulationOut | None  # None when nothing is outstanding
+    thresholds: ThresholdsOut

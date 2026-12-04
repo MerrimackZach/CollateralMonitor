@@ -81,3 +81,28 @@ Cases in the collateral pool are in one of three active stages:
 - Per-jurisdiction cap: no one jurisdiction may count for more than 25% of total present value.
 - Order of caps: ineligible case types removed, then single-case cap, then jurisdiction cap, then case-type cap.
 - A jurisdiction over its cap has every case in it reduced by the same percentage.
+
+## Monitoring rules (covenant alerts)
+
+These are monitoring choices for this project, not lender rules. They live in
+`api/engine/monitoring.py` and the API reports them with every covenant status.
+
+- Covenant line = minimum coverage ratio x outstanding balance (for example 1.5 x $3.0M = $4.5M).
+- Cushion = counted value - covenant line. Cushion share = cushion / counted value.
+  There is no cushion when nothing is outstanding or nothing counts.
+- Warning ("watch") when the cushion share is below 15%. Exactly 15% is not a warning.
+  The comparison uses the unrounded share.
+- Warning when the simulated covenant breach probability is 5% or more. The simulation
+  behind the alerts uses the moderate correlation setting (mass torts 0.30, class
+  actions 0.20, PI independent), 10,000 scenarios and seed 42.
+- A coverage covenant breach or a borrowing base deficiency is a "breach". The overall
+  status is the worst of the checks.
+- Outcome bands for the simulation chart: below the loan = shortfall probability;
+  between the line and the loan = breach probability - shortfall probability;
+  above the line = the rest. With a minimum ratio of 1 or more, every shortfall is
+  also a breach, so the bands add up to 100%.
+- Concentration flags compare each group's raw share of total present value with its
+  cap, as stored for the firm's facility. A group exactly at its cap is not flagged.
+  The borrowing base applies the caps in sequence (single case, then jurisdiction,
+  then case type), so a flagged group may lose a little less value there than its
+  raw share suggests.

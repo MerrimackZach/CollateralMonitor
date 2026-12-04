@@ -65,6 +65,8 @@ export interface GroupShare {
   case_count: number;
   present_value: string;
   share: number; // fraction of the firm's total, 0 to 1
+  cap: number | null; // this group's limit from the loan terms; null when none
+  over_cap: boolean;
 }
 
 export interface TopCase {
@@ -74,11 +76,20 @@ export interface TopCase {
   jurisdiction: string;
   present_value: string;
   share: number;
+  over_cap: boolean; // above the single-case cap
+}
+
+// The concentration limits stored for the firm's credit facility.
+export interface ConcentrationLimits {
+  single_case: number | null;
+  per_jurisdiction: number | null;
+  by_case_type: Record<string, number>;
 }
 
 export interface ConcentrationReport {
   firm_id: number;
   total_present_value: string;
+  limits: ConcentrationLimits | null; // null when the firm has no facility
   by_jurisdiction: GroupShare[];
   by_case_type: GroupShare[];
   top_cases: TopCase[];
@@ -111,6 +122,13 @@ export interface AgingReport {
   oldest_cases: OldCase[];
 }
 
+// Shares of simulated futures in each band of the outcome bar. They add up to 1.
+export interface OutcomeBands {
+  above_line: number;
+  between: number;
+  below_loan: number;
+}
+
 export interface SimulationRun {
   firm_id: number;
   phase2_present_value: string;
@@ -126,6 +144,54 @@ export interface SimulationRun {
   min_coverage_ratio: number;
   covenant_line: number;
   covenant_breach_probability: number;
+  outcome_bands: OutcomeBands;
   bin_edges: number[]; // one more edge than there are bins
   bin_counts: number[];
+}
+
+export type Level = "ok" | "watch" | "breach";
+
+export type CheckKey =
+  | "coverage"
+  | "cushion"
+  | "borrowing_base"
+  | "simulated_breach";
+
+export interface Check {
+  key: CheckKey;
+  level: Level;
+}
+
+export interface Cushion {
+  covenant_line: string;
+  amount: string; // negative when counted value is below the line
+  share: number; // amount as a fraction of counted value
+}
+
+export interface AlertSimulation {
+  n_scenarios: number;
+  seed: number;
+  correlations: Record<string, number>;
+  breach_probability: number;
+}
+
+export interface Thresholds {
+  watch_cushion_share: number;
+  watch_breach_probability: number;
+}
+
+export interface CovenantStatus {
+  firm_id: number;
+  level: Level; // the worst level among the checks
+  checks: Check[];
+  outstanding: string;
+  counted_value: string;
+  coverage_ratio: string | null; // null when nothing is outstanding
+  min_coverage_ratio: string;
+  borrowing_base: string;
+  available_credit: string;
+  borrowing_base_deficiency: string;
+  cushion: Cushion | null;
+  simulation: AlertSimulation | null;
+  thresholds: Thresholds;
 }

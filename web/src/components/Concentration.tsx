@@ -3,12 +3,8 @@ import { formatMoney, formatPercent, label } from "../format";
 import { useFirmData } from "../useFirmData";
 import { ShareBars } from "./ShareBars";
 
-// These mirror the lending rules seeded in the database (the API does not
-// expose them yet), so they are the nominal limits, not read live.
-const SINGLE_CASE_CAP = 0.1;
-const CASE_TYPE_CAP = 0.6;
-const JURISDICTION_CAP = 0.25;
-
+// The caps and the over-cap flags come from the API, which reads the limits
+// stored for the firm's credit facility.
 export function Concentration({ firmId }: { firmId: number }) {
   const { data, error, loading } = useFirmData(getConcentration, firmId);
 
@@ -16,6 +12,8 @@ export function Concentration({ firmId }: { firmId: number }) {
     return <p className="error">Could not load concentration: {error}</p>;
   }
   if (loading || data === null) return <p>Loading…</p>;
+
+  const singleCap = data.limits?.single_case ?? null;
 
   return (
     <section>
@@ -29,24 +27,23 @@ export function Concentration({ firmId }: { firmId: number }) {
             every chart below, so shares from different charts overlap and
             should not be added together.
           </p>
+          {data.limits === null && (
+            <p className="muted">
+              This firm has no credit facility, so no concentration caps apply.
+            </p>
+          )}
           <div className="charts">
-            <ShareBars
-              title="By case type"
-              groups={data.by_case_type}
-              cap={CASE_TYPE_CAP}
-            />
-            <ShareBars
-              title="By jurisdiction"
-              groups={data.by_jurisdiction}
-              cap={JURISDICTION_CAP}
-            />
+            <ShareBars title="By case type" groups={data.by_case_type} />
+            <ShareBars title="By jurisdiction" groups={data.by_jurisdiction} />
           </div>
 
           <h4>Largest cases</h4>
-          <p className="muted">
-            ▲ marks a case above the {formatPercent(SINGLE_CASE_CAP)} single-case
-            cap.
-          </p>
+          {singleCap !== null && (
+            <p className="muted">
+              ▲ marks a case above the {formatPercent(singleCap)} single-case
+              cap.
+            </p>
+          )}
           <table className="table">
             <thead>
               <tr>
@@ -68,7 +65,7 @@ export function Concentration({ firmId }: { firmId: number }) {
                   <td className="num">{formatMoney(c.present_value)}</td>
                   <td className="num">
                     {formatPercent(c.share)}
-                    {c.share > SINGLE_CASE_CAP ? " ▲" : ""}
+                    {c.over_cap ? " ▲" : ""}
                   </td>
                 </tr>
               ))}

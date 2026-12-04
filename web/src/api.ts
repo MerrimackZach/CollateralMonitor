@@ -2,6 +2,7 @@ import type {
   AgingReport,
   BorrowingBase,
   ConcentrationReport,
+  CovenantStatus,
   Firm,
   FirmDetail,
   SimulationRun,
@@ -44,6 +45,8 @@ export const getValuation = (id: number) =>
   get<Valuation>(`/firms/${id}/valuation`);
 export const getBorrowingBase = (id: number) =>
   get<BorrowingBase>(`/firms/${id}/borrowing-base`);
+export const getCovenantStatus = (id: number) =>
+  get<CovenantStatus>(`/firms/${id}/covenant-status`);
 export const getConcentration = (id: number) =>
   get<ConcentrationReport>(`/firms/${id}/concentration`);
 export const getAging = (id: number) => get<AgingReport>(`/firms/${id}/aging`);

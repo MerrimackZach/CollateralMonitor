@@ -318,9 +318,8 @@ The averages barely move (about $10.49M to $10.52M), but the spread widens, whic
 - **Aging.** Alpha's 73 cases fall into age buckets of 26, 20, 17, 10 and 0 cases (as of December 1, 2026), and the dollars add up to its exact present value. Age is measured from the filing date, and the buckets move as time passes because the dashboard measures to today.
 
 **Known limitations**
-- The 10%, 60% and 25% cap lines in the dashboard are hard-coded. The real limits live in a database table that no endpoint exposes yet.
 - The covenant breach probability ignores the concentration caps, so it is a lower bound.
-- The warning thresholds (under 15% cushion, or 5% simulated breach risk) are dashboard choices, not lender rules.
+- The warning thresholds (under 15% cushion, or 5% simulated breach risk) are monitoring choices, not lender rules. Since Day 7 they live in the engine and the API reports them.
 - The synthetic data ties stage to age perfectly, so the aging view's main warning sign (old cases stuck at an early stage) cannot appear in it.
 - The 12% discount rate, the win probabilities and the durations are placeholders. Small probabilities carry sampling noise of a few tenths of a point.
 - Screenshots have not been added yet.
@@ -329,3 +328,22 @@ The averages barely move (about $10.49M to $10.52M), but the spread widens, whic
 1. Phase 7: PDF summary and export button.
 2. Phase 8: CI, README diagram and screenshots, demo. Retake the screenshots then, since the dashboard changed today.
 3. After the build: the post-build testing plan, then the stretch phase.
+
+------------------------------------
+
+### Day 7: The dashboard only displays (calculations moved into the API)
+
+**Goal:** Move the last financial calculations out of the React dashboard and into the engine and API, with tests, so the dashboard only displays.
+
+**Done**
+- **Monitoring rules in the engine** (`api/engine/monitoring.py`): the covenant cushion, the two warning thresholds, the four alert checks with an overall level, and the three outcome-bar bands. Pure functions with no database or web code.
+- **New endpoint `GET /firms/{id}/covenant-status`:** one reply with each check's level, the cushion, the thresholds, and the moderate-correlation simulation behind the simulated check. The borrowing base and this endpoint share one helper, so they cannot disagree.
+- **`/simulation` now returns `outcome_bands`** (above the line, between the line and the loan, below the loan).
+- **`/concentration` now returns the firm's real limits** from the database, plus `cap` and `over_cap` on every group and `over_cap` on every top case. The hard-coded 10%, 60% and 25% lines are gone.
+- **Dashboard:** the covenant panel makes one request instead of two and only chooses words; the outcome bar, cap lines and ▲ marks come from the API. The dashboard looks the same as before, which is the check that the move worked.
+
+**Testing:** 160 passing tests (122 before, plus 38: 12 engine rules, 16 covenant status, 8 concentration limits, 2 outcome bands). The tests pin both sides of each threshold (exactly 15% cushion is fine, 14.9995% warns even though it rounds to 15.00%), check that the new endpoint agrees with `/borrowing-base` and `/simulation`, and prove the caps come from the database by changing a stored limit inside a test.
+
+**Next**
+1. Phase 7: PDF summary and export button. The PDF can reuse `/covenant-status` instead of repeating the rules.
+2. Phase 8: CI, README diagram and screenshots, demo. Check the httpx deprecation warning in the test run then.

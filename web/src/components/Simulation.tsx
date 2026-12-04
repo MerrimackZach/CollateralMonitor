@@ -61,22 +61,28 @@ function describeProbability(p: number, n: number): string {
   return `${formatPercent(p)} (± ${margin.toFixed(1)} pts)`;
 }
 
+// The three band widths come from the API (outcome_bands); this only draws them.
 function OutcomeBar({ run }: { run: SimulationRun }) {
-  const red = run.shortfall_probability;
-  const amber = Math.max(
-    run.covenant_breach_probability - run.shortfall_probability,
-    0,
-  );
-  const green = Math.max(1 - red - amber, 0);
+  const bands = run.outcome_bands;
   const parts = [
-    { key: "above", symbol: "✓", text: "Above the covenant line", p: green },
+    {
+      key: "above",
+      symbol: "✓",
+      text: "Above the covenant line",
+      p: bands.above_line,
+    },
     {
       key: "between",
       symbol: "!",
       text: "Below the covenant line, above the loan",
-      p: amber,
+      p: bands.between,
     },
-    { key: "below", symbol: "✕", text: "Below the loan balance", p: red },
+    {
+      key: "below",
+      symbol: "✕",
+      text: "Below the loan balance",
+      p: bands.below_loan,
+    },
   ];
 
   return (
