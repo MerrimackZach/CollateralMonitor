@@ -347,3 +347,22 @@ The averages barely move (about $10.49M to $10.52M), but the spread widens, whic
 **Next**
 1. Phase 7: PDF summary and export button. The PDF can reuse `/covenant-status` instead of repeating the rules.
 2. Phase 8: CI, README diagram and screenshots, demo. Check the httpx deprecation warning in the test run then.
+
+------------------------------------
+
+### Day 8: One-page PDF summary and export button (Phase 7)
+
+**Goal:** Give each firm an investor-style one-page PDF covering covenant status, valuation and borrowing base, composition, and simulated risk, downloadable from the dashboard.
+
+**Done**
+- **Report data** (`api/app/report.py`): `gather_report()` calls the API's own endpoint functions (covenant status, borrowing base, valuation, concentration, and the simulation at three correlation settings), so the PDF can never show a number the dashboard does not.
+- **PDF layout** (`api/app/report_pdf.py`): `render_pdf()` lays the data out on one US Letter page with reportlab. It only formats numbers; it never computes them, and it does not import the web layer.
+- **Endpoint `GET /firms/{id}/report.pdf`:** returns the PDF as a download named like `collateral-summary-demo-firm-bravo-2026-12-03.pdf`. 404 for a missing firm, 409 without a credit facility.
+- **Dashboard:** an "Export PDF summary" button next to the case count, shown only when the firm has a facility.
+- **New packages:** reportlab (PDF drawing) and pypdf (reading PDFs back in tests), pinned in `api/requirements.txt`.
+
+**Testing:** 179 passing tests (160 before, plus 19: 6 report data, 8 PDF, 5 endpoint). The PDF tests read each generated file back with pypdf and check that every demo firm fits on one page, that Bravo's borrowing base and deficiency appear, and that a firm name with `&` and `<` prints as written.
+
+**Next**
+1. Phase 8: GitHub Actions CI, README architecture diagram, screenshots (retake them; the dashboard has an export button now), demo, resume bullets. Check the httpx deprecation warning then.
+2. After the build: the post-build testing plan, then the stretch phase.

@@ -1,4 +1,4 @@
-import { getFirm } from "../api";
+import { getFirm, reportUrl } from "../api";
 import { useFirmData } from "../useFirmData";
 import { Aging } from "./Aging";
 import { Concentration } from "./Concentration";
@@ -17,7 +17,15 @@ export function FirmPanel({ firmId }: { firmId: number }) {
       <h2>
         {data.name} ({data.state})
       </h2>
-      <p className="subtitle">{data.case_count} cases</p>
+      <p className="subtitle">
+        {data.case_count} cases
+        {/* The report needs a credit facility, so only offer it when there is one. */}
+        {data.facility !== null && (
+          <a className="export-btn" href={reportUrl(firmId)}>
+            Export PDF summary
+          </a>
+        )}
+      </p>
       <CovenantAlerts firmId={firmId} />
       <Overview firmId={firmId} />
       <Simulation firmId={firmId} />

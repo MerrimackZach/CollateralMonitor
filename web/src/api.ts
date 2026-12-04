@@ -60,3 +60,7 @@ export const getSimulation = (id: number, params: Record<string, number>) => {
     `/firms/${id}/simulation${query ? `?${query}` : ""}`,
   );
 };
+
+// The PDF summary is a download, not JSON, so the dashboard links to it
+// instead of fetching it. The API sends it as an attachment with a file name.
+export const reportUrl = (id: number) => `${BASE_URL}/firms/${id}/report.pdf`;

@@ -9,6 +9,7 @@ from app.cases import router as cases_router
 from app.concentration import router as concentration_router
 from app.deps import SessionDep, get_firm_or_404
 from app.models import Case, Facility, Firm
+from app.report import router as report_router
 from app.schemas import CaseOut, FacilityOut, FirmDetail, FirmOut
 from app.writes import router as writes_router
 
@@ -33,6 +34,7 @@ app.include_router(concentration_router)
 app.include_router(aging_router)
 app.include_router(writes_router)
 app.include_router(cases_router)
+app.include_router(report_router)
 
 
 @app.get("/health")

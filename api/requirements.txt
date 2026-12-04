@@ -37,3 +37,6 @@ websockets==17.4
 
 httpx
 pytest-cov
+pillow==13.0.0
+pypdf==7.2.0
+reportlab==5.1.3

@@ -9,6 +9,22 @@
   margin-top: 0;
 }
 
+/* A link styled as a button: the export downloads a PDF from the API. */
+.export-btn {
+  margin-left: 12px;
+  padding: 3px 12px;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  color: #2563eb;
+  font-size: 0.9em;
+  text-decoration: none;
+}
+
+.export-btn:hover {
+  background: #2563eb;
+  color: #fff;
+}
+
 select {
   font: inherit;
   padding: 4px 8px;
