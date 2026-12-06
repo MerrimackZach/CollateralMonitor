@@ -92,3 +92,27 @@ def test_special_characters_in_a_name_are_printed_as_written(client, session):
     fid = new_firm(client, "Smith & Jones <LLP>")
     text = text_of(render_pdf(gather_report(session, fid)))
     assert "Smith & Jones <LLP>" in text
+
+
+def test_firm_below_its_covenant_line_says_how_far_short(client, session):
+    # One $100,000 PI case against a $1,000,000 loan: the covenant line is
+    # 1.5 x $1,000,000 = $1,500,000, far above what the case can be worth, so
+    # the cushion is negative and the PDF reports the shortfall instead.
+    fid = new_firm(client, "Short Cushion Firm", outstanding="1000000")
+    r = client.post(
+        f"/firms/{fid}/cases",
+        json={
+            "case_type": "pi",
+            "stage": "discovery",
+            "filed_date": "2024-01-01",
+            "projected_fee": "100000",
+            "jurisdiction": "IL",
+        },
+    )
+    assert r.status_code == 201, r.text
+
+    report = gather_report(session, fid)
+    assert Decimal(report.covenant.cushion.amount) < 0
+    text = text_of(render_pdf(report))
+    assert "short of the covenant line" in text
+    assert "BREACH" in text
