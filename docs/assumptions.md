@@ -28,7 +28,24 @@ Cases in the collateral pool are in one of three active stages:
 
 - expected fee = probability of recovery x projected fee
 - present value = expected fee / (1 + discount rate) ^ years
-- discount rate: 12% per year
+- discount rate: 12% per year (`DEFAULT_DISCOUNT_RATE` in `api/engine/valuation.py`)
+
+### Why 12%, and what it stands for
+
+The 12% rate is a placeholder chosen for illustration, not a market rate or a
+figure from any lender. It stands for what a dollar received later is worth
+today to whoever is waiting for it: the time value of money plus the return a
+lender needs for tying up its capital until the case resolves.
+
+- The rate does not price the risk of losing. The win probabilities already do
+  that, so loading loss risk into the rate as well would count it twice.
+- A real lender would set the rate from its own cost of capital and required
+  return, and might use different rates for different case types or durations.
+- Higher rates lower present value, and the effect grows with time, so slow
+  cases (mass torts) are the most sensitive to it. The post-build scenario
+  analysis will measure how much the results move when the rate changes.
+- It is one constant, so changing it updates valuation, borrowing base,
+  simulation, the dashboard and the PDF together.
 
 ## Projected fee ranges per case (USD)
 
