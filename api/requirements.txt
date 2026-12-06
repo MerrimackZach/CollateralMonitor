@@ -35,8 +35,8 @@ uvloop==0.23.0
 watchfiles==1.3.0
 websockets==17.4
 
-httpx
-pytest-cov
+httpx2==2.18.0
+pytest-cov==7.1.0
 pillow==13.0.0
 pypdf==7.2.0
 reportlab==5.1.3
