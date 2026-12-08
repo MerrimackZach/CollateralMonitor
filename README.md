@@ -69,7 +69,7 @@ pip install -r requirements.txt
 python -m pytest --cov=app --cov=engine --cov-report=term-missing
 ```
 
-- **180 tests, 98% line coverage** across `app` and `engine`. Every engine module and every API endpoint module is at 100%; the uncovered lines are command-line entry points and two defensive fallbacks.
+- **202 tests; 98% line coverage** across `app` and `engine` (last measured on Day 9, at 180 tests). Every engine module and every API endpoint module is at 100%; the uncovered lines are command-line entry points and two defensive fallbacks.
 - The tests need the seeded database from the quick start. API tests run inside a transaction that is rolled back, so the demo data never changes.
 - **GitHub Actions** runs ruff, the migrations, the seed and the full test suite against a fresh Postgres, plus ESLint and the dashboard build, on every push.
 
@@ -89,6 +89,7 @@ docs/            assumptions.md (every rule and number the code relies on), samp
 
 - [`docs/assumptions.md`](docs/assumptions.md): stage probabilities, durations, the discount rate, advance rates, caps, covenants and monitoring rules.
 - [How to read the dashboard](#how-to-read-the-dashboard): one case worked by hand, and Bravo's borrowing base step by step.
+- [`docs/convergence.md`](docs/convergence.md): how much the simulation's results move with the number of scenarios (see Day 10 below).
 - The build log below records each day's work, results and the decisions behind them.
 
 ## Build Log
@@ -457,3 +458,46 @@ The averages barely move (about $10.49M to $10.52M), but the spread widens, whic
 **Next**
 1. Phase 8: GitHub Actions CI, README architecture diagram, screenshots (retake them; the dashboard has an export button now), demo, resume bullets. Check the httpx deprecation warning then.
 2. After the build: the post-build testing plan, then the stretch phase.
+
+------------------------------------
+
+### Day 10: How sure are the simulated numbers? (convergence and confidence)
+
+**Goal:** Show how much the Monte Carlo results depend on luck, put an honest range beside every simulated probability, and check whether 10,000 scenarios is enough.
+
+**The idea in plain words.** A simulated probability is a count. "Bravo's covenant breach risk is 6.49%" means 649 of 10,000 simulated futures ended below the covenant line. Run it again with a different random seed and the count changes a little, purely by chance. That wobble is **sampling noise**. Its typical size is the **standard error**, sqrt(p x (1 - p) / n) for a probability p from n scenarios, and it shrinks with the square root of n: 100 times more scenarios gives 10 times less noise.
+
+**Done**
+- **Noise measures** (`api/engine/uncertainty.py`): the standard error and a 95% **Wilson interval** for any simulated probability. Wilson is used instead of "estimate plus or minus 1.96 standard errors" because the simple version claims certainty when nothing happens: 0 breaches in 10,000 would give a range of 0% to 0%. Wilson still gives an honest upper bound (0% to about 0.04%).
+- **Ranges in the API:** `/simulation` now returns `shortfall_interval` and `breach_interval` (standard error, low, high) beside the two probabilities, and `/covenant-status` returns the breach range with its alert. Both are left out when nothing is outstanding, because a 0% with no loan is a fact, not an estimate.
+- **Convergence study** (`api/engine/convergence.py`, `api/app/convergence_report.py`): runs every firm at 1,000, 10,000 and 100,000 scenarios, 5 times each with a different seed (42 to 46), at the high correlation setting, and writes the tables to [`docs/convergence.md`](docs/convergence.md). Changing only the seed changes nothing about the portfolio, so any difference between the 5 runs is pure noise.
+
+**Testing:** 202 passing tests (180 before, plus 22: 11 for the noise measures, 4 for the ranges in the API, 7 for the study). The most important one checks what "95%" means: it simulates 2,000 runs of 10,000 scenarios with a known true probability of 2% and confirms the interval contains the truth 93% to 97% of the time. Another runs Bravo at 1,000 and 100,000 scenarios and confirms the range narrows to about a tenth.
+
+**Results (high correlation, covenant breach probability, 5 seeds per size)**
+
+| Firm | Scenarios | Average across seeds | Lowest to highest seed | One run's 95% range | Seconds per run |
+|---|---:|---:|---:|---:|---:|
+| Alpha | 1,000 | 4.08% | 3.30% to 4.70% | ± 1.23 pts | 0.003 |
+| Alpha | 10,000 | 3.42% | 3.19% to 3.65% | ± 0.36 pts | 0.017 |
+| Alpha | 100,000 | 3.36% | 3.26% to 3.46% | ± 0.11 pts | 0.179 |
+| Bravo | 1,000 | 6.38% | 5.10% to 7.90% | ± 1.52 pts | 0.008 |
+| Bravo | 10,000 | 6.28% | 5.65% to 6.49% | ± 0.48 pts | 0.068 |
+| Bravo | 100,000 | 6.28% | 6.22% to 6.33% | ± 0.15 pts | 0.693 |
+| Charlie | all sizes | 0.00% | no breaches in any run | 0% up to 0.38% at 1,000 | up to 0.809 |
+
+"pts" means percentage points: 6.5% and 6.0% differ by 0.5 points. The full tables, including P10, are in `docs/convergence.md`.
+
+**What the numbers mean**
+- **10,000 scenarios is enough for the app's decisions; 1,000 is not.** The dashboard warns when simulated breach risk reaches 5%. At 10,000 scenarios Bravo stayed above 5% on every seed (lowest 5.65%) and Alpha stayed below it (highest 3.65%), so the warning never depends on luck. At 1,000, Bravo's lowest seed fell to 5.10% and Alpha's highest reached 4.70%, both close enough to the line that a different seed could flip the warning.
+- **The ranges the API reports are honest.** One run's range predicts how far results move between seeds, and the observed spread matches: for Alpha at 10,000 scenarios, a range of ± 0.36 points predicts the 5 seeds will span about 0.43 points, and they spanned 0.46.
+- **The square-root rule holds on real portfolios.** Each 10 times more scenarios narrowed the range about 3.2 times: Alpha ± 1.23, ± 0.36, ± 0.11 points; Bravo ± 1.52, ± 0.48, ± 0.15.
+- **The bad-case value settles too.** Bravo's P10 across seeds spanned $0.53M at 1,000 scenarios, $0.28M at 10,000 and $0.04M at 100,000, while its average stayed near $5.40M.
+- **The dashboard's 6.49% for Bravo is a slightly high draw.** It comes from seed 42. The settled value (100,000 scenarios, averaged over seeds) is 6.28%. The 6.49% still sits inside its own range of 6.02% to 6.99%, which is exactly what the new ranges are there to show.
+- **More scenarios cost time.** 100,000 scenarios take 0.2 to 0.8 seconds per run against 0.02 to 0.08 at 10,000: ten times the time for about 3.2 times less noise. 10,000 stays the default for the interactive dashboard.
+- **Charlie never breached** in any of the 555,000 simulated futures. For a count of zero, the range is one-sided: from 0% up to a small upper bound, not plus or minus.
+
+**Next**
+1. Show the new ranges in the dashboard (simulation panel and covenant alert) and the PDF's risk table, and rebuild the Docker container.
+2. Note the simulation size choice in `docs/assumptions.md`, add the zero-count note to the study's "How to read it", and check the item off the checklist.
+3. Then scenario analysis, test strength and the clean-environment tests.
