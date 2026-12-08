@@ -96,6 +96,14 @@ class OutcomeBandsOut(BaseModel):
     below_loan: float  # below the loan balance (a shortfall)
 
 
+class ProbabilityIntervalOut(BaseModel):
+    """The sampling noise around a simulated probability."""
+
+    standard_error: float  # typical size of the noise
+    low: float  # 95% interval (Wilson), lower end
+    high: float  # 95% interval (Wilson), upper end
+
+
 class SimulationOut(BaseModel):
     firm_id: int
     phase2_present_value: Decimal
@@ -108,14 +116,19 @@ class SimulationOut(BaseModel):
     p90: float
     outstanding_balance: float
     shortfall_probability: float
+    # None when nothing is outstanding: there is no loan to fall short of.
+    shortfall_interval: ProbabilityIntervalOut | None
     min_coverage_ratio: float
     # Value below which the coverage covenant is breached. The breach
     # probability uses raw simulated value, so it is a lower bound.
     covenant_line: float
     covenant_breach_probability: float
+    # None when there is no covenant line (nothing outstanding).
+    breach_interval: ProbabilityIntervalOut | None
     outcome_bands: OutcomeBandsOut
     bin_edges: list[float]  # one more edge than there are bins
     bin_counts: list[int]
+
 
 class CheckOut(BaseModel):
     """One row of the covenant alert panel."""
@@ -139,6 +152,7 @@ class AlertSimulationOut(BaseModel):
     seed: int
     correlations: dict[str, float]
     breach_probability: float  # a lower bound, as in SimulationOut
+    breach_interval: ProbabilityIntervalOut | None  # None without a covenant line
 
 
 class ThresholdsOut(BaseModel):

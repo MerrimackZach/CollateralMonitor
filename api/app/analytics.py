@@ -12,6 +12,7 @@ from app.schemas import (
     CovenantStatusOut,
     CushionOut,
     OutcomeBandsOut,
+    ProbabilityIntervalOut,
     SimulationOut,
     ThresholdsOut,
     TypeBorrowingOut,
@@ -30,6 +31,7 @@ from engine.monitoring import (
 )
 from engine.simulation import build_sim_cases, simulate_portfolio
 from engine.transition import LookupTransitionModel
+from engine.uncertainty import estimate
 from engine.valuation import DEFAULT_DISCOUNT_RATE, value_portfolio
 
 router = APIRouter(prefix="/firms/{firm_id}", tags=["analytics"])
@@ -49,6 +51,18 @@ def _facility_terms(session: Session, firm_name: str) -> FacilityTerms:
         return load_facility_terms(session, firm_name)
     except ValueError as exc:  # raised when the firm has no facility
         raise HTTPException(status_code=409, detail=str(exc)) from None
+
+
+def _interval(
+    probability: float, n_scenarios: int, applies: bool
+) -> ProbabilityIntervalOut | None:
+    """The 95% range around a simulated probability, or None when it does not apply."""
+    if not applies:
+        return None
+    e = estimate(probability, n_scenarios)
+    return ProbabilityIntervalOut(
+        standard_error=e.standard_error, low=e.low, high=e.high
+    )
 
 
 def _base_and_covenants(
@@ -197,6 +211,11 @@ def get_covenant_status(firm_id: int, session: SessionDep):
                 seed=sim.seed,
                 correlations=ALERT_CORRELATIONS,
                 breach_probability=sim.covenant_breach_probability,
+                breach_interval=_interval(
+                    sim.covenant_breach_probability,
+                    sim.n_scenarios,
+                    applies=sim.covenant_line > 0,
+                ),
             )
             if sim
             else None
@@ -254,9 +273,19 @@ def run_simulation(
         p90=result.p90,
         outstanding_balance=result.outstanding_balance,
         shortfall_probability=result.shortfall_probability,
+        shortfall_interval=_interval(
+            result.shortfall_probability,
+            result.n_scenarios,
+            applies=result.outstanding_balance > 0,
+        ),
         min_coverage_ratio=min_ratio,
         covenant_line=result.covenant_line,
         covenant_breach_probability=result.covenant_breach_probability,
+        breach_interval=_interval(
+            result.covenant_breach_probability,
+            result.n_scenarios,
+            applies=result.covenant_line > 0,
+        ),
         outcome_bands=OutcomeBandsOut(
             above_line=bands.above_line,
             between=bands.between,
