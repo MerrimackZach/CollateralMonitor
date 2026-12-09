@@ -24,6 +24,7 @@ from reportlab.platypus import (
 
 if TYPE_CHECKING:  # only for type hints, so this file never imports the web layer
     from app.report import ReportData
+    from app.schemas import ProbabilityIntervalOut
 
 TOP_ROWS = 5  # jurisdictions and largest cases shown
 
@@ -75,6 +76,25 @@ def millions(value: Decimal | float | str) -> str:
 
 def pct(fraction: float) -> str:
     return f"{fraction * 100:.1f}%"
+
+
+# Rounding can leave the lower end of a zero-count range as a speck like 1e-17
+# instead of exactly 0. One hit in 200,000 futures still gives about 1e-6.
+ZERO = 1e-9
+
+
+def pct_range(interval: ProbabilityIntervalOut) -> str:
+    """The API's 95% range as text: "5.8% to 6.8%", or "under 0.4%" for a zero count."""
+    if interval.low < ZERO:
+        return "under 0.1%" if interval.high < 0.001 else f"under {pct(interval.high)}"
+    return f"{pct(interval.low)} to {pct(interval.high)}"
+
+
+def pct_with_range(probability: float, interval: ProbabilityIntervalOut | None) -> str:
+    """A table cell: "6.5% (5.8% to 6.8%)", or just "6.5%" when there is no range."""
+    if interval is None:
+        return pct(probability)
+    return f"{pct(probability)} ({pct_range(interval)})"
 
 
 def ratio(value: Decimal | str | None) -> str:
@@ -348,16 +368,27 @@ def _risk(report: ReportData) -> list:
                 millions(r.p10),
                 millions(r.p50),
                 millions(r.p90),
-                pct(r.shortfall_probability) if has_loan else "no loan",
-                pct(r.covenant_breach_probability) if has_loan else "no loan",
+                (
+                    pct_with_range(r.shortfall_probability, r.shortfall_interval)
+                    if has_loan
+                    else "no loan"
+                ),
+                (
+                    pct_with_range(r.covenant_breach_probability, r.breach_interval)
+                    if has_loan
+                    else "no loan"
+                ),
             ]
         )
     first = report.simulations[0].run
+    # The probability columns are wide enough for a range on the same line;
+    # a second line per row would push the page past one sheet.
     return [
         Paragraph("Simulated risk", SECTION),
-        _table(rows, [1.2 * inch, 0.95 * inch, 0.95 * inch, 0.95 * inch, 1.1 * inch, 1.5 * inch]),
+        _table(rows, [1.0 * inch, 0.8 * inch, 0.8 * inch, 0.8 * inch, 1.55 * inch, 1.7 * inch]),
         Paragraph(
-            f"{first.n_scenarios:,} simulated futures per setting (seed {first.seed}). "
+            f"{first.n_scenarios:,} simulated futures per setting (seed {first.seed}); "
+            f"brackets show the 95% range for sampling noise. "
             f"P10 is a bad-but-plausible outcome (1 in 10 futures end lower); P90 a good one. "
             f"Loan balance {money(first.outstanding_balance)}; covenant line "
             f"{money(first.covenant_line)}.",
@@ -374,8 +405,7 @@ def _notes() -> list:
             "win probabilities and durations are placeholders, not measured values. "
             "Correlation settings are assumptions. Simulated covenant breach compares raw "
             "value with the covenant line, before concentration caps, so the true figure "
-            "is at least as high. Small probabilities carry sampling noise of a few tenths "
-            "of a point.",
+            "is at least as high. The ranges cover sampling noise only, not wrong assumptions.",
             SMALL,
         ),
     ]

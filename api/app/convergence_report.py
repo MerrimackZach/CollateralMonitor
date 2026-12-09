@@ -76,6 +76,12 @@ def build_report(
         "the two agree in size, the interval is an honest description of the noise. "
         "Both should shrink about 3.2 times for every 10 times more scenarios (the "
         "square root of 10).",
+        "",
+        "When no scenario breaches (a zero count, as for Charlie), the range is "
+        "one-sided: a probability cannot go below 0%, so it runs from 0% up to "
+        "twice the ± figure. Charlie's ± 0.19 pts at 1,000 scenarios means 0% to "
+        "0.38%, and the dashboard and PDF show it as \"under 0.4%\". At 100,000 "
+        "scenarios the upper end is about 0.004%, which rounds to ± 0.00 here.",
     ]
     names = session.scalars(select(Firm.name).order_by(Firm.name)).all()
     for name in names:

@@ -129,6 +129,14 @@ export interface OutcomeBands {
   below_loan: number;
 }
 
+// The sampling noise around a simulated probability. A different seed would
+// usually give a probability inside low to high (a 95% Wilson range).
+export interface ProbabilityInterval {
+  standard_error: number;
+  low: number;
+  high: number;
+}
+
 export interface SimulationRun {
   firm_id: number;
   phase2_present_value: string;
@@ -141,9 +149,11 @@ export interface SimulationRun {
   p90: number;
   outstanding_balance: number;
   shortfall_probability: number;
+  shortfall_interval: ProbabilityInterval | null; // null when nothing is outstanding
   min_coverage_ratio: number;
   covenant_line: number;
   covenant_breach_probability: number;
+  breach_interval: ProbabilityInterval | null; // null without a covenant line
   outcome_bands: OutcomeBands;
   bin_edges: number[]; // one more edge than there are bins
   bin_counts: number[];
@@ -173,6 +183,7 @@ export interface AlertSimulation {
   seed: number;
   correlations: Record<string, number>;
   breach_probability: number;
+  breach_interval: ProbabilityInterval | null; // null without a covenant line
 }
 
 export interface Thresholds {

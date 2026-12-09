@@ -3,6 +3,7 @@ import {
   formatCompact,
   formatMoney,
   formatPercent,
+  formatRange,
   formatRatio,
 } from "../format";
 import type { Check, CheckKey, CovenantStatus, Level } from "../types";
@@ -49,11 +50,16 @@ function describe(check: Check, s: CovenantStatus): string {
       if (s.simulation === null) return "";
       const p = s.simulation.breach_probability;
       const n = s.simulation.n_scenarios.toLocaleString();
+      const range = s.simulation.breach_interval;
       return (
         (p === 0
           ? `None of ${n} simulated futures`
           : `About ${(p * 100).toFixed(1)}% of ${n} simulated futures`) +
-        " (moderate correlation) end below the covenant line. This is a floor, because it ignores the concentration caps."
+        " (moderate correlation) end below the covenant line" +
+        (range === null
+          ? "."
+          : `; allowing for sampling noise, the true share is likely ${formatRange(range)}.`) +
+        " This is a floor, because it ignores the concentration caps."
       );
     }
   }

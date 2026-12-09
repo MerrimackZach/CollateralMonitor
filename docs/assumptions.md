@@ -123,3 +123,25 @@ These are monitoring choices for this project, not lender rules. They live in
   The borrowing base applies the caps in sequence (single case, then jurisdiction,
   then case type), so a flagged group may lose a little less value there than its
   raw share suggests.
+
+## Simulation size
+
+The simulation behind the dashboard, the covenant alerts and the PDF runs 10,000
+scenarios with seed 42. The API accepts 100 to 200,000 (`scenarios=` on
+`/firms/{id}/simulation`).
+
+- Why 10,000: in the convergence study (`docs/convergence.md`, high correlation,
+  seeds 42 to 46), 10,000 scenarios keeps every firm's breach probability on the same
+  side of the 5% warning line on all five seeds (Bravo 5.65% to 6.49%, Alpha 3.19% to
+  3.65%). At 1,000 scenarios Bravo's lowest seed fell to 5.10% and Alpha's highest
+  reached 4.70%, and one run's 95% range (± 1.52 and ± 1.23 points) reaches across
+  5%, so a different seed could flip a warning.
+- Why not more: 100,000 scenarios narrows the range about 3.2 times (Bravo's 95% range
+  goes from ± 0.48 to ± 0.15 points) but takes about 10 times as long per run, and the
+  dashboard runs one simulation per correlation setting plus one for the alerts.
+- Every simulated probability is shown with its 95% range for sampling noise (Wilson
+  interval). The range covers the randomness of the simulation only, not errors in the
+  assumptions above.
+- A fixed seed makes every result reproducible: the same seed and settings always give
+  the same numbers. A different seed gives slightly different numbers, usually inside
+  the 95% range.

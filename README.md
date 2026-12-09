@@ -501,3 +501,18 @@ The averages barely move (about $10.49M to $10.52M), but the spread widens, whic
 1. Show the new ranges in the dashboard (simulation panel and covenant alert) and the PDF's risk table, and rebuild the Docker container.
 2. Note the simulation size choice in `docs/assumptions.md`, add the zero-count note to the study's "How to read it", and check the item off the checklist.
 3. Then scenario analysis, test strength and the clean-environment tests.
+
+### Day 11: The ranges reach the dashboard and the PDF
+
+**Goal:** Finish the convergence-and-confidence item: show Day 10's 95% ranges wherever a simulated probability appears, and write down why the simulation runs 10,000 scenarios.
+
+**Done**
+- **Dashboard:** the Simulation panel's shortfall and breach cards carry a "95% range" note, and the covenant alert's simulated-breach sentence says where the true share likely lies. The dashboard had been computing its own "± pts" margin with the simple formula, the one that collapses to zero for a zero count. That code is gone: the dashboard now only formats the `low` and `high` the API sends, in line with Day 7.
+- **PDF:** the risk table shows each probability with its range, such as Bravo's high-correlation breach risk of "6.5% (6.0% to 7.0%)". The probability columns were widened (and the short P10/P50/P90 columns narrowed) so each range fits on the same line, because a second line per row would have pushed the summary onto a second page.
+- **Zero counts:** when no simulated future breaches, the range is one-sided and reads "under 0.4%" (1,000 scenarios) or "under 0.1%" (10,000). Floating-point rounding leaves the lower end as a speck such as 1e-17 rather than exactly 0, so the formatters treat anything below 1e-9 as zero. A quick check caught this before it shipped as "0.0% to 0.0%".
+- **Docs:** `docs/convergence.md` explains the one-sided range for Charlie, and `docs/assumptions.md` has a "Simulation size" section: why 10,000 scenarios, why not 100,000, and what the ranges do and do not cover.
+
+**Testing:** 204 passing tests (202 plus 2): one checks the range wording, including the zero-count cases; one renders Bravo's PDF, reads its text back and checks that every row shows the API's own range.
+
+**What the numbers mean**
+- A range covers sampling noise only: how far a different seed could move a figure. It says nothing about whether the 12% discount rate or the win probabilities are right; the post-build testing plan checks those next.

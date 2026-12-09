@@ -79,6 +79,7 @@ def test_report_has_a_table_for_every_demo_firm(session):
         assert f"## {name}" in report
     assert report.count("| 200 |") == 3  # one row per firm at each size
     assert report.count("| 400 |") == 3
+    assert "one-sided" in report  # the zero-count note in "How to read it"
 
 
 def test_report_can_be_saved_to_a_file(tmp_path, capsys):

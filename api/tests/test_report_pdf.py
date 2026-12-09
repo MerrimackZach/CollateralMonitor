@@ -7,7 +7,17 @@ import pytest
 from pypdf import PdfReader
 
 from app.report import gather_report
-from app.report_pdf import label, millions, money, pct, ratio, render_pdf
+from app.report_pdf import (
+    label,
+    millions,
+    money,
+    pct,
+    pct_range,
+    pct_with_range,
+    ratio,
+    render_pdf,
+)
+from app.schemas import ProbabilityIntervalOut
 
 DEMO_FIRMS = ("Demo Firm Alpha", "Demo Firm Bravo", "Demo Firm Charlie")
 
@@ -70,6 +80,30 @@ def test_bravo_shows_the_api_numbers(client, session):
     assert "$138,751" in text
     # The high-correlation P10, formatted the way the table shows it.
     assert millions(report.simulations[2].run.p10) in text
+
+
+def interval(low, high):
+    return ProbabilityIntervalOut(standard_error=0.0, low=low, high=high)
+
+
+def test_range_formats():
+    assert pct_range(interval(0.0578, 0.0681)) == "5.8% to 6.8%"
+    # A zero count: rounding leaves a speck instead of 0, read as "under".
+    assert pct_range(interval(1e-17, 0.0038)) == "under 0.4%"
+    assert pct_range(interval(0.0, 0.00038)) == "under 0.1%"
+    assert pct_with_range(0.0628, interval(0.0578, 0.0681)) == "6.3% (5.8% to 6.8%)"
+    assert pct_with_range(0.0628, None) == "6.3%"
+
+
+def test_bravo_pdf_shows_the_api_ranges(client, session):
+    report = gather_report(session, firm_id_named(client, "Demo Firm Bravo"))
+    text = text_of(render_pdf(report))
+    for row in report.simulations:
+        r = row.run
+        # The ranges printed are the API's, formatted, never recalculated.
+        assert pct_with_range(r.shortfall_probability, r.shortfall_interval) in text
+        assert pct_with_range(r.covenant_breach_probability, r.breach_interval) in text
+    assert "95% range for sampling noise" in text
 
 
 def test_pdf_title_names_the_firm(client, session):

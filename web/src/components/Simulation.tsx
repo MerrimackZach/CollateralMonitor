@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { getSimulation } from "../api";
-import { formatDollars, formatMoney, formatPercent } from "../format";
-import type { SimulationRun } from "../types";
+import {
+  formatDollars,
+  formatMoney,
+  formatPercent,
+  formatRange,
+} from "../format";
+import type { ProbabilityInterval, SimulationRun } from "../types";
 import { useFirmData } from "../useFirmData";
 import { Histogram } from "./Histogram";
 import { RangeBars } from "./RangeBars";
@@ -53,12 +58,15 @@ function phrase(p: number): string {
   return `about ${v < 10 ? v.toFixed(1) : Math.round(v)}`;
 }
 
-// Roughly a 95% margin of sampling error for a probability from n random runs.
-function describeProbability(p: number, n: number): string {
-  if (p === 0) return `none in ${n.toLocaleString()} runs`;
-  if (p === 1) return `all ${n.toLocaleString()} runs`;
-  const margin = 1.96 * Math.sqrt((p * (1 - p)) / n) * 100;
-  return `${formatPercent(p)} (± ${margin.toFixed(1)} pts)`;
+// The note under a probability card: the API's 95% range, then what the
+// probability measures. With no loan there is no range to show.
+function rangeNote(
+  interval: ProbabilityInterval | null,
+  meaning: string,
+): string {
+  return interval === null
+    ? meaning
+    : `95% range ${formatRange(interval)}; ${meaning}`;
 }
 
 // The three band widths come from the API (outcome_bands); this only draws them.
@@ -208,21 +216,28 @@ export function Simulation({ firmId }: { firmId: number }) {
           />
           <StatCard
             label="Shortfall probability"
-            value={describeProbability(run.shortfall_probability, n)}
-            note={`worth less than the ${formatDollars(run.outstanding_balance)} loan`}
+            value={formatPercent(run.shortfall_probability)}
+            note={rangeNote(
+              run.shortfall_interval,
+              `worth less than the ${formatDollars(run.outstanding_balance)} loan`,
+            )}
           />
           <StatCard
             label="Covenant breach probability"
-            value={describeProbability(run.covenant_breach_probability, n)}
-            note="at least this; before concentration caps"
+            value={formatPercent(run.covenant_breach_probability)}
+            note={rangeNote(
+              run.breach_interval,
+              "at least this; before concentration caps",
+            )}
           />
         </div>
       </details>
 
       <p className="muted">
         Based on {n.toLocaleString()} simulated futures per setting (seed{" "}
-        {run.seed}). Small probabilities shift by a few tenths of a point between
-        runs with different seeds. The covenant figure compares raw simulated
+        {run.seed}). A run with a different seed gives slightly different
+        probabilities; the 95% range shows how far that sampling noise could
+        move each one. The covenant figure compares raw simulated
         value to the covenant line, while the real covenant counts value after
         concentration caps, so the true figure is higher.
       </p>
