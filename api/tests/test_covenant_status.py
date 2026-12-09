@@ -101,10 +101,15 @@ def test_simulated_risk_matches_the_simulation_endpoint(client):
     assert body["simulation"]["n_scenarios"] == sim["n_scenarios"]
     assert body["simulation"]["seed"] == sim["seed"]
     assert body["simulation"]["breach_probability"] == sim["covenant_breach_probability"]
+    assert (
+        body["simulation"]["exact_breach_probability"]
+        == sim["exact_breach_probability"]
+    )
 
+    # The alert compares the upper end of the exact figure's 95% range.
     expected = (
         "watch"
-        if sim["covenant_breach_probability"]
+        if sim["exact_breach_interval"]["high"]
         >= body["thresholds"]["watch_breach_probability"]
         else "ok"
     )
@@ -143,6 +148,7 @@ def test_a_loan_with_no_cases_breaches(client):
     }
     assert body["cushion"] is None  # no counted value to measure against
     assert body["simulation"]["breach_probability"] == 1.0
+    assert body["simulation"]["exact_breach_probability"] == 1.0
     assert Decimal(body["borrowing_base_deficiency"]) == Decimal("500000")
     assert body["level"] == "breach"
 

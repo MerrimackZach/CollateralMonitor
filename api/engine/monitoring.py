@@ -11,7 +11,9 @@ Level = Literal["ok", "watch", "breach"]
 
 # Warn when less than this share of counted collateral stands before a breach.
 WATCH_CUSHION_SHARE = Decimal("0.15")
-# Warn when the simulated chance of ending below the covenant line reaches this.
+# Warn when the simulated chance of ending below the covenant line could be this
+# high: the check compares the upper end of its 95% range with this threshold,
+# so a figure just under it still warns when sampling noise can't rule it out.
 WATCH_BREACH_PROBABILITY = 0.05
 
 CENTS = Decimal("0.01")
@@ -59,12 +61,13 @@ def covenant_status(
     min_coverage_ratio: Decimal,
     coverage_breached: bool,
     borrowing_base_deficiency: Decimal,
-    breach_probability: float | None,
+    breach_range_high: float | None,
 ) -> CovenantStatus:
     """Run the four checks the dashboard shows.
 
-    breach_probability is the simulated covenant breach probability, or None
-    to leave the simulated check out.
+    breach_range_high is the upper end of the 95% range around the simulated
+    covenant breach probability (after the concentration caps), or None to
+    leave the simulated check out.
     """
     zero = Decimal("0")
     has_loan = outstanding > zero
@@ -92,11 +95,11 @@ def covenant_status(
         Check("borrowing_base", "breach" if borrowing_base_deficiency > zero else "ok")
     )
 
-    if has_loan and breach_probability is not None:
+    if has_loan and breach_range_high is not None:
         checks.append(
             Check(
                 "simulated_breach",
-                "watch" if breach_probability >= WATCH_BREACH_PROBABILITY else "ok",
+                "watch" if breach_range_high >= WATCH_BREACH_PROBABILITY else "ok",
             )
         )
 

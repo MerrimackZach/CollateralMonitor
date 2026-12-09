@@ -92,6 +92,16 @@ lender needs for tying up its capital until the case resolves.
 2. The coverage covenant is breached when the ratio is below the facility's minimum. Exactly at the minimum is not a breach.
 3. If nothing is outstanding, the ratio is undefined and there is no breach.
 4. Borrowing base deficiency = max(0, outstanding balance - borrowing base). Commitment is not considered here.
+5. In the simulation, the coverage test runs inside every simulated future: eligibility
+   and the concentration caps are applied to that future's case values, in the order
+   above, with each cap measured against that future's own total value (as rule 4 of
+   the borrowing base rules measures it against total present value). The share of
+   futures whose counted value ends below the covenant line is the exact breach
+   probability (`api/engine/scenario_caps.py`). When cases lose, the total shrinks,
+   so the winners left can hit a cap they were under before.
+6. The share of futures whose raw value (before eligibility and caps) ends below the
+   line is still reported as the "before caps" figure. Counted value is never more
+   than raw value, so it is a lower bound; `docs/exact_covenant.md` compares the two.
 
 ## Jurisdiction cap
 
@@ -109,13 +119,18 @@ These are monitoring choices for this project, not lender rules. They live in
   There is no cushion when nothing is outstanding or nothing counts.
 - Warning ("watch") when the cushion share is below 15%. Exactly 15% is not a warning.
   The comparison uses the unrounded share.
-- Warning when the simulated covenant breach probability is 5% or more. The simulation
-  behind the alerts uses the moderate correlation setting (mass torts 0.30, class
-  actions 0.20, PI independent), 10,000 scenarios and seed 42.
+- Warning when the upper end of the 95% range (Wilson) around the exact simulated
+  covenant breach probability is 5% or more: a breach risk that high cannot be ruled
+  out. A figure just under 5% therefore still warns when its range reaches 5% (Bravo:
+  4.89%, range 4.48% to 5.33%). A smaller simulation has a wider range, so it would
+  warn more readily; the alerts always run the same size. The simulation behind the
+  alerts uses the moderate correlation setting (mass torts 0.30, class actions 0.20,
+  PI independent), 10,000 scenarios and seed 42.
 - A coverage covenant breach or a borrowing base deficiency is a "breach". The overall
   status is the worst of the checks.
-- Outcome bands for the simulation chart: below the loan = shortfall probability;
-  between the line and the loan = breach probability - shortfall probability;
+- Outcome bands for the simulation chart: below the loan = shortfall probability
+  (raw value, since repaying the loan draws on everything the firm collects);
+  between the line and the loan = exact breach probability - shortfall probability;
   above the line = the rest. With a minimum ratio of 1 or more, every shortfall is
   also a breach, so the bands add up to 100%.
 - Concentration flags compare each group's raw share of total present value with its
@@ -135,10 +150,17 @@ scenarios with seed 42. The API accepts 100 to 200,000 (`scenarios=` on
   side of the 5% warning line on all five seeds (Bravo 5.65% to 6.49%, Alpha 3.19% to
   3.65%). At 1,000 scenarios Bravo's lowest seed fell to 5.10% and Alpha's highest
   reached 4.70%, and one run's 95% range (± 1.52 and ± 1.23 points) reaches across
-  5%, so a different seed could flip a warning.
+  5%, so a different seed could flip a warning. These are the before-caps figures.
+  With the caps applied, Bravo's moderate-correlation figure (4.89%, range 4.48% to
+  5.33%) sits within sampling noise of 5% even at 10,000 scenarios, which is why the
+  warning rule compares the upper end of the range with 5% rather than relying on the
+  figure staying clear of the line.
 - Why not more: 100,000 scenarios narrows the range about 3.2 times (Bravo's 95% range
   goes from ± 0.48 to ± 0.15 points) but takes about 10 times as long per run, and the
-  dashboard runs one simulation per correlation setting plus one for the alerts.
+  dashboard runs one simulation per correlation setting plus one for the alerts. The
+  exact covenant test replays each run's futures a second time to apply the caps,
+  which doubles the time of a run (about 0.1 to 0.2 seconds for 300 cases) but keeps
+  memory small at any size.
 - Every simulated probability is shown with its 95% range for sampling noise (Wilson
   interval). The range covers the randomness of the simulation only, not errors in the
   assumptions above.

@@ -19,7 +19,7 @@ A collateral monitor for litigation finance. A lender advances money to a law fi
 - **Values each case** from its stage, a win probability and an expected time to resolution, discounted to today.
 - **Computes the borrowing base**, the most the firm may borrow: advance rates by case type, then concentration caps on any single case, case type and jurisdiction.
 - **Checks the covenants** (minimum collateral coverage and borrowing base), shows the cushion before a breach, and raises warnings before a test fails.
-- **Simulates 10,000 futures** of the portfolio with correlated case outcomes (a one-factor Gaussian copula), giving P10/P50/P90 values and the chance of a shortfall or a covenant breach.
+- **Simulates 10,000 futures** of the portfolio with correlated case outcomes (a one-factor Gaussian copula), giving P10/P50/P90 values and the chance of a shortfall or a covenant breach, with the concentration caps applied inside every simulated future.
 - **Shows it all in a dashboard** and **exports a one-page PDF summary** for each firm.
 
 Every calculation lives in the Python engine and API. The dashboard and the PDF only display what the API returns, so they cannot disagree.
@@ -90,6 +90,7 @@ docs/            assumptions.md (every rule and number the code relies on), samp
 - [`docs/assumptions.md`](docs/assumptions.md): stage probabilities, durations, the discount rate, advance rates, caps, covenants and monitoring rules.
 - [How to read the dashboard](#how-to-read-the-dashboard): one case worked by hand, and Bravo's borrowing base step by step.
 - [`docs/convergence.md`](docs/convergence.md): how much the simulation's results move with the number of scenarios (see Day 10 below).
+- [`docs/exact_covenant.md`](docs/exact_covenant.md): covenant breach risk before and after the concentration caps, for every firm and correlation setting (see Day 11, part 2).
 - The build log below records each day's work, results and the decisions behind them.
 
 ## Build Log
@@ -392,7 +393,7 @@ A $40,000 mass tort in discovery has a 65% assumed chance of recovery and about 
 The two tests give different answers because they ask different questions. Coverage asks whether the collateral is thick enough overall, and the borrowing base asks whether the firm borrowed more than the lending rules allow, after the advance rates cut the lendable amount to a slice of value. A firm can be well covered and still over-advanced.
 
 7. **Cushion.** Counted value minus the covenant line ($1.5 x $3.0M = $4.5M) is about **$3.5M**, or **43.9%** of counted collateral that could disappear before coverage breaks.
-8. **Simulation.** The 10,000 futures at high correlation put the typical (P50) portfolio at $10.85M, a bad-but-plausible (P10) outcome at $5.35M, and a good (P90) outcome at $15.59M. Reading the outcome bar: 1.61% of futures end below the loan balance, 6.49% end below the $4.5M covenant line, and so about 93.5% stay above it. The covenant figure counts raw simulated value, not value after caps, so the true figure is higher.
+8. **Simulation.** The 10,000 futures at high correlation put the typical (P50) portfolio at $10.85M, a bad-but-plausible (P10) outcome at $5.35M, and a good (P90) outcome at $15.59M. Reading the outcome bar: 1.61% of futures end below the loan balance, 6.49% end below the $4.5M covenant line, and so about 93.5% stay above it. The covenant figure counts raw simulated value, not value after caps, so the true figure is higher. *Updated Day 11:* the outcome bar now applies the caps inside every future, so 12.13% end below the covenant line and about 87.9% stay above it; 6.49% is shown as the before-caps figure.
 
 ### What the simulation settings do
 
@@ -410,7 +411,7 @@ The averages barely move (about $10.49M to $10.52M), but the spread widens, whic
 - **Aging.** Alpha's 73 cases fall into age buckets of 26, 20, 17, 10 and 0 cases (as of December 1, 2026), and the dollars add up to its exact present value. Age is measured from the filing date, and the buckets move as time passes because the dashboard measures to today.
 
 **Known limitations**
-- The covenant breach probability ignores the concentration caps, so it is a lower bound.
+- The covenant breach probability ignores the concentration caps, so it is a lower bound. *(Fixed on Day 11, part 2: the caps are now applied inside every simulated future.)*
 - The warning thresholds (under 15% cushion, or 5% simulated breach risk) are monitoring choices, not lender rules. Since Day 7 they live in the engine and the API reports them.
 - The synthetic data ties stage to age perfectly, so the aging view's main warning sign (old cases stuck at an early stage) cannot appear in it.
 - The 12% discount rate, the win probabilities and the durations are placeholders. Small probabilities carry sampling noise of a few tenths of a point.
@@ -516,3 +517,46 @@ The averages barely move (about $10.49M to $10.52M), but the spread widens, whic
 
 **What the numbers mean**
 - A range covers sampling noise only: how far a different seed could move a figure. It says nothing about whether the 12% discount rate or the win probabilities are right; the post-build testing plan checks those next.
+
+### Day 11, part 2: The exact covenant test
+
+**Goal:** Stop showing a lower bound. The coverage covenant counts collateral after eligibility and the concentration caps, but the simulated breach risk compared raw value with the covenant line. Apply the caps inside every simulated future and see what the old figure was missing.
+
+**The idea in plain words.** The caps limit how much one case (10%), one jurisdiction (25%) or one case type can count. In a simulated future where several cases lose, the firm's total shrinks, so a winning case that was safely under 10% can end up over it. Concentration rises exactly when things go badly, and the old figure could not see that.
+
+**Done**
+- **Caps per future** (`api/engine/scenario_caps.py`): the same rules as the borrowing base, in the same order, applied to thousands of futures at once with numpy. Each cap is measured against that future's own total. A test feeds it today's present values as one future and checks it matches the Decimal borrowing base to the cent, across 10 combinations of caps.
+- **A replay instead of a big table** (`api/engine/simulation.py`): keeping every case's value in every future would take about 525 MB for Charlie at the API's 200,000-future limit. Instead, the seeded futures are drawn a second time once each future's total is known, capping each case as it arrives and keeping one running sum per (jurisdiction, case type). Memory stays small at any size; a run takes about twice as long. A guard checks that the replay drew exactly the same futures.
+- **Comparison report** (`python -m app.exact_covenant_report`, results in [`docs/exact_covenant.md`](docs/exact_covenant.md)).
+- **API:** `/simulation` and `/covenant-status` add `exact_breach_probability` and `exact_breach_interval`; the old fields stay as the before-caps figures, so nothing that read them breaks. The outcome bands use the exact figure.
+- **Alert rule:** the simulated breach warning now fires when the upper end of the exact figure's 95% range reaches 5%, so a risk that high cannot be ruled out.
+- **Dashboard and PDF:** the exact figure is the headline, with the before-caps figure beside it as a smaller note (dashboard) or its own "Before caps" column (PDF). When a warning comes from the range rather than the figure, the alert sentence says so.
+
+**Testing:** 249 passing tests (204 plus 45): 17 for the caps per future (hand-checked futures, agreement with the borrowing base, counted never above raw), 10 for the replay (it matches the full table, exact is never below the old figure, nothing else changes), 4 for the report, 13 for the API and the alert rule, 1 for the PDF. Deliberately broken versions of the code (skipping the jurisdiction cap, using one fixed total, counting ineligible types, replaying with another seed) each made tests fail.
+
+**Results (10,000 futures, seed 42; the alerts use the moderate setting)**
+
+| Firm | Correlation | Before caps | Exact, after caps (95% range) | Warning |
+|---|---|---:|---:|---|
+| Alpha | Moderate | 2.15% | 6.75% (6.27% to 7.26%) | none -> yes |
+| Alpha | High | 3.46% | 9.02% (8.47% to 9.60%) | none -> yes |
+| Bravo | Moderate | 3.05% | 4.89% (4.48% to 5.33%) | none -> yes (range rule) |
+| Bravo | High | 6.49% | 12.13% (11.50% to 12.78%) | yes -> yes |
+| Charlie | Moderate | 0.00% | 0.59% (0.46% to 0.76%) | none -> none |
+| Charlie | High | 0.00% | 2.03% (1.77% to 2.33%) | none -> none |
+
+**What the numbers mean**
+- **The old figure hid a warning.** Alpha's simulated breach risk at the alert setting is 6.75%, not 2.15%. The dashboard said Alpha was clear on this check; by the loan's own way of counting collateral, it is not.
+- **The understatement is large where it matters most.** Bravo's high-correlation risk nearly doubles, from 6.49% to 12.13%.
+- **"0.00%" was not zero risk.** Charlie never breached on raw value, but 2.03% of its high-correlation futures breach once the caps are applied.
+- **The less of a firm's value counts today, the bigger the gap.** Today the caps leave 60.6% of Alpha's present value counting, 77.2% of Bravo's and 91.4% of Charlie's, and the gaps at high correlation are 5.56, 5.64 and 2.03 points. Correlation widens the gap at every firm, because more futures land near the line, where the caps decide the outcome.
+- **Bravo sits within noise of the warning line.** Its exact moderate figure, 4.89%, has a range that reaches 5.33%, so a different seed could put it on either side of 5%. That is why the alert uses the upper end of the range, and it corrects the Day 11 note that 10,000 futures keeps every warning clear of the line: that held for the before-caps figures only.
+
+**Design decisions**
+- **Caps against each future's own total,** the way the borrowing base measures them against total present value. Fixing each cap at today's dollar amount would be simpler but would miss the rising concentration in bad futures.
+- **New API fields instead of changing what old ones mean,** so anything reading the old fields keeps working.
+- **Warn on the upper end of the range** (a cautious "cannot rule it out" rule). A smaller simulation, with a wider range, would warn more readily; the alerts always run the same size, and `docs/assumptions.md` says so.
+
+**Next**
+1. The rest of Track A (verification): property-based tests (hypothesis), then the clean-clone check.
+2. Then the public-data items at the top of Track B.

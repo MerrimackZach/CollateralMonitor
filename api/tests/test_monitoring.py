@@ -17,7 +17,7 @@ def status(
     outstanding="100000",
     breached=False,
     deficiency="0",
-    breach_probability=0.0,
+    breach_range_high=0.0,
 ):
     return covenant_status(
         counted_value=Decimal(counted),
@@ -25,7 +25,7 @@ def status(
         min_coverage_ratio=MIN_RATIO,
         coverage_breached=breached,
         borrowing_base_deficiency=Decimal(deficiency),
-        breach_probability=breach_probability,
+        breach_range_high=breach_range_high,
     )
 
 
@@ -87,19 +87,19 @@ def test_borrowing_base_deficiency_is_a_breach():
 
 
 def test_simulated_breach_threshold_is_inclusive():
-    at = status(breach_probability=WATCH_BREACH_PROBABILITY)
-    under = status(breach_probability=0.0499)
+    at = status(breach_range_high=WATCH_BREACH_PROBABILITY)
+    under = status(breach_range_high=0.0499)
     assert levels(at)["simulated_breach"] == "watch"
     assert levels(under)["simulated_breach"] == "ok"
 
 
 def test_simulated_check_can_be_left_out():
-    r = status(breach_probability=None)
+    r = status(breach_range_high=None)
     assert "simulated_breach" not in levels(r)
 
 
 def test_nothing_outstanding_skips_cushion_and_simulation():
-    r = status(outstanding="0", breach_probability=0.5)
+    r = status(outstanding="0", breach_range_high=0.5)
     assert levels(r) == {"coverage": "ok", "borrowing_base": "ok"}
     assert r.cushion is None
     assert r.level == "ok"

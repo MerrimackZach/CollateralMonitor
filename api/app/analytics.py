@@ -29,9 +29,10 @@ from engine.monitoring import (
     covenant_status,
     outcome_bands,
 )
+from engine.scenario_caps import CapRules
 from engine.simulation import build_sim_cases, simulate_portfolio
 from engine.transition import LookupTransitionModel
-from engine.uncertainty import estimate
+from engine.uncertainty import estimate, wilson_interval
 from engine.valuation import DEFAULT_DISCOUNT_RATE, value_portfolio
 
 router = APIRouter(prefix="/firms/{firm_id}", tags=["analytics"])
@@ -63,6 +64,11 @@ def _interval(
     return ProbabilityIntervalOut(
         standard_error=e.standard_error, low=e.low, high=e.high
     )
+
+
+def _cap_rules(terms: FacilityTerms) -> CapRules:
+    """The facility's eligibility and concentration caps, for the simulation."""
+    return CapRules.from_terms(terms.advance_rates, terms.concentration_limits)
 
 
 def _base_and_covenants(
@@ -174,7 +180,14 @@ def get_covenant_status(firm_id: int, session: SessionDep):
             float(terms.outstanding),
             correlations=ALERT_CORRELATIONS,
             min_coverage_ratio=float(terms.min_coverage_ratio),
+            cap_rules=_cap_rules(terms),
         )
+
+    # Warn when the upper end of the exact figure's 95% range reaches the
+    # threshold: a breach risk that high cannot be ruled out.
+    range_high = None
+    if sim:
+        _, range_high = wilson_interval(sim.exact_breach_probability, sim.n_scenarios)
 
     status = covenant_status(
         counted_value=base.counted_value,
@@ -182,7 +195,7 @@ def get_covenant_status(firm_id: int, session: SessionDep):
         min_coverage_ratio=terms.min_coverage_ratio,
         coverage_breached=cov.coverage_breached,
         borrowing_base_deficiency=cov.borrowing_base_deficiency,
-        breach_probability=sim.covenant_breach_probability if sim else None,
+        breach_range_high=range_high,
     )
 
     return CovenantStatusOut(
@@ -213,6 +226,12 @@ def get_covenant_status(firm_id: int, session: SessionDep):
                 breach_probability=sim.covenant_breach_probability,
                 breach_interval=_interval(
                     sim.covenant_breach_probability,
+                    sim.n_scenarios,
+                    applies=sim.covenant_line > 0,
+                ),
+                exact_breach_probability=sim.exact_breach_probability,
+                exact_breach_interval=_interval(
+                    sim.exact_breach_probability,
                     sim.n_scenarios,
                     applies=sim.covenant_line > 0,
                 ),
@@ -255,10 +274,13 @@ def run_simulation(
         float(terms.outstanding),
         correlations=correlations,
         min_coverage_ratio=min_ratio,
+        cap_rules=_cap_rules(terms),
     )
 
+    # The outcome bar uses the exact figure: "below the covenant line" means
+    # below it as the loan counts collateral, after the caps.
     bands = outcome_bands(
-        result.shortfall_probability, result.covenant_breach_probability
+        result.shortfall_probability, result.exact_breach_probability
     )
 
     return SimulationOut(
@@ -283,6 +305,12 @@ def run_simulation(
         covenant_breach_probability=result.covenant_breach_probability,
         breach_interval=_interval(
             result.covenant_breach_probability,
+            result.n_scenarios,
+            applies=result.covenant_line > 0,
+        ),
+        exact_breach_probability=result.exact_breach_probability,
+        exact_breach_interval=_interval(
+            result.exact_breach_probability,
             result.n_scenarios,
             applies=result.covenant_line > 0,
         ),

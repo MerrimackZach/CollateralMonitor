@@ -152,9 +152,11 @@ export interface SimulationRun {
   shortfall_interval: ProbabilityInterval | null; // null when nothing is outstanding
   min_coverage_ratio: number;
   covenant_line: number;
-  covenant_breach_probability: number;
+  covenant_breach_probability: number; // before caps: raw value, a lower bound
   breach_interval: ProbabilityInterval | null; // null without a covenant line
-  outcome_bands: OutcomeBands;
+  exact_breach_probability: number; // after the concentration caps: the headline
+  exact_breach_interval: ProbabilityInterval | null;
+  outcome_bands: OutcomeBands; // built from the exact figure
   bin_edges: number[]; // one more edge than there are bins
   bin_counts: number[];
 }
@@ -182,8 +184,10 @@ export interface AlertSimulation {
   n_scenarios: number;
   seed: number;
   correlations: Record<string, number>;
-  breach_probability: number;
+  breach_probability: number; // before caps
   breach_interval: ProbabilityInterval | null; // null without a covenant line
+  exact_breach_probability: number; // after the caps; the alert uses its range
+  exact_breach_interval: ProbabilityInterval | null;
 }
 
 export interface Thresholds {

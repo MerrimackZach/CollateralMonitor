@@ -173,7 +173,9 @@ export function Histogram({ run }: { run: SimulationRun }) {
       <p className="muted">
         Bar height is the number of simulated futures (out of{" "}
         {run.n_scenarios.toLocaleString()}) that ended in that dollar range. Red
-        bars ended below the covenant line.
+        bars ended below the covenant line. The chart shows raw value, before
+        the concentration caps; the covenant counts value after them, so some
+        futures to the right of the line still breach.
       </p>
     </>
   );

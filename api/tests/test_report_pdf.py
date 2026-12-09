@@ -102,8 +102,21 @@ def test_bravo_pdf_shows_the_api_ranges(client, session):
         r = row.run
         # The ranges printed are the API's, formatted, never recalculated.
         assert pct_with_range(r.shortfall_probability, r.shortfall_interval) in text
-        assert pct_with_range(r.covenant_breach_probability, r.breach_interval) in text
+        # "Below covenant line" is the exact figure; "Before caps" the raw one.
+        assert (
+            pct_with_range(r.exact_breach_probability, r.exact_breach_interval) in text
+        )
+        assert pct(r.covenant_breach_probability) in text
     assert "95% range for sampling noise" in text
+    assert "Before caps" in text
+
+
+def test_bravo_pdf_explains_a_warning_raised_by_the_range(client, session):
+    # Bravo's moderate figure (4.89%) is under 5%, but its range reaches 5%.
+    report = gather_report(session, firm_id_named(client, "Demo Firm Bravo"))
+    words = " ".join(text_of(render_pdf(report)).split())  # undo line breaks
+    assert "so that risk can't be ruled out" in words
+    assert "A floor" not in words
 
 
 def test_pdf_title_names_the_firm(client, session):

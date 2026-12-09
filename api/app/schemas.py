@@ -119,13 +119,17 @@ class SimulationOut(BaseModel):
     # None when nothing is outstanding: there is no loan to fall short of.
     shortfall_interval: ProbabilityIntervalOut | None
     min_coverage_ratio: float
-    # Value below which the coverage covenant is breached. The breach
-    # probability uses raw simulated value, so it is a lower bound.
+    # Value below which the coverage covenant is breached.
     covenant_line: float
+    # Before caps: raw simulated value below the line. A lower bound.
     covenant_breach_probability: float
     # None when there is no covenant line (nothing outstanding).
     breach_interval: ProbabilityIntervalOut | None
-    outcome_bands: OutcomeBandsOut
+    # Exact: counted value (after eligibility and the concentration caps,
+    # applied inside every future) below the line. The headline figure.
+    exact_breach_probability: float
+    exact_breach_interval: ProbabilityIntervalOut | None
+    outcome_bands: OutcomeBandsOut  # built from the exact figure
     bin_edges: list[float]  # one more edge than there are bins
     bin_counts: list[int]
 
@@ -151,14 +155,17 @@ class AlertSimulationOut(BaseModel):
     n_scenarios: int
     seed: int
     correlations: dict[str, float]
-    breach_probability: float  # a lower bound, as in SimulationOut
+    breach_probability: float  # before caps: a lower bound, as in SimulationOut
     breach_interval: ProbabilityIntervalOut | None  # None without a covenant line
+    exact_breach_probability: float  # after the caps; the alert uses its range
+    exact_breach_interval: ProbabilityIntervalOut | None
 
 
 class ThresholdsOut(BaseModel):
     """Monitoring choices for when to warn. Not lender rules."""
 
     watch_cushion_share: float
+    # Compared with the upper end of the exact breach probability's 95% range.
     watch_breach_probability: float
 
 

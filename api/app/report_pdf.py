@@ -171,11 +171,19 @@ def _check_detail(key: str, level: str, report: ReportData) -> str:
             f"{money(c.available_credit)} of credit is still available."
         )
     if key == "simulated_breach" and c.simulation is not None:
-        return (
-            f"{pct(c.simulation.breach_probability)} of "
-            f"{c.simulation.n_scenarios:,} simulated futures (moderate correlation) "
-            "end below the covenant line. A floor: it ignores the caps."
+        sim = c.simulation
+        text = (
+            f"{pct(sim.exact_breach_probability)} of {sim.n_scenarios:,} simulated "
+            "futures (moderate correlation) end below the covenant line after the caps"
         )
+        if sim.exact_breach_interval is not None:
+            text += f" (95% range {pct_range(sim.exact_breach_interval)})"
+        text += f"; {pct(sim.breach_probability)} before caps."
+        threshold = c.thresholds.watch_breach_probability
+        interval = sim.exact_breach_interval
+        if interval and sim.exact_breach_probability < threshold <= interval.high:
+            text += f" The range reaches {pct(threshold)}, so that risk can't be ruled out."
+        return text
     return ""
 
 
@@ -235,7 +243,8 @@ def _covenant_section(report: ReportData) -> list:
         Paragraph(
             f"Warnings are monitoring choices, not lender rules: below "
             f"{pct(c.thresholds.watch_cushion_share)} cushion, or at "
-            f"{pct(c.thresholds.watch_breach_probability)} simulated breach risk.",
+            f"{pct(c.thresholds.watch_breach_probability)} at the top of the simulated "
+            "breach risk's 95% range.",
             SMALL,
         ),
     ]
@@ -358,7 +367,17 @@ def _composition(report: ReportData) -> list:
 
 
 def _risk(report: ReportData) -> list:
-    rows = [["Correlation", "P10", "P50", "P90", "Below loan", "Below covenant line"]]
+    rows = [
+        [
+            "Correlation",
+            "P10",
+            "P50",
+            "P90",
+            "Below loan",
+            "Below covenant line",
+            "Before caps",
+        ]
+    ]
     for row in report.simulations:
         r = row.run
         has_loan = r.outstanding_balance > 0
@@ -374,21 +393,25 @@ def _risk(report: ReportData) -> list:
                     else "no loan"
                 ),
                 (
-                    pct_with_range(r.covenant_breach_probability, r.breach_interval)
+                    pct_with_range(r.exact_breach_probability, r.exact_breach_interval)
                     if has_loan
                     else "no loan"
                 ),
+                pct(r.covenant_breach_probability) if has_loan else "",
             ]
         )
     first = report.simulations[0].run
     # The probability columns are wide enough for a range on the same line;
     # a second line per row would push the page past one sheet.
+    widths = [0.9, 0.75, 0.75, 0.75, 1.45, 1.6, 0.9]
     return [
         Paragraph("Simulated risk", SECTION),
-        _table(rows, [1.0 * inch, 0.8 * inch, 0.8 * inch, 0.8 * inch, 1.55 * inch, 1.7 * inch]),
+        _table(rows, [w * inch for w in widths]),
         Paragraph(
             f"{first.n_scenarios:,} simulated futures per setting (seed {first.seed}); "
-            f"brackets show the 95% range for sampling noise. "
+            f"brackets show the 95% range for sampling noise. \"Below covenant line\" "
+            f"counts collateral after the concentration caps, as the loan does; "
+            f"\"Before caps\" compares raw value with the line. "
             f"P10 is a bad-but-plausible outcome (1 in 10 futures end lower); P90 a good one. "
             f"Loan balance {money(first.outstanding_balance)}; covenant line "
             f"{money(first.covenant_line)}.",
@@ -403,9 +426,10 @@ def _notes() -> list:
         Paragraph(
             "Every figure comes from the CollateralMonitor API. The 12% discount rate, "
             "win probabilities and durations are placeholders, not measured values. "
-            "Correlation settings are assumptions. Simulated covenant breach compares raw "
-            "value with the covenant line, before concentration caps, so the true figure "
-            "is at least as high. The ranges cover sampling noise only, not wrong assumptions.",
+            "Correlation settings are assumptions. Simulated covenant breach applies "
+            "eligibility and the concentration caps inside every simulated future, each "
+            "measured against that future's own total. The ranges cover sampling noise "
+            "only, not wrong assumptions.",
             SMALL,
         ),
     ]

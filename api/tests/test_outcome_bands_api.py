@@ -17,11 +17,11 @@ def simulate(client, fid, params=None):
 
 def test_bands_follow_from_shortfall_and_breach(client):
     # Bravo at high correlation has both breaches and shortfalls, so all three
-    # bands are in play.
+    # bands are in play. The bands use the exact breach figure (after the caps).
     body = simulate(client, firm_id_named(client, "Demo Firm Bravo"), HIGH)
     bands = body["outcome_bands"]
     shortfall = body["shortfall_probability"]
-    breach = body["covenant_breach_probability"]
+    breach = body["exact_breach_probability"]
 
     assert bands["below_loan"] == pytest.approx(shortfall)
     assert bands["between"] == pytest.approx(breach - shortfall)

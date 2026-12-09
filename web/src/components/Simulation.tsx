@@ -164,7 +164,7 @@ export function Simulation({ firmId }: { firmId: number }) {
         <>
           <p className="headline">
             Out of 100 simulated futures,{" "}
-            {phrase(run.covenant_breach_probability)} end below the covenant
+            {phrase(run.exact_breach_probability)} end below the covenant
             line and {phrase(run.shortfall_probability)} end below the loan
             balance.
           </p>
@@ -224,10 +224,10 @@ export function Simulation({ firmId }: { firmId: number }) {
           />
           <StatCard
             label="Covenant breach probability"
-            value={formatPercent(run.covenant_breach_probability)}
+            value={formatPercent(run.exact_breach_probability)}
             note={rangeNote(
-              run.breach_interval,
-              "at least this; before concentration caps",
+              run.exact_breach_interval,
+              `after concentration caps; ${formatPercent(run.covenant_breach_probability)} before caps`,
             )}
           />
         </div>
@@ -237,9 +237,10 @@ export function Simulation({ firmId }: { firmId: number }) {
         Based on {n.toLocaleString()} simulated futures per setting (seed{" "}
         {run.seed}). A run with a different seed gives slightly different
         probabilities; the 95% range shows how far that sampling noise could
-        move each one. The covenant figure compares raw simulated
-        value to the covenant line, while the real covenant counts value after
-        concentration caps, so the true figure is higher.
+        move each one. The covenant figure counts collateral the way the loan
+        does: eligibility and the concentration caps are applied inside every
+        simulated future. The before-caps figure compares raw value with the
+        line, for comparison.
       </p>
     </section>
   );

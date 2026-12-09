@@ -48,19 +48,25 @@ function describe(check: Check, s: CovenantStatus): string {
 
     case "simulated_breach": {
       if (s.simulation === null) return "";
-      const p = s.simulation.breach_probability;
-      const n = s.simulation.n_scenarios.toLocaleString();
-      const range = s.simulation.breach_interval;
-      return (
+      const sim = s.simulation;
+      const p = sim.exact_breach_probability;
+      const n = sim.n_scenarios.toLocaleString();
+      const range = sim.exact_breach_interval;
+      const threshold = s.thresholds.watch_breach_probability;
+      let text =
         (p === 0
           ? `None of ${n} simulated futures`
           : `About ${(p * 100).toFixed(1)}% of ${n} simulated futures`) +
-        " (moderate correlation) end below the covenant line" +
-        (range === null
-          ? "."
-          : `; allowing for sampling noise, the true share is likely ${formatRange(range)}.`) +
-        " This is a floor, because it ignores the concentration caps."
-      );
+        ` (moderate correlation) end below the covenant line once the concentration caps are applied (${formatPercent(sim.breach_probability)} before caps).`;
+      if (range !== null) {
+        text += ` Allowing for sampling noise, the true share is likely ${formatRange(range)}.`;
+        // The level itself comes from the API; this only explains a warning
+        // raised by the range rather than by the figure.
+        if (p < threshold && range.high >= threshold) {
+          text += ` That range reaches ${formatPercent(threshold)}, so a breach risk that high can't be ruled out.`;
+        }
+      }
+      return text;
     }
   }
 }
@@ -101,7 +107,7 @@ export function CovenantAlerts({ firmId }: { firmId: number }) {
         Warnings are dashboard settings, not lender rules: one appears when
         less than {formatPercent(data.thresholds.watch_cushion_share)} of
         counted collateral stands between the firm and a coverage breach, or
-        when simulated breach risk reaches{" "}
+        when the 95% range of simulated breach risk reaches{" "}
         {formatPercent(data.thresholds.watch_breach_probability)}.
       </p>
     </section>
