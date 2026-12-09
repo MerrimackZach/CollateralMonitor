@@ -1,0 +1,182 @@
+"""Compare the old covenant breach figure (a lower bound) with the exact one.
+
+The old figure compares raw simulated value with the covenant line. The exact
+figure applies eligibility and the concentration caps inside every simulated
+future first, the way the loan counts collateral. This report runs both on
+every seeded firm at each correlation setting and prints or saves a table.
+
+    python -m app.exact_covenant_report                              # print it
+    python -m app.exact_covenant_report --write ../docs/exact_covenant.md  # save it
+"""
+import argparse
+from dataclasses import dataclass
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.database import SessionLocal
+from app.models import Firm
+from app.report import SIM_SETTINGS
+from app.services import load_case_inputs, load_facility_terms
+from engine.borrowing_base import compute_borrowing_base
+from engine.monitoring import WATCH_BREACH_PROBABILITY
+from engine.scenario_caps import CapRules
+from engine.simulation import build_sim_cases, simulate_portfolio
+from engine.transition import LookupTransitionModel
+from engine.uncertainty import wilson_interval
+from engine.valuation import DEFAULT_DISCOUNT_RATE, value_portfolio
+
+SCENARIOS = 10_000  # what the dashboard and the alerts run
+SEED = 42
+MODEL = LookupTransitionModel()
+
+
+@dataclass(frozen=True)
+class ExactRow:
+    setting: str  # "Independent", "Moderate" or "High"
+    n_scenarios: int
+    lower_bound: float  # raw value below the covenant line
+    exact: float  # counted value (after the caps) below the line
+
+
+@dataclass(frozen=True)
+class FirmComparison:
+    name: str
+    covenant_line: Decimal
+    present_value: Decimal  # today, before any caps
+    counted_value: Decimal  # today, after eligibility and the caps
+    rows: list[ExactRow]
+
+
+def compare_firm(
+    session: Session, name: str, n_scenarios: int = SCENARIOS, seed: int = SEED
+) -> FirmComparison:
+    """Run the lower bound and the exact figure for one firm at every setting."""
+    cases = load_case_inputs(session, name)
+    terms = load_facility_terms(session, name)
+    valuation = value_portfolio(cases, MODEL)
+    base = compute_borrowing_base(
+        cases,
+        valuation.case_valuations,
+        advance_rates=terms.advance_rates,
+        concentration_limits=terms.concentration_limits,
+        commitment=terms.commitment,
+        outstanding=terms.outstanding,
+    )
+    rules = CapRules.from_terms(terms.advance_rates, terms.concentration_limits)
+    sim_cases = build_sim_cases(cases, MODEL)
+
+    rows = []
+    for setting, correlations in SIM_SETTINGS.items():
+        result = simulate_portfolio(
+            sim_cases,
+            n_scenarios,
+            seed,
+            float(DEFAULT_DISCOUNT_RATE),
+            float(terms.outstanding),
+            correlations=correlations,
+            min_coverage_ratio=float(terms.min_coverage_ratio),
+            cap_rules=rules,
+        )
+        rows.append(
+            ExactRow(
+                setting=setting,
+                n_scenarios=n_scenarios,
+                lower_bound=result.covenant_breach_probability,
+                exact=result.exact_breach_probability,
+            )
+        )
+    return FirmComparison(
+        name=name,
+        covenant_line=terms.min_coverage_ratio * terms.outstanding,
+        present_value=base.total_present_value,
+        counted_value=base.counted_value,
+        rows=rows,
+    )
+
+
+def _pct(p: float) -> str:
+    return f"{p * 100:.2f}%"
+
+
+def _with_range(p: float, n: int) -> str:
+    low, high = wilson_interval(p, n)
+    return f"{_pct(p)} ({_pct(low)} to {_pct(high)})"
+
+
+def _warning(p: float) -> str:
+    return "warn" if p >= WATCH_BREACH_PROBABILITY else "ok"
+
+
+def _section(firm: FirmComparison) -> list[str]:
+    share = firm.counted_value / firm.present_value if firm.present_value else Decimal(0)
+    lines = [
+        f"## {firm.name}",
+        "",
+        f"Covenant line ${firm.covenant_line:,.0f}. Today: present value "
+        f"${firm.present_value:,.0f}, counted value ${firm.counted_value:,.0f} "
+        f"({share * 100:.1f}% of present value counts).",
+        "",
+        "| Correlation | Lower bound (raw value) | Exact (after caps) "
+        "| Difference | 5% warning |",
+        "| --- | ---: | ---: | ---: | --- |",
+    ]
+    for r in firm.rows:
+        lines.append(
+            f"| {r.setting} "
+            f"| {_with_range(r.lower_bound, r.n_scenarios)} "
+            f"| {_with_range(r.exact, r.n_scenarios)} "
+            f"| {(r.exact - r.lower_bound) * 100:+.2f} pts "
+            f"| {_warning(r.lower_bound)} -> {_warning(r.exact)} |"
+        )
+    return lines
+
+
+def build_report(
+    session: Session,
+    n_scenarios: int = SCENARIOS,
+    seed: int = SEED,
+    as_of: date | None = None,
+) -> str:
+    """The whole report as Markdown text."""
+    lines = [
+        "# Exact covenant test",
+        "",
+        f"Generated by `python -m app.exact_covenant_report` on "
+        f"{(as_of or date.today()).isoformat()}. Synthetic data.",
+        "",
+        f"Each firm is simulated with {n_scenarios:,} scenarios (seed {seed}) at each "
+        "correlation setting. \"Lower bound\" is the share of futures whose raw value "
+        "ends below the covenant line, the figure the app showed before. \"Exact\" "
+        "first applies eligibility and the concentration caps inside each future, "
+        "measured against that future's own total, the way the loan counts "
+        "collateral. Both come from the same futures, so the difference is the caps "
+        "alone, not sampling noise. Ranges are 95% Wilson ranges. The warning column "
+        f"uses the dashboard's {WATCH_BREACH_PROBABILITY:.0%} threshold.",
+    ]
+    names = session.scalars(select(Firm.name).order_by(Firm.name)).all()
+    for name in names:
+        lines += ["", *_section(compare_firm(session, name, n_scenarios, seed))]
+    return "\n".join(lines) + "\n"
+
+
+def main(argv: list[str] | None = None, n_scenarios: int = SCENARIOS) -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--write", metavar="PATH", help="save the report to this file")
+    args = parser.parse_args(argv)
+
+    with SessionLocal() as session:
+        report = build_report(session, n_scenarios=n_scenarios)
+
+    if args.write:
+        Path(args.write).write_text(report)
+        print(f"wrote {args.write}")
+    else:
+        print(report)
+
+
+if __name__ == "__main__":
+    main()

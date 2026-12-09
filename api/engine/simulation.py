@@ -1,10 +1,12 @@
 import math
+from collections.abc import Iterator
 from dataclasses import dataclass
 from statistics import NormalDist
 
 import numpy as np
 
 from engine.inputs import CaseInput
+from engine.scenario_caps import Bucket, CapRules, cap_one_case, counted_from_buckets
 from engine.transition import TransitionModel
 
 _NORMAL = NormalDist()  # standard normal distribution, from the standard library
@@ -19,6 +21,9 @@ class SimCase:
     fee_mode: float     # most likely fee
     fee_high: float
     group: str = "default"  # cases in the same group share one luck shock
+    # Only the exact covenant test reads these two (see engine/scenario_caps.py).
+    case_type: str = ""
+    jurisdiction: str = ""
 
 
 DURATION_SIGMA = 0.5  # how spread out resolution times are
@@ -68,6 +73,64 @@ def simulate_case(
     return np.where(won, fees * discount, 0.0)
 
 
+def _case_values(
+    cases: list[SimCase],
+    n_scenarios: int,
+    seed: int,
+    annual_discount_rate: float,
+    correlations: dict[str, float],
+) -> Iterator[tuple[SimCase, np.ndarray]]:
+    """Each case with its value in every scenario, in a fixed order.
+
+    A fresh generator from the seed means two calls draw exactly the same
+    random numbers, so the same futures can be replayed.
+    """
+    rng = np.random.default_rng(seed)  # one generator for the whole run
+    shocks: dict[str, np.ndarray] = {}  # one shared shock per group
+    for case in cases:
+        if case.group not in shocks:
+            shocks[case.group] = rng.standard_normal(n_scenarios)
+        yield case, simulate_case(
+            case,
+            n_scenarios,
+            rng,
+            annual_discount_rate,
+            shock=shocks[case.group],
+            correlation=correlations.get(case.group, 0.0),
+        )
+
+
+def _counted_values(
+    cases: list[SimCase],
+    n_scenarios: int,
+    seed: int,
+    annual_discount_rate: float,
+    correlations: dict[str, float],
+    totals: np.ndarray,
+    rules: CapRules,
+) -> np.ndarray:
+    """Replay the futures and return counted value (after the caps) in each.
+
+    The caps are shares of each future's total, which is only known after every
+    case is drawn. So the futures are drawn twice: once for the totals, then
+    again here, capping each case as it arrives and keeping only one running
+    sum per (jurisdiction, case type). Memory stays small at any scenario count.
+    """
+    buckets: dict[Bucket, np.ndarray] = {}
+    replayed = np.zeros(n_scenarios)
+    for case, values in _case_values(
+        cases, n_scenarios, seed, annual_discount_rate, correlations
+    ):
+        replayed += values
+        key = (case.jurisdiction, case.case_type)
+        buckets[key] = buckets.get(key, 0.0) + cap_one_case(
+            values, case.case_type, totals, rules
+        )
+    if not np.array_equal(replayed, totals):
+        raise RuntimeError("the replay drew different futures from the first pass")
+    return counted_from_buckets(buckets, totals, rules)
+
+
 @dataclass(frozen=True)
 class SimulationResult:
     n_scenarios: int
@@ -79,9 +142,12 @@ class SimulationResult:
     outstanding_balance: float
     shortfall_probability: float
     covenant_line: float  # value below which the coverage covenant is breached
-    covenant_breach_probability: float
+    covenant_breach_probability: float  # raw value below the line: a lower bound
     bin_edges: tuple[float, ...]  # one more edge than there are bins
     bin_counts: tuple[int, ...]  # scenarios falling in each bin
+    # Counted value (after eligibility and the concentration caps) below the
+    # line: the covenant as the loan defines it. None when no cap rules were given.
+    exact_breach_probability: float | None = None
 
 
 def simulate_portfolio(
@@ -93,40 +159,48 @@ def simulate_portfolio(
     correlations: dict[str, float] | None = None,
     min_coverage_ratio: float = 0.0,
     n_bins: int = DEFAULT_BINS,
+    cap_rules: CapRules | None = None,
 ) -> SimulationResult:
     """correlations maps a group name to its rho (0 to 1). Missing groups get 0.
 
-    The covenant line is min_coverage_ratio times the outstanding balance. It
-    is compared with raw simulated value, so the breach probability is a lower
-    bound: the real covenant counts value after concentration caps, which is
-    never more than raw value.
+    The covenant line is min_coverage_ratio times the outstanding balance.
+    covenant_breach_probability compares it with raw simulated value, so it is
+    a lower bound: the real covenant counts value after concentration caps,
+    which is never more than raw value. With cap_rules, the same futures are
+    replayed with the caps applied, giving exact_breach_probability.
     """
     correlations = correlations or {}
     for group, rho in correlations.items():
         if not 0.0 <= rho <= 1.0:
             raise ValueError(f"correlation for {group!r} must be 0 to 1, got {rho}")
 
-    rng = np.random.default_rng(seed)  # one generator for the whole run
-
-    shocks: dict[str, np.ndarray] = {}  # one shared shock per group
     totals = np.zeros(n_scenarios)  # portfolio value in each scenario
-    for case in cases:
-        if case.group not in shocks:
-            shocks[case.group] = rng.standard_normal(n_scenarios)
-        totals += simulate_case(
-            case,
-            n_scenarios,
-            rng,
-            annual_discount_rate,
-            shock=shocks[case.group],
-            correlation=correlations.get(case.group, 0.0),
-        )
+    for _, values in _case_values(
+        cases, n_scenarios, seed, annual_discount_rate, correlations
+    ):
+        totals += values
 
     p10, p50, p90 = np.percentile(totals, [10, 50, 90])
     shortfall = float((totals < outstanding_balance).mean())
 
     covenant_line = min_coverage_ratio * outstanding_balance
     breach = float((totals < covenant_line).mean()) if covenant_line > 0 else 0.0
+
+    exact_breach = None
+    if cap_rules is not None:
+        if covenant_line > 0:
+            counted = _counted_values(
+                cases,
+                n_scenarios,
+                seed,
+                annual_discount_rate,
+                correlations,
+                totals,
+                cap_rules,
+            )
+            exact_breach = float((counted < covenant_line).mean())
+        else:
+            exact_breach = 0.0
 
     counts, edges = np.histogram(totals, bins=n_bins)
 
@@ -143,6 +217,7 @@ def simulate_portfolio(
         covenant_breach_probability=breach,
         bin_edges=tuple(float(e) for e in edges),
         bin_counts=tuple(int(c) for c in counts),
+        exact_breach_probability=exact_breach,
     )
 
 
@@ -161,6 +236,8 @@ def build_sim_cases(cases: list[CaseInput], model: TransitionModel) -> list[SimC
                 fee_mode=fee,
                 fee_high=fee,
                 group=case.case_type,  # mass torts shocked together, etc.
+                case_type=case.case_type,
+                jurisdiction=case.jurisdiction,
             )
         )
     return sim_cases
