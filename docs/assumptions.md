@@ -167,3 +167,20 @@ scenarios with seed 42. The API accepts 100 to 200,000 (`scenarios=` on
 - A fixed seed makes every result reproducible: the same seed and settings always give
   the same numbers. A different seed gives slightly different numbers, usually inside
   the 95% range.
+
+## Known interactions
+
+Found by the property-based tests (`api/tests/test_properties.py`). Neither affects the
+demo firms; both are recorded so they are known rather than rediscovered.
+
+- **Adding a case can lower counted value when caps are tight and overlap.** The
+  jurisdiction cap is applied before the case-type cap. A new case can take part of its
+  jurisdiction's capped room, squeezing the cases already there, and then its own type
+  cap can discard most of its share. Example (jurisdiction cap 40%, class-action cap
+  5%): a CA class action ($400) and a NY PI case ($300) count $315; adding a NY class
+  action ($400) lowers counted value to $243.57. A pinned test keeps this example. The
+  right order for overlapping caps is a question for the practitioner review.
+- **Case order can move counted value by one cent.** When a jurisdiction is over its
+  cap, its cases are scaled by a fraction with many decimal places; adding them in a
+  different order can move a total that sits exactly on a half cent by one cent. The
+  dashboard and PDF show whole dollars, and no demo firm's borrowing base changes.

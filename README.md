@@ -48,7 +48,7 @@ The engine knows nothing about the database or the web: it takes plain values an
 
 ## Quick start
 
-You need Docker Desktop and Node.js.
+You need Docker Desktop and Node.js 22.12 or newer (the dashboard's build tool, Vite, refuses older versions; CI uses Node 26). Check with `node --version`.
 
 ```bash
 git clone https://github.com/MerrimackZach/CollateralMonitor.git
@@ -69,7 +69,7 @@ pip install -r requirements.txt
 python -m pytest --cov=app --cov=engine --cov-report=term-missing
 ```
 
-- **202 tests; 98% line coverage** across `app` and `engine` (last measured on Day 9, at 180 tests). Every engine module and every API endpoint module is at 100%; the uncovered lines are command-line entry points and two defensive fallbacks.
+- **261 tests; 98% line coverage** across `app` and `engine` (last measured on Day 9, at 180 tests). Every engine module and every API endpoint module is at 100%; the uncovered lines are command-line entry points and two defensive fallbacks.
 - The tests need the seeded database from the quick start. API tests run inside a transaction that is rolled back, so the demo data never changes.
 - **GitHub Actions** runs ruff, the migrations, the seed and the full test suite against a fresh Postgres, plus ESLint and the dashboard build, on every push.
 
@@ -560,3 +560,26 @@ The averages barely move (about $10.49M to $10.52M), but the spread widens, whic
 **Next**
 1. The rest of Track A (verification): property-based tests (hypothesis), then the clean-clone check.
 2. Then the public-data items at the top of Track B.
+
+### Day 12: Property-based tests
+
+**Goal:** Check the rules hold for any portfolio, not just the three demo firms. A normal test checks one example chosen by hand; a property-based test states a rule that must always be true and lets a library (hypothesis) invent hundreds of random portfolios to try to break it. When one fails, hypothesis shrinks it to the smallest portfolio that still fails, which makes the bug easy to read.
+
+**Done**
+- **12 property tests** (`api/tests/test_properties.py`): random cases (fees from $1 to $5M across five states), portfolios of 0 to 25 cases, and random facility terms with each cap switched on or off. Each property runs 150 random examples (the slower simulation check runs 25).
+- **The rules checked:** available credit is never negative and never above the borrowing base; counted value is between zero and present value, and counted plus excluded equals present value; the base is never more than counted value times the highest advance rate; the order of cases does not change the answer; more debt never frees up credit; doubling every fee doubles the value; a higher discount rate lowers value; the overall alert level is the worst single check, and a breach shows exactly when a covenant fails; the per-future caps agree with the Decimal borrowing base; a capped future never counts more than its raw value; and the exact breach figure is never below the before-caps figure.
+- **Known interactions written down** (`docs/assumptions.md`, "Known interactions"): two behaviors the tests found that are working as designed.
+
+**Testing:** 261 passing tests (249 plus 12). Deliberately broken versions of the code (allowing negative credit, ignoring the discount rate, skipping the single-case cap) each made a property test fail.
+
+**What the tests found**
+- **Order can move the answer by one cent.** The jurisdiction cap scales values pro rata, and adding those scaled values in a different order can land on a half cent that rounds the other way. The order test allows one cent for this.
+- **Adding a case can lower counted value when caps overlap.** The jurisdiction cap runs before the case-type cap, so a new case can push its state over 25% and shrink other cases in that state, which then changes how much of the type cap is used. A pinned test records a small example (counted value falls from $315.00 to $243.57). The caps run in the order written in `docs/assumptions.md`, so the engine stays as it is.
+
+**Design decisions**
+- **Document, don't "fix," the two interactions.** Both follow from applying the caps in their documented order; changing the order would change the rules, not fix a bug.
+- **Tolerances are stated in cents,** never hidden: one cent for order, one cent per case for doubling fees.
+
+**Next**
+1. The clean-clone check (mostly covered by setting up the MacBook; the Node version note above closes the gap it found).
+2. Then Track B: public court data (FJC Integrated Database, uscourts.gov caseload tables, JPML MDL reports), the Roundup and Paraquat case studies, and a Tableau Public dashboard.
