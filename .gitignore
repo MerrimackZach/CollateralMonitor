@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Track B: downloaded public data (large; contains party names)
+validation/raw/
