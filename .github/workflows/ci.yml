@@ -46,7 +46,7 @@ jobs:
         run: pip install -r api/requirements.txt
 
       - name: Lint (ruff)
-        run: ruff check api
+        run: ruff check api validation
 
       - name: Apply migrations
         working-directory: api

@@ -13,7 +13,7 @@ Public court data covers **every** federal case. A litigation lender funds only 
 - **What it is:** a case-by-case record of federal civil cases, reported by the courts to the Administrative Office of the U.S. Courts and published by the Federal Judicial Center (the judiciary's research agency). Each row is one case, with its court, filing date, termination date, nature of suit (the case category), how it ended, and whether it was filed as a class action.
 - **Page:** https://www.fjc.gov/research/idb (civil files: https://www.fjc.gov/node/13146)
 - **Files we use:**
-  - `cv22to26.zip`: the five-year file, fiscal years 2022 to 2026, including cases still pending on September 30, 2026. Tab-delimited text inside a ZIP. This is the default download: big enough for solid statistics, small enough for a laptop.
+  - `cv22to26.zip`: the five-year file, fiscal years 2022 to 2026, including cases still pending on September 30, 2026. A SAS dataset (`cv22to26.sas7bdat`, about 550 MB unzipped) inside a ZIP; pandas reads this format directly with `pd.read_sas`. This is the default download: big enough for solid statistics, small enough for a laptop.
   - `cv88on_0.zip`: the cumulative file, 1988 onward. Optional (`--full`), for long-run trends; it is much larger.
   - The civil codebook (PDF), which explains every field and code.
 - **How we use it:** median and spread of time from filing to termination, the share of cases that settle, are dismissed or reach judgment, and the share still pending after three years, broken out by case category, court and filing year. Only aggregates are published from this project; individual case rows stay on your computer.
