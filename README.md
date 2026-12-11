@@ -583,3 +583,23 @@ The averages barely move (about $10.49M to $10.52M), but the spread widens, whic
 **Next**
 1. The clean-clone check (mostly covered by setting up the MacBook; the Node version note above closes the gap it found).
 2. Then Track B: public court data (FJC Integrated Database, uscourts.gov caseload tables, JPML MDL reports), the Roundup and Paraquat case studies, and a Tableau Public dashboard.
+
+### Day 12, part 2: Clean-clone check
+
+**Goal:** Prove that someone with only the README can run the project. CI already builds and tests a fresh machine on every push; this check covers what CI does not: a person following the written steps, and the dashboard.
+
+**Done**
+- Cloned the repo into a new folder with a different name (`CollateralMonitorClean`), so Docker Compose created its own containers and an empty database volume instead of reusing the working copy's data. The working copy was stopped first, since both use ports 5432 and 8000.
+- Followed the README's quick start and test steps word for word: `docker compose up -d --build`, the seed, a new venv, `pip install -r requirements.txt`, the test run with coverage, then `npm ci && npm run dev`.
+
+**Results**
+- The image built from scratch and the migrations ran on start; the seed loaded 73, 292 and 328 cases for Alpha, Bravo and Charlie, the same as the working copy (the generator is seeded).
+- **261 tests passed with 98% line coverage**, installing only from the pinned `requirements.txt` (including hypothesis).
+- The dashboard started on Node 26 and showed the same figures as the working copy for all three firms.
+- The one gap found earlier, on the MacBook, was the Node version: Node 18 cannot run Vite 8. The quick start now states Node.js 22.12 or newer.
+
+**Notes**
+- `npm ci` reports one low-severity advisory and a notice that `fsevents` (a macOS file-watching helper Vite uses) has an install script. Neither affects the build; dependency updates are left for a separate, tested change rather than an automatic `npm audit fix`.
+
+**Next**
+Track A (verification) is complete. Next is Track B: public court data sources and a download script.
