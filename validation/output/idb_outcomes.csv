@@ -1,0 +1,382 @@
+fy_ended,case_group,mdl,class_action,outcome,cases,share
+2022,other,False,False,judgment before trial,32063,0.2157
+2022,other,False,False,other dismissal,26036,0.1752
+2022,other,False,False,settled,38688,0.2603
+2022,other,False,False,stayed or statistically closed,4602,0.031
+2022,other,False,False,transferred or remanded,13185,0.0887
+2022,other,False,False,trial verdict,1120,0.0075
+2022,other,False,False,voluntary dismissal,32932,0.2216
+2022,other,False,True,judgment before trial,1101,0.1278
+2022,other,False,True,other dismissal,1124,0.1304
+2022,other,False,True,settled,2861,0.332
+2022,other,False,True,stayed or statistically closed,294,0.0341
+2022,other,False,True,transferred or remanded,465,0.054
+2022,other,False,True,trial verdict,18,0.0021
+2022,other,False,True,voluntary dismissal,2755,0.3197
+2022,other,True,False,judgment before trial,37,0.1418
+2022,other,True,False,other dismissal,60,0.2299
+2022,other,True,False,settled,53,0.2031
+2022,other,True,False,stayed or statistically closed,7,0.0268
+2022,other,True,False,transferred or remanded,30,0.1149
+2022,other,True,False,trial verdict,4,0.0153
+2022,other,True,False,voluntary dismissal,70,0.2682
+2022,other,True,True,judgment before trial,108,0.4596
+2022,other,True,True,other dismissal,77,0.3277
+2022,other,True,True,settled,23,0.0979
+2022,other,True,True,stayed or statistically closed,11,0.0468
+2022,other,True,True,transferred or remanded,4,0.017
+2022,other,True,True,voluntary dismissal,12,0.0511
+2022,personal injury,False,False,judgment before trial,1302,0.0748
+2022,personal injury,False,False,other dismissal,2961,0.1701
+2022,personal injury,False,False,settled,7876,0.4523
+2022,personal injury,False,False,stayed or statistically closed,365,0.021
+2022,personal injury,False,False,transferred or remanded,2012,0.1156
+2022,personal injury,False,False,trial verdict,270,0.0155
+2022,personal injury,False,False,voluntary dismissal,2626,0.1508
+2022,personal injury,False,True,judgment before trial,22,0.1023
+2022,personal injury,False,True,other dismissal,36,0.1674
+2022,personal injury,False,True,settled,26,0.1209
+2022,personal injury,False,True,stayed or statistically closed,13,0.0605
+2022,personal injury,False,True,transferred or remanded,57,0.2651
+2022,personal injury,False,True,voluntary dismissal,61,0.2837
+2022,personal injury,True,False,judgment before trial,198,0.5103
+2022,personal injury,True,False,other dismissal,55,0.1418
+2022,personal injury,True,False,settled,23,0.0593
+2022,personal injury,True,False,stayed or statistically closed,2,0.0052
+2022,personal injury,True,False,transferred or remanded,49,0.1263
+2022,personal injury,True,False,voluntary dismissal,61,0.1572
+2022,personal injury,True,True,judgment before trial,1,0.1667
+2022,personal injury,True,True,other dismissal,1,0.1667
+2022,personal injury,True,True,voluntary dismissal,4,0.6667
+2022,product liability,False,False,judgment before trial,224,0.0377
+2022,product liability,False,False,other dismissal,734,0.1234
+2022,product liability,False,False,settled,1646,0.2768
+2022,product liability,False,False,stayed or statistically closed,165,0.0277
+2022,product liability,False,False,transferred or remanded,2328,0.3915
+2022,product liability,False,False,trial verdict,28,0.0047
+2022,product liability,False,False,voluntary dismissal,821,0.1381
+2022,product liability,False,True,judgment before trial,13,0.0491
+2022,product liability,False,True,other dismissal,45,0.1698
+2022,product liability,False,True,settled,44,0.166
+2022,product liability,False,True,stayed or statistically closed,16,0.0604
+2022,product liability,False,True,transferred or remanded,121,0.4566
+2022,product liability,False,True,voluntary dismissal,26,0.0981
+2022,product liability,True,False,judgment before trial,160,0.0021
+2022,product liability,True,False,other dismissal,54526,0.7142
+2022,product liability,True,False,settled,8119,0.1063
+2022,product liability,True,False,stayed or statistically closed,1106,0.0145
+2022,product liability,True,False,transferred or remanded,214,0.0028
+2022,product liability,True,False,trial verdict,22,0.0003
+2022,product liability,True,False,voluntary dismissal,12197,0.1598
+2022,product liability,True,True,judgment before trial,22,0.1964
+2022,product liability,True,True,other dismissal,39,0.3482
+2022,product liability,True,True,settled,17,0.1518
+2022,product liability,True,True,stayed or statistically closed,6,0.0536
+2022,product liability,True,True,transferred or remanded,13,0.1161
+2022,product liability,True,True,voluntary dismissal,15,0.1339
+2023,other,False,False,judgment before trial,27226,0.1872
+2023,other,False,False,other dismissal,28329,0.1948
+2023,other,False,False,settled,37439,0.2574
+2023,other,False,False,stayed or statistically closed,4025,0.0277
+2023,other,False,False,transferred or remanded,12417,0.0854
+2023,other,False,False,trial verdict,1103,0.0076
+2023,other,False,False,voluntary dismissal,34923,0.2401
+2023,other,False,True,judgment before trial,975,0.1215
+2023,other,False,True,other dismissal,1176,0.1466
+2023,other,False,True,settled,2468,0.3077
+2023,other,False,True,stayed or statistically closed,364,0.0454
+2023,other,False,True,transferred or remanded,557,0.0694
+2023,other,False,True,trial verdict,25,0.0031
+2023,other,False,True,voluntary dismissal,2457,0.3063
+2023,other,True,False,judgment before trial,19,0.0766
+2023,other,True,False,other dismissal,48,0.1935
+2023,other,True,False,settled,22,0.0887
+2023,other,True,False,stayed or statistically closed,45,0.1815
+2023,other,True,False,transferred or remanded,53,0.2137
+2023,other,True,False,trial verdict,1,0.004
+2023,other,True,False,voluntary dismissal,60,0.2419
+2023,other,True,True,judgment before trial,8,0.0468
+2023,other,True,True,other dismissal,72,0.4211
+2023,other,True,True,settled,19,0.1111
+2023,other,True,True,stayed or statistically closed,32,0.1871
+2023,other,True,True,transferred or remanded,7,0.0409
+2023,other,True,True,voluntary dismissal,33,0.193
+2023,personal injury,False,False,judgment before trial,1270,0.0699
+2023,personal injury,False,False,other dismissal,3350,0.1845
+2023,personal injury,False,False,settled,8145,0.4485
+2023,personal injury,False,False,stayed or statistically closed,369,0.0203
+2023,personal injury,False,False,transferred or remanded,2144,0.118
+2023,personal injury,False,False,trial verdict,217,0.0119
+2023,personal injury,False,False,voluntary dismissal,2667,0.1468
+2023,personal injury,False,True,judgment before trial,25,0.0491
+2023,personal injury,False,True,other dismissal,112,0.22
+2023,personal injury,False,True,settled,48,0.0943
+2023,personal injury,False,True,stayed or statistically closed,86,0.169
+2023,personal injury,False,True,transferred or remanded,59,0.1159
+2023,personal injury,False,True,trial verdict,3,0.0059
+2023,personal injury,False,True,voluntary dismissal,176,0.3458
+2023,personal injury,True,False,judgment before trial,320,0.5745
+2023,personal injury,True,False,other dismissal,47,0.0844
+2023,personal injury,True,False,settled,10,0.018
+2023,personal injury,True,False,stayed or statistically closed,76,0.1364
+2023,personal injury,True,False,transferred or remanded,46,0.0826
+2023,personal injury,True,False,voluntary dismissal,58,0.1041
+2023,personal injury,True,True,voluntary dismissal,1,1.0
+2023,product liability,False,False,judgment before trial,236,0.0386
+2023,product liability,False,False,other dismissal,1267,0.207
+2023,product liability,False,False,settled,1568,0.2562
+2023,product liability,False,False,stayed or statistically closed,129,0.0211
+2023,product liability,False,False,transferred or remanded,2091,0.3416
+2023,product liability,False,False,trial verdict,29,0.0047
+2023,product liability,False,False,voluntary dismissal,801,0.1309
+2023,product liability,False,True,judgment before trial,30,0.1266
+2023,product liability,False,True,other dismissal,41,0.173
+2023,product liability,False,True,settled,31,0.1308
+2023,product liability,False,True,stayed or statistically closed,23,0.097
+2023,product liability,False,True,transferred or remanded,63,0.2658
+2023,product liability,False,True,trial verdict,1,0.0042
+2023,product liability,False,True,voluntary dismissal,48,0.2025
+2023,product liability,True,False,judgment before trial,1443,0.0234
+2023,product liability,True,False,other dismissal,14253,0.231
+2023,product liability,True,False,settled,6173,0.1
+2023,product liability,True,False,stayed or statistically closed,13790,0.2235
+2023,product liability,True,False,transferred or remanded,299,0.0048
+2023,product liability,True,False,trial verdict,6,0.0001
+2023,product liability,True,False,voluntary dismissal,25746,0.4172
+2023,product liability,True,True,judgment before trial,4,0.0541
+2023,product liability,True,True,other dismissal,14,0.1892
+2023,product liability,True,True,settled,3,0.0405
+2023,product liability,True,True,stayed or statistically closed,28,0.3784
+2023,product liability,True,True,transferred or remanded,5,0.0676
+2023,product liability,True,True,voluntary dismissal,20,0.2703
+2024,other,False,False,judgment before trial,28514,0.1837
+2024,other,False,False,other dismissal,31444,0.2025
+2024,other,False,False,settled,39193,0.2525
+2024,other,False,False,stayed or statistically closed,3936,0.0254
+2024,other,False,False,transferred or remanded,13540,0.0872
+2024,other,False,False,trial verdict,967,0.0062
+2024,other,False,False,voluntary dismissal,37652,0.2425
+2024,other,False,True,judgment before trial,885,0.1129
+2024,other,False,True,other dismissal,1196,0.1526
+2024,other,False,True,settled,2172,0.2772
+2024,other,False,True,stayed or statistically closed,415,0.053
+2024,other,False,True,transferred or remanded,697,0.0889
+2024,other,False,True,trial verdict,30,0.0038
+2024,other,False,True,voluntary dismissal,2441,0.3115
+2024,other,True,False,judgment before trial,22,0.0282
+2024,other,True,False,other dismissal,103,0.1321
+2024,other,True,False,settled,50,0.0641
+2024,other,True,False,stayed or statistically closed,39,0.05
+2024,other,True,False,transferred or remanded,144,0.1846
+2024,other,True,False,trial verdict,1,0.0013
+2024,other,True,False,voluntary dismissal,421,0.5397
+2024,other,True,True,judgment before trial,10,0.0714
+2024,other,True,True,other dismissal,61,0.4357
+2024,other,True,True,settled,14,0.1
+2024,other,True,True,stayed or statistically closed,1,0.0071
+2024,other,True,True,transferred or remanded,17,0.1214
+2024,other,True,True,voluntary dismissal,37,0.2643
+2024,personal injury,False,False,judgment before trial,1291,0.068
+2024,personal injury,False,False,other dismissal,3614,0.1905
+2024,personal injury,False,False,settled,8630,0.4548
+2024,personal injury,False,False,stayed or statistically closed,353,0.0186
+2024,personal injury,False,False,transferred or remanded,2165,0.1141
+2024,personal injury,False,False,trial verdict,186,0.0098
+2024,personal injury,False,False,voluntary dismissal,2736,0.1442
+2024,personal injury,False,True,judgment before trial,37,0.0567
+2024,personal injury,False,True,other dismissal,118,0.181
+2024,personal injury,False,True,settled,58,0.089
+2024,personal injury,False,True,stayed or statistically closed,93,0.1426
+2024,personal injury,False,True,transferred or remanded,147,0.2255
+2024,personal injury,False,True,voluntary dismissal,199,0.3052
+2024,personal injury,True,False,judgment before trial,8,0.0476
+2024,personal injury,True,False,other dismissal,26,0.1548
+2024,personal injury,True,False,settled,13,0.0774
+2024,personal injury,True,False,stayed or statistically closed,37,0.2202
+2024,personal injury,True,False,transferred or remanded,36,0.2143
+2024,personal injury,True,False,voluntary dismissal,48,0.2857
+2024,personal injury,True,True,other dismissal,5,0.1724
+2024,personal injury,True,True,settled,1,0.0345
+2024,personal injury,True,True,stayed or statistically closed,1,0.0345
+2024,personal injury,True,True,transferred or remanded,6,0.2069
+2024,personal injury,True,True,voluntary dismissal,16,0.5517
+2024,product liability,False,False,judgment before trial,258,0.0481
+2024,product liability,False,False,other dismissal,918,0.171
+2024,product liability,False,False,settled,1389,0.2587
+2024,product liability,False,False,stayed or statistically closed,66,0.0123
+2024,product liability,False,False,transferred or remanded,1528,0.2846
+2024,product liability,False,False,trial verdict,30,0.0056
+2024,product liability,False,False,voluntary dismissal,1180,0.2198
+2024,product liability,False,True,judgment before trial,25,0.1179
+2024,product liability,False,True,other dismissal,25,0.1179
+2024,product liability,False,True,settled,43,0.2028
+2024,product liability,False,True,stayed or statistically closed,9,0.0425
+2024,product liability,False,True,transferred or remanded,47,0.2217
+2024,product liability,False,True,voluntary dismissal,63,0.2972
+2024,product liability,True,False,judgment before trial,652,0.0041
+2024,product liability,True,False,other dismissal,36168,0.2297
+2024,product liability,True,False,settled,1784,0.0113
+2024,product liability,True,False,stayed or statistically closed,1273,0.0081
+2024,product liability,True,False,transferred or remanded,695,0.0044
+2024,product liability,True,False,trial verdict,2,0.0
+2024,product liability,True,False,voluntary dismissal,116860,0.7423
+2024,product liability,True,True,judgment before trial,1,0.0103
+2024,product liability,True,True,other dismissal,9,0.0928
+2024,product liability,True,True,settled,6,0.0619
+2024,product liability,True,True,transferred or remanded,3,0.0309
+2024,product liability,True,True,voluntary dismissal,78,0.8041
+2025,other,False,False,judgment before trial,27978,0.178
+2025,other,False,False,other dismissal,33100,0.2106
+2025,other,False,False,settled,38955,0.2478
+2025,other,False,False,stayed or statistically closed,4109,0.0261
+2025,other,False,False,transferred or remanded,13173,0.0838
+2025,other,False,False,trial verdict,889,0.0057
+2025,other,False,False,voluntary dismissal,38968,0.2479
+2025,other,False,True,judgment before trial,1005,0.1197
+2025,other,False,True,other dismissal,1141,0.1359
+2025,other,False,True,settled,2129,0.2536
+2025,other,False,True,stayed or statistically closed,536,0.0638
+2025,other,False,True,transferred or remanded,585,0.0697
+2025,other,False,True,trial verdict,22,0.0026
+2025,other,False,True,voluntary dismissal,2978,0.3547
+2025,other,True,False,judgment before trial,245,0.374
+2025,other,True,False,other dismissal,108,0.1649
+2025,other,True,False,settled,101,0.1542
+2025,other,True,False,stayed or statistically closed,9,0.0137
+2025,other,True,False,transferred or remanded,24,0.0366
+2025,other,True,False,trial verdict,2,0.0031
+2025,other,True,False,voluntary dismissal,166,0.2534
+2025,other,True,True,judgment before trial,66,0.3173
+2025,other,True,True,other dismissal,31,0.149
+2025,other,True,True,settled,29,0.1394
+2025,other,True,True,stayed or statistically closed,11,0.0529
+2025,other,True,True,transferred or remanded,8,0.0385
+2025,other,True,True,voluntary dismissal,63,0.3029
+2025,personal injury,False,False,judgment before trial,1222,0.0616
+2025,personal injury,False,False,other dismissal,3988,0.201
+2025,personal injury,False,False,settled,8696,0.4384
+2025,personal injury,False,False,stayed or statistically closed,404,0.0204
+2025,personal injury,False,False,transferred or remanded,2235,0.1127
+2025,personal injury,False,False,trial verdict,178,0.009
+2025,personal injury,False,False,voluntary dismissal,3114,0.157
+2025,personal injury,False,True,judgment before trial,59,0.0718
+2025,personal injury,False,True,other dismissal,118,0.1436
+2025,personal injury,False,True,settled,100,0.1217
+2025,personal injury,False,True,stayed or statistically closed,147,0.1788
+2025,personal injury,False,True,transferred or remanded,97,0.118
+2025,personal injury,False,True,trial verdict,1,0.0012
+2025,personal injury,False,True,voluntary dismissal,300,0.365
+2025,personal injury,True,False,judgment before trial,10,0.0241
+2025,personal injury,True,False,other dismissal,102,0.2458
+2025,personal injury,True,False,settled,53,0.1277
+2025,personal injury,True,False,stayed or statistically closed,113,0.2723
+2025,personal injury,True,False,transferred or remanded,54,0.1301
+2025,personal injury,True,False,voluntary dismissal,83,0.2
+2025,personal injury,True,True,judgment before trial,13,0.1711
+2025,personal injury,True,True,other dismissal,5,0.0658
+2025,personal injury,True,True,settled,13,0.1711
+2025,personal injury,True,True,stayed or statistically closed,16,0.2105
+2025,personal injury,True,True,transferred or remanded,2,0.0263
+2025,personal injury,True,True,voluntary dismissal,27,0.3553
+2025,product liability,False,False,judgment before trial,224,0.053
+2025,product liability,False,False,other dismissal,850,0.2011
+2025,product liability,False,False,settled,1086,0.257
+2025,product liability,False,False,stayed or statistically closed,84,0.0199
+2025,product liability,False,False,transferred or remanded,1102,0.2608
+2025,product liability,False,False,trial verdict,25,0.0059
+2025,product liability,False,False,voluntary dismissal,855,0.2023
+2025,product liability,False,True,judgment before trial,24,0.1277
+2025,product liability,False,True,other dismissal,30,0.1596
+2025,product liability,False,True,settled,26,0.1383
+2025,product liability,False,True,stayed or statistically closed,7,0.0372
+2025,product liability,False,True,transferred or remanded,26,0.1383
+2025,product liability,False,True,trial verdict,1,0.0053
+2025,product liability,False,True,voluntary dismissal,74,0.3936
+2025,product liability,True,False,judgment before trial,168,0.001
+2025,product liability,True,False,other dismissal,3700,0.0227
+2025,product liability,True,False,settled,2668,0.0164
+2025,product liability,True,False,stayed or statistically closed,2335,0.0143
+2025,product liability,True,False,transferred or remanded,148,0.0009
+2025,product liability,True,False,voluntary dismissal,154105,0.9447
+2025,product liability,True,True,judgment before trial,8,0.0645
+2025,product liability,True,True,other dismissal,32,0.2581
+2025,product liability,True,True,settled,14,0.1129
+2025,product liability,True,True,transferred or remanded,1,0.0081
+2025,product liability,True,True,voluntary dismissal,69,0.5565
+2026,other,False,False,judgment before trial,30030,0.1828
+2026,other,False,False,other dismissal,37013,0.2253
+2026,other,False,False,settled,38959,0.2372
+2026,other,False,False,stayed or statistically closed,4111,0.025
+2026,other,False,False,transferred or remanded,14655,0.0892
+2026,other,False,False,trial verdict,853,0.0052
+2026,other,False,False,voluntary dismissal,38647,0.2353
+2026,other,False,True,judgment before trial,957,0.1065
+2026,other,False,True,other dismissal,1268,0.1411
+2026,other,False,True,settled,2081,0.2315
+2026,other,False,True,stayed or statistically closed,563,0.0626
+2026,other,False,True,transferred or remanded,675,0.0751
+2026,other,False,True,trial verdict,19,0.0021
+2026,other,False,True,voluntary dismissal,3425,0.3811
+2026,other,True,False,judgment before trial,80,0.1594
+2026,other,True,False,other dismissal,124,0.247
+2026,other,True,False,settled,31,0.0618
+2026,other,True,False,stayed or statistically closed,55,0.1096
+2026,other,True,False,transferred or remanded,38,0.0757
+2026,other,True,False,voluntary dismissal,174,0.3466
+2026,other,True,True,judgment before trial,39,0.2031
+2026,other,True,True,other dismissal,76,0.3958
+2026,other,True,True,settled,11,0.0573
+2026,other,True,True,stayed or statistically closed,29,0.151
+2026,other,True,True,transferred or remanded,6,0.0312
+2026,other,True,True,voluntary dismissal,31,0.1615
+2026,personal injury,False,False,judgment before trial,1357,0.0675
+2026,personal injury,False,False,other dismissal,3792,0.1886
+2026,personal injury,False,False,settled,8808,0.438
+2026,personal injury,False,False,stayed or statistically closed,422,0.021
+2026,personal injury,False,False,transferred or remanded,2428,0.1207
+2026,personal injury,False,False,trial verdict,167,0.0083
+2026,personal injury,False,False,voluntary dismissal,3136,0.1559
+2026,personal injury,False,True,judgment before trial,58,0.0531
+2026,personal injury,False,True,other dismissal,252,0.2308
+2026,personal injury,False,True,settled,90,0.0824
+2026,personal injury,False,True,stayed or statistically closed,216,0.1978
+2026,personal injury,False,True,transferred or remanded,66,0.0604
+2026,personal injury,False,True,voluntary dismissal,410,0.3755
+2026,personal injury,True,False,judgment before trial,6,0.0178
+2026,personal injury,True,False,other dismissal,73,0.2166
+2026,personal injury,True,False,settled,18,0.0534
+2026,personal injury,True,False,stayed or statistically closed,3,0.0089
+2026,personal injury,True,False,transferred or remanded,13,0.0386
+2026,personal injury,True,False,trial verdict,1,0.003
+2026,personal injury,True,False,voluntary dismissal,223,0.6617
+2026,personal injury,True,True,judgment before trial,15,0.2679
+2026,personal injury,True,True,other dismissal,19,0.3393
+2026,personal injury,True,True,settled,4,0.0714
+2026,personal injury,True,True,stayed or statistically closed,10,0.1786
+2026,personal injury,True,True,transferred or remanded,4,0.0714
+2026,personal injury,True,True,voluntary dismissal,4,0.0714
+2026,product liability,False,False,judgment before trial,246,0.0545
+2026,product liability,False,False,other dismissal,888,0.1969
+2026,product liability,False,False,settled,1340,0.2971
+2026,product liability,False,False,stayed or statistically closed,93,0.0206
+2026,product liability,False,False,transferred or remanded,1188,0.2634
+2026,product liability,False,False,trial verdict,27,0.006
+2026,product liability,False,False,voluntary dismissal,729,0.1616
+2026,product liability,False,True,judgment before trial,25,0.1506
+2026,product liability,False,True,other dismissal,30,0.1807
+2026,product liability,False,True,settled,27,0.1627
+2026,product liability,False,True,stayed or statistically closed,6,0.0361
+2026,product liability,False,True,transferred or remanded,23,0.1386
+2026,product liability,False,True,trial verdict,1,0.006
+2026,product liability,False,True,voluntary dismissal,54,0.3253
+2026,product liability,True,False,judgment before trial,299,0.0219
+2026,product liability,True,False,other dismissal,7212,0.5276
+2026,product liability,True,False,settled,422,0.0309
+2026,product liability,True,False,stayed or statistically closed,661,0.0484
+2026,product liability,True,False,transferred or remanded,244,0.0179
+2026,product liability,True,False,trial verdict,2,0.0001
+2026,product liability,True,False,voluntary dismissal,4829,0.3533
+2026,product liability,True,True,other dismissal,26,0.5
+2026,product liability,True,True,settled,8,0.1538
+2026,product liability,True,True,transferred or remanded,1,0.0192
+2026,product liability,True,True,voluntary dismissal,17,0.3269

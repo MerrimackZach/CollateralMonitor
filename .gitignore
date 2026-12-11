@@ -224,3 +224,4 @@ __marimo__/
 
 # Track B: downloaded public data (large; contains party names)
 validation/raw/
+.DS_Store

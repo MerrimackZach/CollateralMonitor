@@ -1,0 +1,61 @@
+fy_ended,case_group,mdl,class_action,cases,p25_months,median_months,p75_months
+2022,other,False,False,148626,3.1,7.8,15.2
+2022,other,False,True,8618,2.9,6.0,16.3
+2022,other,True,False,261,11.2,40.0,61.4
+2022,other,True,True,235,39.2,76.6,80.2
+2022,personal injury,False,False,17412,5.1,11.3,18.9
+2022,personal injury,False,True,215,2.2,4.9,11.6
+2022,personal injury,True,False,388,47.1,62.3,64.1
+2022,personal injury,True,True,6,,,
+2022,product liability,False,False,5946,0.9,4.6,16.6
+2022,product liability,False,True,265,1.6,3.6,17.4
+2022,product liability,True,False,76344,15.2,23.1,27.4
+2022,product liability,True,True,112,5.6,29.7,54.5
+2023,other,False,False,145462,2.8,6.7,13.6
+2023,other,False,True,8022,2.8,6.0,15.4
+2023,other,True,False,248,0.7,8.3,43.9
+2023,other,True,True,171,14.2,59.6,95.8
+2023,personal injury,False,False,18162,4.1,10.3,18.1
+2023,personal injury,False,True,509,1.3,2.9,6.6
+2023,personal injury,True,False,557,65.8,70.2,73.6
+2023,personal injury,True,True,1,,,
+2023,product liability,False,False,6121,1.2,7.8,21.7
+2023,product liability,False,True,237,2.6,5.0,15.4
+2023,product liability,True,False,61710,3.2,25.8,32.6
+2023,product liability,True,True,74,1.2,8.5,18.0
+2024,other,False,False,155246,2.8,6.3,12.8
+2024,other,False,True,7836,2.8,5.9,15.2
+2024,other,True,False,780,7.0,19.1,54.5
+2024,other,True,True,140,2.2,10.4,39.1
+2024,personal injury,False,False,18975,3.9,9.4,16.2
+2024,personal injury,False,True,652,1.4,2.8,7.3
+2024,personal injury,True,False,168,3.0,7.6,13.2
+2024,personal injury,True,True,29,1.6,3.7,9.0
+2024,product liability,False,False,5369,1.6,8.7,18.3
+2024,product liability,False,True,212,2.7,9.6,24.9
+2024,product liability,True,False,157434,22.6,42.8,49.9
+2024,product liability,True,True,97,31.7,32.6,49.1
+2025,other,False,False,157172,2.7,6.0,12.6
+2025,other,False,True,8396,2.6,5.5,14.7
+2025,other,True,False,655,9.0,39.5,64.3
+2025,other,True,True,208,9.1,11.3,44.4
+2025,personal injury,False,False,19837,4.1,9.4,16.5
+2025,personal injury,False,True,822,1.3,3.2,10.4
+2025,personal injury,True,False,415,2.4,15.7,17.5
+2025,personal injury,True,True,76,6.7,10.8,25.8
+2025,product liability,False,False,4226,1.6,8.7,18.2
+2025,product liability,False,True,188,2.8,8.4,26.1
+2025,product liability,True,False,163124,23.9,48.4,55.7
+2025,product liability,True,True,124,31.1,36.8,60.1
+2026,other,False,False,164268,2.8,6.2,12.4
+2026,other,False,True,8988,2.5,5.3,13.8
+2026,other,True,False,502,7.4,29.9,87.1
+2026,other,True,True,192,17.5,24.8,57.8
+2026,personal injury,False,False,20110,3.7,9.3,16.1
+2026,personal injury,False,True,1092,1.3,3.1,8.0
+2026,personal injury,True,False,337,9.0,15.8,29.3
+2026,personal injury,True,True,56,14.3,25.7,81.1
+2026,product liability,False,False,4511,2.0,9.2,20.9
+2026,product liability,False,True,166,3.5,8.7,19.3
+2026,product liability,True,False,13669,12.9,47.5,83.9
+2026,product liability,True,True,52,48.6,65.7,104.2
