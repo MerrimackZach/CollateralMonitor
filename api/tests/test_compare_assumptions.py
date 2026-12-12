@@ -44,7 +44,7 @@ def test_kaplan_meier_median_not_reached():
 def record(**overrides) -> dict:
     """A resolved personal-injury case, filed 2022-01-03, settled 365 days later."""
     base = {"DISTRICT": "71", "NOS": "350.0", "ORIGIN": "1.0", "CLASSACT": "-8.0", "DISP": "13.0",
-            "JUDGMENT": "-8.0", "MDLDOCK": "-8", "STATUSCD": "L", "FILEDATE": "2022-01-03",
+            "JUDGMENT": "-8.0", "PROSE": "0.0", "MDLDOCK": "-8", "STATUSCD": "L", "FILEDATE": "2022-01-03",
             "TERMDATE": "2023-01-03", "TDATEUSE": "2023-01-01"}
     return {**base, **overrides}
 

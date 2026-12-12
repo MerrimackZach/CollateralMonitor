@@ -11,7 +11,7 @@ import pytest
 def record(**overrides) -> dict:
     """One terminated, non-MDL, other-category case filed 2023-01-02, ended 2023-07-03."""
     base = {
-        "DISTRICT": "71", "NOS": "190.0", "ORIGIN": "1.0", "CLASSACT": "-8.0", "DISP": "13.0", "JUDGMENT": "-8.0", "MDLDOCK": "-8", "STATUSCD": "L",
+        "DISTRICT": "71", "NOS": "190.0", "ORIGIN": "1.0", "CLASSACT": "-8.0", "DISP": "13.0", "JUDGMENT": "-8.0", "PROSE": "0.0", "MDLDOCK": "-8", "STATUSCD": "L",
         "FILEDATE": "2023-01-02", "TERMDATE": "2023-07-03", "TDATEUSE": "2023-07-01",
     }
     return {**base, **overrides}

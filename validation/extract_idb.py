@@ -49,6 +49,7 @@ KEEP = [
     "PROCPROG",  # procedural progress: how far the case got
     "DISP",  # disposition: how the case ended
     "JUDGMENT",  # judgment for plaintiff, defendant, both
+    "PROSE",  # parties without a lawyer: 0 none, 1 plaintiff, 2 defendant, 3 both
     "PRETRIAL",  # pretrial conference date
     "TRIBEGAN",  # trial start date
     "STATUSCD",  # L = terminated record, S = pending record

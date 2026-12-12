@@ -61,7 +61,7 @@ OUTCOMES = {
 }
 DISP_TO_OUTCOME = {code: name for name, codes in OUTCOMES.items() for code in codes}
 
-COLUMNS = ["DISTRICT", "NOS", "ORIGIN", "CLASSACT", "DISP", "JUDGMENT", "MDLDOCK", "STATUSCD", "FILEDATE",
+COLUMNS = ["DISTRICT", "NOS", "ORIGIN", "CLASSACT", "DISP", "JUDGMENT", "PROSE", "MDLDOCK", "STATUSCD", "FILEDATE",
            "TERMDATE", "TDATEUSE"]
 GROUP_KEYS = ["case_group", "mdl", "class_action"]
 
@@ -82,7 +82,7 @@ def clean(raw: pd.DataFrame) -> pd.DataFrame:
     """Turn the slim file's text columns into typed, labeled columns."""
     df = pd.DataFrame(index=raw.index)
     df["district"] = raw["DISTRICT"].str.strip()  # court code, e.g. "71" = N.D. California
-    for col in ["NOS", "ORIGIN", "CLASSACT", "DISP", "JUDGMENT"]:  # JUDGMENT: 1 plaintiff, 2 defendant, 3 both
+    for col in ["NOS", "ORIGIN", "CLASSACT", "DISP", "JUDGMENT", "PROSE"]:  # JUDGMENT: 1 plaintiff, 2 defendant, 3 both
         df[col.lower()] = pd.to_numeric(raw[col]).astype("Int64")
     df["terminated"] = raw["STATUSCD"].eq("L")
     if not raw["STATUSCD"].isin(["L", "S"]).all():
