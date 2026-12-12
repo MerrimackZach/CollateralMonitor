@@ -21,7 +21,7 @@ COUNTS = pd.DataFrame(
 
 
 def idb_record(**overrides) -> dict:
-    base = {"DISTRICT": "65", "NOS": "365.0", "ORIGIN": "1.0", "CLASSACT": "-8.0", "DISP": "10.0", "MDLDOCK": "2741",
+    base = {"DISTRICT": "65", "NOS": "365.0", "ORIGIN": "1.0", "CLASSACT": "-8.0", "DISP": "10.0", "JUDGMENT": "-8.0", "MDLDOCK": "2741",
             "STATUSCD": "L", "FILEDATE": "2024-01-01", "TERMDATE": "2024-01-22", "TDATEUSE": "2024-01-01"}
     return {**base, **overrides}
 

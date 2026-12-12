@@ -1,0 +1,4 @@
+case_type,cases,resolved,follow_up_months,model_median_months,public_median_months,median_ratio,median_pass,model_open_3y,public_open_3y,open_3y_pass,model_recovery,public_recovery_low,public_recovery_high,recovery_cases,recovery_pass
+pi,103156,64683,59.8,21.2,12.3,1.72,False,0.144,0.135,True,0.65,0.509,0.686,64683,True
+class_action,48198,34227,60.0,42.4,6.6,6.41,False,0.628,0.1,False,0.45,0.314,0.719,34227,True
+mass_tort,266324,147324,60.0,52.9,25.0,2.12,False,0.78,0.347,False,0.55,0.013,0.627,147324,True
