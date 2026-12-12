@@ -11,7 +11,7 @@ import pytest
 def record(**overrides) -> dict:
     """One terminated, non-MDL, other-category case filed 2023-01-02, ended 2023-07-03."""
     base = {
-        "NOS": "190.0", "ORIGIN": "1.0", "CLASSACT": "-8.0", "DISP": "13.0", "MDLDOCK": "-8", "STATUSCD": "L",
+        "DISTRICT": "71", "NOS": "190.0", "ORIGIN": "1.0", "CLASSACT": "-8.0", "DISP": "13.0", "MDLDOCK": "-8", "STATUSCD": "L",
         "FILEDATE": "2023-01-02", "TERMDATE": "2023-07-03", "TDATEUSE": "2023-07-01",
     }
     return {**base, **overrides}
@@ -43,6 +43,7 @@ def test_clean_types_labels_and_durations():
         pending_record(NOS="368.0"),
     ])
     assert df["terminated"].tolist() == [True, True, True, False]
+    assert df["district"].tolist() == ["71"] * 4
     assert df["case_group"].tolist() == ["other", "product liability", "personal injury", "product liability"]
     assert df["mdl"].tolist() == [False, True, False, False]
     assert df["class_action"].tolist() == [False, False, True, False]
