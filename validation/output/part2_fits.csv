@@ -1,0 +1,4 @@
+case_type,cases,resolved,open_at_60_months,model_curve_gap,curve_pass,model_mean_years,fitted_mean_years,fitted_mean_low,fitted_mean_high,mean_ratio,mean_pass,model_sigma,fitted_sigma,fitted_sigma_low,fitted_sigma_high,sigma_pass,shape_gap,shape_ok,fit_converged
+pi,103156,64683,0.047,0.363,False,2.0,3.13,3.07,3.19,0.64,True,0.5,1.536,1.528,1.545,False,0.105,False,True
+class_action,48198,34227,0.03,0.714,False,4.0,1.66,1.63,1.7,2.4,False,0.5,1.463,1.452,1.474,False,0.044,True,True
+mass_tort,266324,147324,0.246,0.458,False,5.0,287.73,275.24,300.23,0.02,False,0.5,3.096,3.084,3.108,False,0.17,False,True
