@@ -69,3 +69,14 @@ As in part 1: a pass means plausible for federal cases, not right for a funded p
 ## Tools
 
 `lifelines` (survival analysis: lognormal fitting, Cox models, Kaplan–Meier confidence bands) is added to `api/requirements.txt` at a pinned version. Part 1's own Kaplan–Meier function is checked against `lifelines` in a test.
+
+## Addendum, 2026-12-13: paper closures (written after Analysis A, before this check runs)
+
+Analysis A found that 13,011 mass-tort cases in S.D. Florida (MDL 2924) ended by statistical closing (DISP 18) on the day they were filed. A statistical closing is an administrative closure, not a resolution: the case can be reopened and its outcome is unknown. As this plan defined them, Tests 1 to 6 counted such cases (DISP 16, stayed, and 18, statistical closing) as resolved.
+
+**Sensitivity check:** rerun the duration and recovery measures with DISP 16 and 18 also censored, treated like transfers ("at least this long"). The results are reported next to the registered ones and do not replace them:
+
+- per group: closings among resolved cases, Kaplan–Meier median, share open at 3 years, Test 6's narrow estimate and the fitted lognormal σ (Test 4);
+- Test 5 under both versions.
+
+No pass mark changes.
