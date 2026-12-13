@@ -1,0 +1,4 @@
+case_type,resolved_cases,low,voluntary_early,voluntary_late,narrow_estimate,model_recovery,recovery_pass,judged_cases,plaintiff_win_rate
+pi,64683,0.509,5005,6435,0.608,0.65,True,4248,0.219
+class_action,34227,0.314,10182,3658,0.421,0.45,True,2915,0.465
+mass_tort,147324,0.013,3618,86774,0.602,0.55,True,1040,0.008

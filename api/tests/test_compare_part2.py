@@ -128,7 +128,8 @@ def test_evaluate_on_synthetic_cases():
 def test_markdown_and_main(tmp_path, monkeypatch, capsys):
     slim = tmp_path / "slim.csv.gz"
     pd.DataFrame(synthetic_records(300)).to_csv(slim, index=False)
-    for name, value in {"DOC": "doc.md", "FITS": "fits.csv", "CURVES": "curves.csv"}.items():
+    for name, value in {"DOC": "doc.md", "FITS": "fits.csv", "CURVES": "curves.csv",
+                        "STAGES": "stages.csv", "RECOVERY": "recovery.csv"}.items():
         monkeypatch.setattr(p2, name, tmp_path / value)
 
     assert p2.main(tmp_path / "missing.csv.gz") == 1
@@ -138,4 +139,6 @@ def test_markdown_and_main(tmp_path, monkeypatch, capsys):
     assert "| `pi` | 300 (" in text
     assert len(pd.read_csv(tmp_path / "fits.csv")) == 3
     assert len(pd.read_csv(tmp_path / "curves.csv")) == 3 * len(p2.GRID)
+    assert len(pd.read_csv(tmp_path / "stages.csv")) == 6 and len(pd.read_csv(tmp_path / "recovery.csv")) == 3
+    assert "## Test 5: later stages" in text and "## Test 6: recovery, narrowed" in text
     assert "wrote docs/doc.md" in capsys.readouterr().out

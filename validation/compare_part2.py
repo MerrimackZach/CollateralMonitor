@@ -4,11 +4,13 @@ Run from the repository root (after extract_idb.py):
 
     python validation/compare_part2.py
 
-This step covers Test 3 (the whole curve) and Test 4 (fitted lognormal
-parameters). It reuses part 1's cohort, groups and Kaplan-Meier estimate
+It covers Tests 3 to 6: the whole curve, fitted lognormal parameters,
+later stages and narrowed recovery (Tests 5 and 6 live in stages_recovery.py). It reuses part 1's cohort, groups and Kaplan-Meier estimate
 (compare_assumptions.py) and writes:
 
     docs/public_data_validation_2.md            the part-2 results so far
+    validation/output/part2_stages.csv          Test 5, one row per case type and stage
+    validation/output/part2_recovery.csv        Test 6, one row per case type
     validation/output/part2_fits.csv            one row per case type: Tests 3 and 4
     validation/output/part2_curves.csv          share open by age: public (with 95% band),
                                                 model, and fitted lognormal, for charts
@@ -24,11 +26,14 @@ from pathlib import Path
 import compare_assumptions as ca
 import numpy as np
 import pandas as pd
+import stages_recovery as sr
 from scipy import optimize, stats
 
 HERE = Path(__file__).resolve().parent
 DOC = HERE.parent / "docs" / "public_data_validation_2.md"
 FITS = HERE / "output" / "part2_fits.csv"
+STAGES = HERE / "output" / "part2_stages.csv"
+RECOVERY = HERE / "output" / "part2_recovery.csv"
 CURVES = HERE / "output" / "part2_curves.csv"
 
 WINDOW_MONTHS = 60.0  # Test 3 compares curves from 0 to 60 months
@@ -209,7 +214,8 @@ def _verdict(passed: bool) -> str:
     return "pass" if passed else "**miss**"
 
 
-def write_markdown(fits: pd.DataFrame, path: Path = DOC, today: date | None = None) -> None:
+def write_markdown(fits: pd.DataFrame, path: Path = DOC, today: date | None = None,
+                   extra: list[str] | None = None) -> None:
     lines = [
         "# Public-data validation, part 2: results",
         "",
@@ -238,9 +244,11 @@ def write_markdown(fits: pd.DataFrame, path: Path = DOC, today: date | None = No
     ]
     for _, r in fits.iterrows():
         shape = _pct(r["shape_gap"]) + ("" if r["shape_ok"] else " (poor fit)")
+        caveat = "" if r["shape_ok"] else ", not meaningful: poor shape fit"
         lines.append(
             f"| `{r['case_type']}` | {r['model_mean_years']} y | {r['fitted_mean_years']} y "
-            f"({r['fitted_mean_low']} to {r['fitted_mean_high']}) | {r['mean_ratio']}x | {_verdict(r['mean_pass'])} | "
+            f"({r['fitted_mean_low']} to {r['fitted_mean_high']}{caveat}) | {r['mean_ratio']}x | "
+            f"{_verdict(r['mean_pass'])} | "
             f"{r['model_sigma']} | {r['fitted_sigma']} ({r['fitted_sigma_low']} to {r['fitted_sigma_high']}) | "
             f"{_verdict(r['sigma_pass'])} | {shape} |"
         )
@@ -253,8 +261,11 @@ def write_markdown(fits: pd.DataFrame, path: Path = DOC, today: date | None = No
         + (f"; that applies to: {', '.join(f'`{t}`' for t in poor)}." if poor else "; every group is within it."),
         "",
         "The fitted mean extrapolates past the five-year window for groups with many cases still open at 60 months "
-        "(last column of Test 3). The confidence intervals cover sampling noise only, not that extrapolation.",
+        "(last column of Test 3). The confidence intervals cover sampling noise only, not that extrapolation. "
+        "When a lognormal fits poorly, its fitted mean is driven by the shape it forces onto the data, not by "
+        "the cases, so it is reported but marked not meaningful.",
         "",
+        *(extra or []),
     ]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines))
@@ -267,13 +278,20 @@ def main(slim: Path | None = None, today: date | None = None) -> int:
     if not slim.exists():
         print(f"{slim} not found: run validation/extract_idb.py first")
         return 1
-    fits, charts = evaluate(idb_analysis.load(slim))
+    df = idb_analysis.load(slim)
+    fits, charts = evaluate(df)
+    cohort = ca.cohort(df)
+    stages, recovery = sr.stage_tests(cohort), sr.recovery_tests(cohort)
     FITS.parent.mkdir(parents=True, exist_ok=True)
     fits.to_csv(FITS, index=False, lineterminator="\n")
     charts.round(4).to_csv(CURVES, index=False, lineterminator="\n")
-    write_markdown(fits, DOC, today=today)
+    stages.to_csv(STAGES, index=False, lineterminator="\n")
+    recovery.to_csv(RECOVERY, index=False, lineterminator="\n")
+    write_markdown(fits, DOC, today=today, extra=sr.markdown(stages, recovery))
     print(fits.to_string(index=False))
-    print(f"\nwrote docs/{DOC.name}, {FITS.name}, {CURVES.name}")
+    print(stages.to_string(index=False))
+    print(recovery.to_string(index=False))
+    print(f"\nwrote docs/{DOC.name}, {FITS.name}, {CURVES.name}, {STAGES.name}, {RECOVERY.name}")
     return 0
 
 
