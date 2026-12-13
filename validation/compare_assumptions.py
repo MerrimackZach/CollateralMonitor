@@ -101,11 +101,15 @@ def km_share_open_at(curve: pd.DataFrame, months: float) -> float:
 
 # ---------- public side ----------
 
-def cohort(df: pd.DataFrame) -> pd.DataFrame:
-    """Cases in C-5 scope filed from fiscal 2022 on, with months followed and whether they ended."""
+def cohort(df: pd.DataFrame, censored_codes: frozenset[int] | set[int] = frozenset(TRANSFER_CODES)) -> pd.DataFrame:
+    """Cases in C-5 scope filed from fiscal 2022 on, with months followed and whether they ended.
+
+    Cases ending with a DISP code in `censored_codes` (transfers and remands by default)
+    count as "at least this long" instead of resolved.
+    """
     c = df[df["in_c5"] & (df["filed"] >= COHORT_START)].copy()
-    transferred = c["terminated"] & c["disp"].isin(TRANSFER_CODES)
-    c["resolved"] = c["terminated"] & ~transferred & c["months"].notna()
+    censored = c["terminated"] & c["disp"].isin(censored_codes)
+    c["resolved"] = c["terminated"] & ~censored & c["months"].notna()
     open_months = (AS_OF - c["filed"]).dt.days / MONTH_DAYS
     c["followed_months"] = c["months"].where(c["terminated"], open_months)
     return c[c["followed_months"].notna()]

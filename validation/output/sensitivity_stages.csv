@@ -1,0 +1,13 @@
+case_type,stage,age_months,cases_open_at_age,resolved_after,follow_up_months,model_median_months,public_median_months,median_ratio,stage_pass,version
+pi,discovery,12.0,37069,23107,47.8,12.7,9.2,1.39,True,registered
+pi,settlement_talks,24.0,10946,4273,35.8,5.3,17.7,0.3,False,registered
+class_action,discovery,12.0,11502,6936,48.0,26.5,12.8,2.07,False,registered
+class_action,settlement_talks,24.0,4171,2139,36.0,10.6,13.9,0.76,True,registered
+mass_tort,discovery,12.0,183321,87115,48.0,37.1,20.6,1.8,False,registered
+mass_tort,settlement_talks,24.0,94748,33742,36.0,15.9,27.2,0.58,True,registered
+pi,discovery,12.0,37069,22796,47.8,12.7,9.3,1.37,True,closings censored
+pi,settlement_talks,24.0,10946,4200,35.8,5.3,18.0,0.29,False,closings censored
+class_action,discovery,12.0,11502,6706,48.0,26.5,13.2,2.0,False,closings censored
+class_action,settlement_talks,24.0,4171,2059,36.0,10.6,14.4,0.74,True,closings censored
+mass_tort,discovery,12.0,183321,85989,48.0,37.1,20.9,1.77,False,closings censored
+mass_tort,settlement_talks,24.0,94748,33741,36.0,15.9,27.2,0.58,True,closings censored

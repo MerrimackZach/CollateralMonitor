@@ -1,0 +1,7 @@
+version,case_type,cases,resolved,closings_counted_resolved,median_months,open_at_36_months,narrow_recovery,fitted_sigma
+registered,pi,103156,64683,1547,12.3,0.135,0.608,1.536
+registered,class_action,48198,34227,2454,6.6,0.1,0.421,1.463
+registered,mass_tort,266324,147324,19173,25.0,0.347,0.602,3.096
+closings censored,pi,103156,63136,0,12.6,0.14,0.623,1.515
+closings censored,class_action,48198,31773,0,7.3,0.112,0.454,1.448
+closings censored,mass_tort,266324,128151,0,27.6,0.375,0.692,2.036
