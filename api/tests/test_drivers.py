@@ -28,6 +28,12 @@ def pi_group(rows: list[dict]) -> pd.DataFrame:
     return ca.groups(ca.cohort(ia.clean(pd.DataFrame(rows))))["pi"]
 
 
+def test_district_names_file(tmp_path):
+    assert dr.district_names(tmp_path / "missing.csv") == {}
+    (tmp_path / "names.csv").write_text("code,name\n3C,S.D. Florida\n07,E.D. New York\n")
+    assert dr.district_names(tmp_path / "names.csv") == {"3C": "S.D. Florida", "07": "E.D. New York"}
+
+
 def test_merge_small_levels():
     levels = pd.Series(["a"] * 5 + ["b"] * 2 + ["c"])
     assert dr.merge_small(levels, min_cases=3).tolist() == ["a"] * 5 + ["other"] * 3
@@ -40,18 +46,19 @@ def test_factor_labels():
         record(NOS="360.0", ORIGIN="9.0", PROSE="-8.0"),
         record(ORIGIN="4.0", PROSE="3.0"),
     ])
-    f = dr.factors(g, min_cases=1)
+    f = dr.factors(g, min_cases=1, names={"71": "N.D. California"})
     assert f["nos"].tolist() == ["350 motor vehicle", "362 medical malpractice", "360 other personal injury",
                                  "350 motor vehicle"]
     assert f["origin"].tolist() == ["original filing", "removed from state court", "reopened", "reopened"]
     assert f["pro_se"].tolist() == ["no", "yes", "unknown", "yes"]
     assert f["fy_filed"].tolist() == ["FY2022", "FY2023", "FY2022", "FY2022"]
-    assert f["district"].eq("district 71").all()
+    assert f["district"].eq("71 N.D. California").all()
+    assert dr.factors(g, min_cases=1, names={})["district"].eq("district 71").all()  # no names file yet
 
 
 def test_only_the_busiest_courts_keep_their_own_level():
     rows = [record(DISTRICT=f"{d:02d}") for d in range(12) for _ in range(12 - d)]  # court 00 busiest
-    f = dr.factors(pi_group(rows), min_cases=1)
+    f = dr.factors(pi_group(rows), min_cases=1, names={})
     assert f["district"].nunique() == dr.TOP_DISTRICTS + 1
     assert set(f[f["district"].eq("other")].index) == set(pi_group(rows).index[-3:])  # courts 10 and 11
 

@@ -7,7 +7,7 @@ How to read the tables:
 - **Median months** and **open at 3 years** come from each level's own Kaplan-Meier curve. "Not reached" means fewer than half of those cases had resolved by the end of the window.
 - **Narrow recovery** is Test 6's estimate among that level's resolved cases.
 - **Hazard ratio** comes from one Cox model per group with all five factors together. Above 1 means cases at that level resolve faster than the reference level of the same factor, holding the other four fixed; below 1 means slower. 2.00 means about twice the chance of resolving in any given month. The ratio is an average over the case's life (the model assumes it does not change with age).
-- Levels with fewer than 200 cases are merged into "other". Courts outside each group's 10 busiest are "other" too. Courts are shown by their IDB district code.
+- Levels with fewer than 200 cases are merged into "other". Courts outside each group's 10 busiest are "other" too. Courts are shown by IDB district code and name (from the FJC codebook).
 - Later filing years have had less time to finish: the Kaplan-Meier figures and the Cox model account for that (open cases count as "at least this long"), but their estimates rest on the early part of a case's life.
 - These are associations in federal data, not causes: a court that looks slow may simply get harder cases.
 
@@ -15,9 +15,9 @@ How to read the tables:
 
 Largest effects (95% interval clear of 1):
 
-- Court: **district 17** resolves slower than district 3C (hazard ratio 0.03 (0.03 to 0.03)).
-- Court: **district 38** resolves slower than district 3C (hazard ratio 0.07 (0.07 to 0.08)).
-- Court: **district 07** resolves slower than district 3C (hazard ratio 0.33 (0.32 to 0.35)).
+- Court: **17 E.D. North Carolina** resolves slower than 3C S.D. Florida (hazard ratio 0.03 (0.03 to 0.03)).
+- Court: **38 S.D. Mississippi** resolves slower than 3C S.D. Florida (hazard ratio 0.07 (0.07 to 0.08)).
+- Court: **07 E.D. New York** resolves slower than 3C S.D. Florida (hazard ratio 0.33 (0.32 to 0.35)).
 
 | Factor | Level | Cases | Median months | Open at 3 years | Narrow recovery | Hazard ratio (95% CI) |
 |---|---|---|---|---|---|---|
@@ -33,16 +33,16 @@ Largest effects (95% interval clear of 1):
 | How the case arrived | reopened | 3,418 | 1.6 | 2.0% | 62.9% | 2.68 (2.58 to 2.79) |
 | How the case arrived | transferred from another district | 1,281 | 11.1 | 8.6% | 48.0% | 1.04 (0.97 to 1.11) |
 | How the case arrived | other | 127 | 8.5 | 8.8% | 61.5% | 1.14 (0.93 to 1.41) |
-| Court | district 3C | 5,819 | 6.7 | 0.3% | 63.5% | 1 (reference) |
-| Court | district 41 | 5,188 | 13.2 | 4.7% | 68.2% | 0.42 (0.41 to 0.45) |
-| Court | district 12 | 4,555 | 10.7 | 6.2% | 80.5% | 0.51 (0.48 to 0.53) |
-| Court | district 17 | 4,178 | not reached | 87.6% | 56.4% | 0.03 (0.03 to 0.03) |
-| Court | district 3E | 3,771 | 10.9 | 2.8% | 69.2% | 0.49 (0.46 to 0.51) |
-| Court | district 13 | 3,710 | 8.0 | 3.2% | 33.7% | 0.69 (0.65 to 0.72) |
-| Court | district 38 | 3,494 | 37.9 | 71.8% | 66.8% | 0.07 (0.07 to 0.08) |
-| Court | district 07 | 3,455 | 15.0 | 13.6% | 64.7% | 0.33 (0.32 to 0.35) |
-| Court | district 73 | 3,406 | 9.8 | 2.7% | 52.1% | 0.59 (0.56 to 0.62) |
-| Court | district 3A | 3,378 | 10.3 | 1.0% | 64.7% | 0.57 (0.55 to 0.60) |
+| Court | 3C S.D. Florida | 5,819 | 6.7 | 0.3% | 63.5% | 1 (reference) |
+| Court | 41 S.D. Texas | 5,188 | 13.2 | 4.7% | 68.2% | 0.42 (0.41 to 0.45) |
+| Court | 12 D. New Jersey | 4,555 | 10.7 | 6.2% | 80.5% | 0.51 (0.48 to 0.53) |
+| Court | 17 E.D. North Carolina | 4,178 | not reached | 87.6% | 56.4% | 0.03 (0.03 to 0.03) |
+| Court | 3E N.D. Georgia | 3,771 | 10.9 | 2.8% | 69.2% | 0.49 (0.46 to 0.51) |
+| Court | 13 E.D. Pennsylvania | 3,710 | 8.0 | 3.2% | 33.7% | 0.69 (0.65 to 0.72) |
+| Court | 38 S.D. Mississippi | 3,494 | 37.9 | 71.8% | 66.8% | 0.07 (0.07 to 0.08) |
+| Court | 07 E.D. New York | 3,455 | 15.0 | 13.6% | 64.7% | 0.33 (0.32 to 0.35) |
+| Court | 73 C.D. California | 3,406 | 9.8 | 2.7% | 52.1% | 0.59 (0.56 to 0.62) |
+| Court | 3A M.D. Florida | 3,378 | 10.3 | 1.0% | 64.7% | 0.57 (0.55 to 0.60) |
 | Court | other | 62,202 | 12.2 | 6.4% | 59.6% | 0.44 (0.42 to 0.45) |
 | Fiscal year filed | FY2022 | 16,290 | 12.0 | 5.6% | 64.0% | 1 (reference) |
 | Fiscal year filed | FY2023 | 21,901 | 13.5 | 21.2% | 63.4% | 0.99 (0.97 to 1.01) |
@@ -56,13 +56,13 @@ Largest effects (95% interval clear of 1):
 
 Largest effects (95% interval clear of 1):
 
-- Nature of suit: **791 ERISA** resolves slower than NOS 446 (hazard ratio 0.16 (0.14 to 0.18)).
-- Nature of suit: **850 securities** resolves slower than NOS 446 (hazard ratio 0.18 (0.17 to 0.20)).
-- Nature of suit: **NOS 410** resolves slower than NOS 446 (hazard ratio 0.18 (0.16 to 0.21)).
+- Nature of suit: **791 ERISA** resolves slower than 446 disability rights (other) (hazard ratio 0.16 (0.14 to 0.18)).
+- Nature of suit: **850 securities** resolves slower than 446 disability rights (other) (hazard ratio 0.18 (0.17 to 0.20)).
+- Nature of suit: **410 antitrust** resolves slower than 446 disability rights (other) (hazard ratio 0.18 (0.16 to 0.21)).
 
 | Factor | Level | Cases | Median months | Open at 3 years | Narrow recovery | Hazard ratio (95% CI) |
 |---|---|---|---|---|---|---|
-| Nature of suit | NOS 446 | 9,419 | 3.8 | 0.4% | 52.5% | 1 (reference) |
+| Nature of suit | 446 disability rights (other) | 9,419 | 3.8 | 0.4% | 52.5% | 1 (reference) |
 | Nature of suit | 710 Fair Labor Standards Act | 5,639 | 13.3 | 13.4% | 68.3% | 0.29 (0.28 to 0.30) |
 | Nature of suit | 485 telephone consumer protection | 4,485 | 4.9 | 2.3% | 41.1% | 0.60 (0.57 to 0.63) |
 | Nature of suit | 190 other contract | 4,419 | 6.6 | 12.5% | 25.0% | 0.43 (0.41 to 0.46) |
@@ -76,7 +76,7 @@ Largest effects (95% interval clear of 1):
 | Nature of suit | 442 employment discrimination | 1,292 | 14.9 | 17.9% | 44.4% | 0.26 (0.24 to 0.28) |
 | Nature of suit | 440 other civil rights | 970 | 14.5 | 20.8% | 26.1% | 0.25 (0.23 to 0.28) |
 | Nature of suit | 791 ERISA | 635 | 23.7 | 29.2% | 39.6% | 0.16 (0.14 to 0.18) |
-| Nature of suit | NOS 410 | 617 | 26.3 | 40.7% | 14.9% | 0.18 (0.16 to 0.21) |
+| Nature of suit | 410 antitrust | 617 | 26.3 | 40.7% | 14.9% | 0.18 (0.16 to 0.21) |
 | Nature of suit | 110 insurance | 514 | 12.4 | 20.0% | 42.8% | 0.29 (0.26 to 0.32) |
 | Nature of suit | 195 contract product liability | 475 | 11.6 | 16.9% | 32.9% | 0.30 (0.26 to 0.34) |
 | Nature of suit | NOS 470 | 321 | 11.9 | 17.1% | 42.5% | 0.29 (0.26 to 0.34) |
@@ -87,16 +87,16 @@ Largest effects (95% interval clear of 1):
 | How the case arrived | reopened | 1,508 | 5.6 | 9.4% | 52.1% | 1.50 (1.41 to 1.59) |
 | How the case arrived | transferred from another district | 1,051 | 12.2 | 20.2% | 30.1% | 0.87 (0.80 to 0.94) |
 | How the case arrived | other | 146 | 19.2 | 20.4% | 48.8% | 0.73 (0.59 to 0.91) |
-| Court | district 08 | 10,252 | 4.2 | 5.5% | 53.2% | 1 (reference) |
-| Court | district 73 | 6,184 | 5.6 | 7.0% | 32.3% | 1.26 (1.20 to 1.31) |
-| Court | district 71 | 3,856 | 12.4 | 19.5% | 35.0% | 0.75 (0.71 to 0.79) |
-| Court | district 07 | 3,679 | 6.4 | 8.6% | 49.6% | 0.83 (0.80 to 0.87) |
-| Court | district 12 | 1,702 | 7.3 | 10.7% | 52.7% | 0.99 (0.93 to 1.05) |
-| Court | district 74 | 1,432 | 9.5 | 10.0% | 28.4% | 0.99 (0.92 to 1.07) |
-| Court | district 81 | 1,332 | 17.2 | 23.5% | 30.2% | 0.67 (0.61 to 0.74) |
-| Court | district 13 | 1,248 | 9.0 | 11.5% | 21.7% | 0.90 (0.83 to 0.96) |
-| Court | district 01 | 970 | 11.4 | 10.7% | 37.0% | 0.95 (0.88 to 1.04) |
-| Court | district 64 | 922 | 4.5 | 6.3% | 27.0% | 0.95 (0.87 to 1.02) |
+| Court | 08 S.D. New York | 10,252 | 4.2 | 5.5% | 53.2% | 1 (reference) |
+| Court | 73 C.D. California | 6,184 | 5.6 | 7.0% | 32.3% | 1.26 (1.20 to 1.31) |
+| Court | 71 N.D. California | 3,856 | 12.4 | 19.5% | 35.0% | 0.75 (0.71 to 0.79) |
+| Court | 07 E.D. New York | 3,679 | 6.4 | 8.6% | 49.6% | 0.83 (0.80 to 0.87) |
+| Court | 12 D. New Jersey | 1,702 | 7.3 | 10.7% | 52.7% | 0.99 (0.93 to 1.05) |
+| Court | 74 S.D. California | 1,432 | 9.5 | 10.0% | 28.4% | 0.99 (0.92 to 1.07) |
+| Court | 81 W.D. Washington | 1,332 | 17.2 | 23.5% | 30.2% | 0.67 (0.61 to 0.74) |
+| Court | 13 E.D. Pennsylvania | 1,248 | 9.0 | 11.5% | 21.7% | 0.90 (0.83 to 0.96) |
+| Court | 01 D. Massachusetts | 970 | 11.4 | 10.7% | 37.0% | 0.95 (0.88 to 1.04) |
+| Court | 64 D. Minnesota | 922 | 4.5 | 6.3% | 27.0% | 0.95 (0.87 to 1.02) |
 | Court | other | 16,621 | 9.1 | 11.6% | 39.8% | 0.92 (0.89 to 0.96) |
 | Fiscal year filed | FY2022 | 8,953 | 6.3 | 9.0% | 51.4% | 1 (reference) |
 | Fiscal year filed | FY2023 | 9,039 | 6.8 | 9.8% | 48.5% | 0.98 (0.95 to 1.01) |
@@ -110,9 +110,9 @@ Largest effects (95% interval clear of 1):
 
 Largest effects (95% interval clear of 1):
 
-- Court: **district 48** resolves slower than district 29 (hazard ratio 0.01 (0.01 to 0.01)).
-- Court: **district 12** resolves slower than district 29 (hazard ratio 0.02 (0.02 to 0.02)).
-- Court: **district 3C** resolves faster than district 29 (hazard ratio 48.71 (47.05 to 50.43)).
+- Court: **48 S.D. Ohio** resolves slower than 29 N.D. Florida (hazard ratio 0.01 (0.01 to 0.01)).
+- Court: **12 D. New Jersey** resolves slower than 29 N.D. Florida (hazard ratio 0.02 (0.02 to 0.02)).
+- Court: **3C S.D. Florida** resolves faster than 29 N.D. Florida (hazard ratio 48.71 (47.05 to 50.43)).
 
 | Factor | Level | Cases | Median months | Open at 3 years | Narrow recovery | Hazard ratio (95% CI) |
 |---|---|---|---|---|---|---|
@@ -128,16 +128,16 @@ Largest effects (95% interval clear of 1):
 | How the case arrived | original filing | 2,496 | not reached | 59.8% | 8.0% | 0.48 (0.45 to 0.52) |
 | How the case arrived | transferred from another district | 1,112 | 14.9 | 18.9% | 64.2% | 0.80 (0.74 to 0.86) |
 | How the case arrived | other | 176 | 37.5 | 50.3% | 58.3% | 0.21 (0.14 to 0.32) |
-| Court | district 29 | 112,559 | 15.5 | 4.0% | 72.4% | 1 (reference) |
-| Court | district 12 | 39,064 | not reached | 93.0% | 54.1% | 0.02 (0.02 to 0.02) |
-| Court | district 20 | 21,266 | not reached | 63.7% | 75.9% | 0.11 (0.11 to 0.12) |
-| Court | district 52 | 18,191 | not reached | 68.8% | 26.5% | 0.10 (0.10 to 0.10) |
-| Court | district 3C | 13,608 | 0.0 | 0.0% | 0.1% | 48.71 (47.05 to 50.43) |
-| Court | district 71 | 12,109 | 28.1 | 26.0% | 71.0% | 0.28 (0.28 to 0.29) |
-| Court | district 48 | 10,780 | not reached | 95.4% | 54.9% | 0.01 (0.01 to 0.01) |
-| Court | district 64 | 10,190 | not reached | 87.5% | 1.7% | 0.04 (0.04 to 0.04) |
-| Court | district 70 | 4,635 | not reached | 91.6% | 34.3% | 0.06 (0.05 to 0.07) |
-| Court | district 13 | 4,355 | 45.3 | 86.4% | 18.0% | 0.06 (0.06 to 0.07) |
+| Court | 29 N.D. Florida | 112,559 | 15.5 | 4.0% | 72.4% | 1 (reference) |
+| Court | 12 D. New Jersey | 39,064 | not reached | 93.0% | 54.1% | 0.02 (0.02 to 0.02) |
+| Court | 20 D. South Carolina | 21,266 | not reached | 63.7% | 75.9% | 0.11 (0.11 to 0.12) |
+| Court | 52 N.D. Illinois | 18,191 | not reached | 68.8% | 26.5% | 0.10 (0.10 to 0.10) |
+| Court | 3C S.D. Florida | 13,608 | 0.0 | 0.0% | 0.1% | 48.71 (47.05 to 50.43) |
+| Court | 71 N.D. California | 12,109 | 28.1 | 26.0% | 71.0% | 0.28 (0.28 to 0.29) |
+| Court | 48 S.D. Ohio | 10,780 | not reached | 95.4% | 54.9% | 0.01 (0.01 to 0.01) |
+| Court | 64 D. Minnesota | 10,190 | not reached | 87.5% | 1.7% | 0.04 (0.04 to 0.04) |
+| Court | 70 D. Arizona | 4,635 | not reached | 91.6% | 34.3% | 0.06 (0.05 to 0.07) |
+| Court | 13 E.D. Pennsylvania | 4,355 | 45.3 | 86.4% | 18.0% | 0.06 (0.06 to 0.07) |
 | Court | other | 19,567 | 42.3 | 54.0% | 25.6% | 0.17 (0.17 to 0.17) |
 | Fiscal year filed | FY2022 | 54,541 | 30.3 | 33.2% | 70.2% | 1 (reference) |
 | Fiscal year filed | FY2023 | 98,286 | 17.4 | 28.8% | 64.0% | 3.03 (2.99 to 3.08) |

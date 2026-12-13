@@ -34,6 +34,7 @@ HERE = Path(__file__).resolve().parent
 DOC = HERE.parent / "docs" / "public_data_drivers.md"
 LEVELS = HERE / "output" / "drivers_levels.csv"
 COX = HERE / "output" / "drivers_cox.csv"
+DISTRICT_NAMES = HERE / "district_names.csv"  # from district_names.py
 
 FACTORS = {  # column: heading in the write-up
     "nos": "Nature of suit",
@@ -74,7 +75,8 @@ NOS_LABELS = {
     380: "other personal property damage", 385: "property damage product liability", 440: "other civil rights",
     442: "employment discrimination", 480: "consumer credit", 485: "telephone consumer protection",
     710: "Fair Labor Standards Act", 720: "labor relations", 790: "other labor litigation", 791: "ERISA",
-    850: "securities", 890: "other statutory actions",
+    850: "securities", 890: "other statutory actions", 410: "antitrust",
+    445: "disability rights (employment)", 446: "disability rights (other)",
 }
 
 
@@ -91,6 +93,13 @@ def _label_codes(codes: pd.Series, labels: dict[int, str], prefix: str, show_cod
     return codes.map(label)
 
 
+def district_names(path: Path = DISTRICT_NAMES) -> dict[str, str]:
+    """Court code -> name ("3C" -> "S.D. Florida"); empty if district_names.py has not been run."""
+    if not path.exists():
+        return {}
+    return dict(pd.read_csv(path, dtype=str).itertuples(index=False, name=None))
+
+
 def merge_small(levels: pd.Series, min_cases: int = MIN_LEVEL) -> pd.Series:
     """Levels with fewer than `min_cases` cases become "other"."""
     counts = levels.value_counts()
@@ -98,15 +107,17 @@ def merge_small(levels: pd.Series, min_cases: int = MIN_LEVEL) -> pd.Series:
     return levels.where(~levels.isin(small), OTHER)
 
 
-def factors(g: pd.DataFrame, min_cases: int = MIN_LEVEL) -> pd.DataFrame:
+def factors(g: pd.DataFrame, min_cases: int = MIN_LEVEL, names: dict[str, str] | None = None) -> pd.DataFrame:
     """The five factors for each case in a group, as text labels, small levels merged."""
+    names = district_names() if names is None else names
     f = pd.DataFrame(index=g.index)
     f["nos"] = _label_codes(g["nos"], NOS_LABELS, "NOS")
     origin = g["origin"].where(~g["origin"].isin(REOPENED), 4)  # every reopening counts as "reopened"
     f["origin"] = _label_codes(origin, ORIGIN_LABELS, "ORIGIN", show_code=False)
     district = g["district"].fillna("unknown")
     top = district.value_counts().index[:TOP_DISTRICTS]
-    f["district"] = ("district " + district).where(district.isin(top), OTHER)
+    label = district.map(lambda d: f"{d} {names[d]}" if d in names else f"district {d}")
+    f["district"] = label.where(district.isin(top), OTHER)
     f["fy_filed"] = "FY" + ia.fiscal_year(g["filed"]).astype(str)
     pro_se = pd.Series("unknown", index=g.index)
     pro_se[g["prose"].isin([0]).to_numpy(dtype=bool)] = "no"
@@ -256,7 +267,8 @@ def write_markdown(levels: pd.DataFrame, ratios: pd.DataFrame, path: Path = DOC,
         "below 1 means slower. 2.00 means about twice the chance of resolving in any given month. The ratio is an "
         "average over the case's life (the model assumes it does not change with age).",
         f"- Levels with fewer than {MIN_LEVEL} cases are merged into \"other\". Courts outside each group's "
-        f"{TOP_DISTRICTS} busiest are \"other\" too. Courts are shown by their IDB district code.",
+        f"{TOP_DISTRICTS} busiest are \"other\" too. Courts are shown by IDB district code and name "
+        "(from the FJC codebook).",
         "- Later filing years have had less time to finish: the Kaplan-Meier figures and the Cox model account for "
         "that (open cases count as \"at least this long\"), but their estimates rest on the early part of a case's "
         "life.",

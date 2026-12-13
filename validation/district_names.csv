@@ -1,0 +1,94 @@
+code,name
+00,D. Maine
+01,D. Massachusetts
+02,D. New Hampshire
+03,D. Rhode Island
+04,D. Puerto Rico
+05,D. Connecticut
+06,N.D. New York
+07,E.D. New York
+08,S.D. New York
+09,W.D. New York
+10,D. Vermont
+11,D. Delaware
+12,D. New Jersey
+13,E.D. Pennsylvania
+14,M.D. Pennsylvania
+15,W.D. Pennsylvania
+16,D. Maryland
+17,E.D. North Carolina
+18,M.D. North Carolina
+19,W.D. North Carolina
+20,D. South Carolina
+22,E.D. Virginia
+23,"Virginia, Western 7-, Alaska"
+24,N.D. West Virginia
+25,S.D. West Virginia
+26,N.D. Alabama
+27,M.D. Alabama
+28,S.D. Alabama
+29,N.D. Florida
+36,W.D. Louisiana
+37,N.D. Mississippi
+38,S.D. Mississippi
+39,N.D. Texas
+3A,M.D. Florida
+3C,S.D. Florida
+3E,N.D. Georgia
+3G,M.D. Georgia
+3J,S.D. Georgia
+3L,E.D. Louisiana
+3N,M.D. Louisiana
+40,E.D. Texas
+41,S.D. Texas
+42,W.D. Texas
+43,E.D. Kentucky
+44,W.D. Kentucky
+45,E.D. Michigan
+46,W.D. Michigan
+47,N.D. Ohio
+48,S.D. Ohio
+49,E.D. Tennessee
+50,M.D. Tennessee
+51,W.D. Tennessee
+52,N.D. Illinois
+53,C.D. Illinois
+54,S.D. Illinois
+55,N.D. Indiana
+56,S.D. Indiana
+57,E.D. Wisconsin
+58,W.D. Wisconsin
+60,E.D. Arkansas
+61,W.D. Arkansas
+62,N.D. Iowa
+63,S.D. Iowa
+64,D. Minnesota
+65,E.D. Missouri
+66,W.D. Missouri
+67,D. Nebraska
+68,D. North Dakota
+69,D. South Dakota
+70,D. Arizona
+71,N.D. California
+72,E.D. California
+73,C.D. California
+74,S.D. California
+75,D. Hawaii
+76,D. Idaho
+77,D. Montana
+78,D. Nevada
+79,D. Oregon
+80,E.D. Washington
+81,W.D. Washington
+82,D. Colorado
+83,D. Kansas
+84,D. New Mexico
+85,N.D. Oklahoma
+86,E.D. Oklahoma
+87,W.D. Oklahoma
+88,D. Utah
+89,D. Wyoming
+90,D. District of Columbia
+91,D. Virgin Islands
+93,D. Guam
+94,D. Northern Mariana Islands
