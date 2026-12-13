@@ -80,3 +80,13 @@ Analysis A found that 13,011 mass-tort cases in S.D. Florida (MDL 2924) ended by
 - Test 5 under both versions.
 
 No pass mark changes.
+
+## Addendum 2, 2026-12-13: how Analysis C uses the public figures (written before it runs)
+
+Analysis C re-values the demo firms with the app's own valuation, borrowing-base and covenant code. Three points need settling before it runs:
+
+- **Timing.** The plan says to use the fitted public means from Test 4, but Test 4 found the lognormal fits poorly for `pi` and `mass_tort`, so those means are not meaningful. Instead, each stage uses the public Kaplan–Meier median for that stage: Test 1's median from filing, and Test 5's remaining medians at 12 and 24 months. Each median becomes a mean using the model's own spread (mean = median × e^(σ²/2), σ = 0.5), so only the level changes.
+- **Recovery.** The public data has no stages, so all of a case type's stage probabilities are multiplied by the same factor: Test 6's narrow estimate ÷ the model's probability at filing, capped at 100%.
+- **The typical MDL.** Analysis B showed the pooled mass-tort figures mostly describe one MDL, so one more scenario sets mass-tort recovery to the typical MDL's (the median across MDLs of the narrow estimate) and leaves timing unchanged, because the typical MDL is at least as slow as the model.
+
+The scenarios are: current model; public recovery; public timing; both together; and typical-MDL recovery for mass torts. For each firm the report gives present value, borrowing base, available credit, the coverage ratio and whether the covenant holds. It uses the registered public figures, not the sensitivity versions. No app assumption changes.
