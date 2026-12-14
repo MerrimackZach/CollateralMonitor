@@ -603,3 +603,39 @@ The averages barely move (about $10.49M to $10.52M), but the spread widens, whic
 
 **Next**
 Track A (verification) is complete. Next is Track B: public court data sources and a download script.
+
+### Track B: Testing the model against public court data
+
+**Goal:** Check the model's assumptions (how long cases take, how often they recover) against real federal court records, show what the differences would do to a loan, and present it in a PDF and a dashboard page a lender can read.
+
+**The idea in plain words.** The model was built from illustrative assumptions. Federal courts publish every civil case: when it was filed, how it ended and when. If the assumptions are reasonable, a typical case in the model should look like a typical case in the courts. Every comparison and its pass mark was written down and committed before the analysis ran, so the results could not be tuned to pass.
+
+**Done**
+- **Sources and download** (`validation/sources.csv`, `validation/download.py`): 25 public files (the FJC Integrated Database civil file, uscourts.gov tables, 20 JPML multidistrict litigation reports, the codebook), saved with a SHA-256 fingerprint each. `validation/extract_idb.py` keeps only the columns needed and no party names. A check rebuilds the courts' own FY2025 duration table exactly (355,243 cases, 15.6-month median).
+- **Six tests** ([plan](docs/public_data_validation_plan_2.md)): median time and share open at 3 years, recovery, the whole survival curve, fitted lognormal parameters, time left for cases already 12 and 24 months old, and a narrowed recovery estimate. Results: [part 1](docs/public_data_validation.md), [part 2](docs/public_data_validation_2.md).
+- **A sensitivity check** ([results](docs/public_data_sensitivity.md)): thousands of cases were "closed" on paper the day they were filed (statistical closings). The check reruns the tests with those left out.
+- **What drives speed** ([Analysis A](docs/public_data_drivers.md)): Cox models by nature of suit, court, filing year, how the case arrived and pro se, with court names read from the FJC codebook.
+- **Mass torts, MDL by MDL** ([Analysis B](docs/public_data_mdls.md)): every MDL with 500+ cases on its own, under its JPML name.
+- **What it costs** ([Analysis C](docs/public_data_revaluation.md)): the demo firms re-valued with the app's own valuation, borrowing-base and covenant code under public-data what-ifs (`api/engine/public_scenarios.py`). Nothing in the app's assumptions changed.
+- **PDF report** ([docs/public_data_report.pdf](docs/public_data_report.pdf), `cd api && python -m app.public_data_pdf`): a one-page lender summary with confidence labels, comparison charts, an MDL map, a worked example and a glossary. Every sentence is built from the result files.
+- **Dashboard page:** a Portfolios / Public data switch. `GET /public-data` feeds the page; `GET /public-data/report.pdf` downloads the PDF.
+
+**Testing:** 379 passing tests (261 after Track A). New tests cover every analysis on small hand-made datasets with known answers, the Cox fit recovering a planted effect, every sentence of the summary, the PDF's sections (read back from the file), and both endpoints, including a clear error when the result files are missing.
+
+**Results**
+
+| Measure | PI | Class action | Mass tort |
+|---|---:|---:|---:|
+| Median months from filing, model / courts | 21.2 / 12.3 | 42.4 / 6.6 | 52.9 / 25.0 |
+| Spread of times (lognormal sigma), model / courts | 0.50 / 1.54 | 0.50 / 1.46 | 0.50 / 3.10 |
+| Chance of recovery, model / courts | 65% / 60.8% | 45% / 42.1% | 55% / 60.2% |
+
+**What the numbers mean**
+- **Timing is cautious on average but the wrong shape.** The model expects cases to end in a narrow window; real cases end over years, and older cases have more time left, not less (PI cases still open at 24 months had a median of 17.7 months to go; the model says 5.3).
+- **Recovery is close on average.** All three groups pass, but the mass-tort result moves to 69.2% when paper closures are left out, so it is not robust.
+- **Which litigation a case is in matters most.** The pooled mass-tort numbers are mostly the 3M earplug MDL (105,688 of 266,324 cases). The typical MDL had not resolved half its cases after five years, and recovery so far runs from 0% to 97% across MDLs.
+- **The loan:** no public-data scenario breaks a covenant for any demo firm (lowest coverage 2.04x), but Bravo, mostly mass torts, loses 20.4% of its borrowing base under typical-MDL recovery, and its shortfall grows from $138,751 to about $723k.
+
+**Next**
+1. Comparable public cases: for any case, find the public cases most like it and project its time left and recovery from its current age.
+2. Then the rest of Track B: the backtest, hundreds of synthetic firms, stress tests and assumption ranges.
