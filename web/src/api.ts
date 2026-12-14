@@ -5,6 +5,7 @@ import type {
   CovenantStatus,
   Firm,
   FirmDetail,
+  PublicData,
   SimulationRun,
   Valuation,
 } from "./types";
@@ -64,3 +65,7 @@ export const getSimulation = (id: number, params: Record<string, number>) => {
 // The PDF summary is a download, not JSON, so the dashboard links to it
 // instead of fetching it. The API sends it as an attachment with a file name.
 export const reportUrl = (id: number) => `${BASE_URL}/firms/${id}/report.pdf`;
+
+// Public court data (Track B): the results, and the PDF report as a download.
+export const getPublicData = () => get<PublicData>("/public-data");
+export const publicReportUrl = () => `${BASE_URL}/public-data/report.pdf`;

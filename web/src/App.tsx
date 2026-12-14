@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { listFirms } from "./api";
 import { FirmPanel } from "./components/FirmPanel";
+import { PublicData } from "./components/PublicData";
 import type { Firm } from "./types";
 import "./App.css";
 
@@ -8,6 +9,7 @@ function App() {
   const [firms, setFirms] = useState<Firm[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [view, setView] = useState<"portfolios" | "public">("portfolios");
 
   // Runs once, when the page opens: load the list of firms.
   useEffect(() => {
@@ -27,6 +29,25 @@ function App() {
         <p className="subtitle">Synthetic data only</p>
       </header>
 
+      <div className="toggle views">
+        <button
+          className={`toggle-btn${view === "portfolios" ? " active" : ""}`}
+          onClick={() => setView("portfolios")}
+        >
+          Portfolios
+        </button>
+        <button
+          className={`toggle-btn${view === "public" ? " active" : ""}`}
+          onClick={() => setView("public")}
+        >
+          Public data
+        </button>
+      </div>
+
+      {view === "public" && <PublicData />}
+
+      {view === "portfolios" && (
+        <>
       <label>
         Portfolio{" "}
         <select
@@ -43,6 +64,8 @@ function App() {
 
       {error && <p className="error">Could not load data: {error}</p>}
       {selectedId !== null && <FirmPanel firmId={selectedId} />}
+        </>
+      )}
     </main>
   );
 }

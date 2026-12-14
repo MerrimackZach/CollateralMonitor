@@ -210,3 +210,55 @@ export interface CovenantStatus {
   simulation: AlertSimulation | null;
   thresholds: Thresholds;
 }
+
+// ---------- public court data (Track B) ----------
+
+export interface PublicCard {
+  question: string;
+  answer: string;
+  confidence: string; // "Strong", "Moderate" or "Illustrative"
+  why_confident: string;
+  meaning: string;
+}
+
+export interface PublicComparison {
+  case_type: string;
+  measure: "median_months" | "open_3y" | "recovery";
+  model: number;
+  public: number | null; // null when the court-data median was not reached
+}
+
+export interface PublicCurve {
+  case_type: string;
+  months: number[];
+  public: number[];
+  public_low: number[];
+  public_high: number[];
+  model: number[];
+}
+
+export interface PublicMdl {
+  mdl: string;
+  litigation: string;
+  short_name: string;
+  cases: number;
+  median_months: number | null;
+  open_at_36_months: number;
+  narrow_recovery: number | null;
+  paper_closures: number | null;
+  jpml_resolved_share: number | null;
+  share_open: number[]; // month 0 to 60
+}
+
+export interface PublicData {
+  cards: PublicCard[];
+  findings: string[];
+  comparisons: PublicComparison[];
+  curves: PublicCurve[];
+  mdls: PublicMdl[];
+  typical_mdl: {
+    median_months: number | null;
+    open_at_36_months: number | null;
+    narrow_recovery: number | null;
+  };
+}

@@ -11,6 +11,7 @@ only lays them out. Needs the seeded database for the demo firms.
 from __future__ import annotations
 
 import argparse
+import os
 from datetime import date
 from io import BytesIO
 from pathlib import Path
@@ -59,7 +60,8 @@ from app.public_data_content import (
 )
 from app.report_pdf import BODY, CELL, SECTION, SMALL, SUBTITLE, TITLE, _table, money
 
-OUTPUT = Path(__file__).resolve().parents[2] / "validation" / "output"
+# The validation scripts' output files. PUBLIC_DATA_DIR overrides it (the API container mounts them elsewhere).
+OUTPUT = Path(os.getenv("PUBLIC_DATA_DIR") or Path(__file__).resolve().parents[2] / "validation" / "output")
 WIDTH = letter[0] - 1.2 * inch  # page width inside the margins
 MDL_LINES, MDL_ROWS = 6, 14
 BULLET = ParagraphStyle("bullet", parent=BODY, leftIndent=8, firstLineIndent=-8, spaceAfter=3)

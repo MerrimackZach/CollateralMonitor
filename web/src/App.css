@@ -406,3 +406,140 @@ select {
 .alert-name {
   font-weight: 600;
 }
+
+/* ---------- Public data page (Track B) ---------- */
+
+.views {
+  margin: 0 0 16px;
+}
+
+.pd-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.pd-card {
+  background: rgba(127, 127, 127, 0.1);
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.pd-card p {
+  margin: 6px 0;
+}
+
+.pd-card-q {
+  font-weight: 600;
+}
+
+.pd-conf {
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.pd-conf.strong {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.pd-conf.moderate {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.pd-conf.illustrative {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.pd-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 8px 0 4px;
+}
+
+.pd-link {
+  stroke: rgba(127, 127, 127, 0.45);
+  stroke-width: 4;
+}
+
+.pd-model,
+.pd-swatch-model {
+  fill: #c0504d;
+  background: #c0504d;
+}
+
+.pd-public,
+.pd-swatch-public {
+  fill: #3b82f6;
+  background: #3b82f6;
+}
+
+.hist-label.pd-model-text {
+  fill: #c0504d;
+}
+
+.hist-label.pd-public-text {
+  fill: #3b82f6;
+}
+
+.pd-band {
+  fill: #3b82f6;
+  opacity: 0.2;
+}
+
+.pd-line {
+  fill: none;
+  stroke-width: 2;
+}
+
+.pd-line.public {
+  stroke: #3b82f6;
+}
+
+.pd-line.model {
+  stroke: #c0504d;
+  stroke-dasharray: 6 4;
+}
+
+.pd-line.other {
+  stroke: #6b7280;
+}
+
+.pd-bubble {
+  fill: rgba(59, 130, 246, 0.35);
+  stroke: #3b82f6;
+  cursor: pointer;
+}
+
+.pd-bubble.paper {
+  fill: rgba(138, 143, 148, 0.35);
+  stroke: #9ca3af;
+}
+
+.pd-bubble.selected {
+  stroke: #c0504d;
+  stroke-width: 2.5;
+}
+
+.hist-label.pd-corner {
+  font-weight: 700;
+  opacity: 0.55;
+}
+
+.pd-row {
+  cursor: pointer;
+}
+
+.pd-row.selected {
+  background: rgba(59, 130, 246, 0.2);
+  box-shadow: inset 3px 0 0 #3b82f6;
+}
+
+.pd-findings li {
+  margin: 6px 0;
+}
