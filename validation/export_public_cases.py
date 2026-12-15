@@ -6,8 +6,8 @@ Run from the repository root (after extract_idb.py):
 
 Keeps the same cohort and groups as Tests 1 to 6 (federal cases in C-5 scope filed
 from 2021-10-01, followed to 2026-09-30; PI, class actions, mass torts) and writes
-one row per case to validation/raw/public_cases.csv.gz. Like the rest of
-validation/raw it is not committed: anyone can rebuild it from the public file.
+one row per case to validation/output/public_cases.csv.gz (about 1.4 MB). It is
+committed, so the app can compare cases without the 527 MB court download.
 
 Columns (no names, no docket numbers of individual cases):
     case_type        pi, class_action or mass_tort
@@ -37,7 +37,7 @@ import mdl_profiles as mp
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "raw" / "public_cases.csv.gz"
+OUT = HERE / "output" / "public_cases.csv.gz"
 COLUMNS = ["case_type", "nos", "district", "mdl_docket", "origin", "pro_se", "filed", "followed_months",
            "resolved", "paper_closure", "recovered", "outcome"]
 
