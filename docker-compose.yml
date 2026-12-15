@@ -19,9 +19,9 @@ services:
     build: ./api
     environment:
       DATABASE_URL: postgresql+psycopg://monitor:monitor@db:5432/monitor
-      PUBLIC_DATA_DIR: /public_data  # validation/output, mounted below
+      PUBLIC_DATA_DIR: /validation/output  # mounted below
     volumes:
-      - ./validation/output:/public_data:ro  # read-only: the API never changes the results
+      - ./validation:/validation:ro  # read-only: results, public cases and court names
     ports:
       - "8000:8000"
     depends_on:

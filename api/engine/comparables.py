@@ -18,13 +18,22 @@ one exception (load_public_cases).
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
+from statistics import NormalDist
 
 import numpy as np
 import pandas as pd
 
+from engine.inputs import CaseInput
+from engine.public_scenarios import years_from_median
+from engine.simulation import DURATION_SIGMA
+from engine.transition import StageOutlook
+
 MIN_AT_RISK = 200  # comparables still open at the case's age needed to stop widening the match
+MIN_RELIABLE = 30  # a figure resting on fewer cases than this is shown, but marked "few cases"
 HORIZONS = (12, 24, 36)  # months ahead
 CURVE_STEP = 1.0  # months between points on the projected curve
 TYPES = {"case_type": str, "nos": "Int64", "district": str, "mdl_docket": str, "origin": "Int64", "pro_se": str,
@@ -159,3 +168,42 @@ def project(match: Match, case: CaseProfile, include_paper_closures: bool = True
         age_percentile=(round(float((still_open["followed_months"] < case.age_months).mean()), 4)
                         if len(still_open) else None),
     )
+
+
+# ---------- valuing the case from its comparables ----------
+
+@dataclass(frozen=True)
+class FixedOutlook:
+    """A TransitionModel with one answer, so engine.valuation can value a case from its comparables."""
+
+    probability: Decimal
+    years_remaining: Decimal
+
+    def outlook(self, case: CaseInput) -> StageOutlook:
+        return StageOutlook(probability=self.probability, years_remaining=self.years_remaining)
+
+
+def comparable_outlook(p: Projection) -> tuple[FixedOutlook, bool] | None:
+    """The comparables' chance and timing as a model's outlook, and whether the timing is
+    only a lower bound (fewer than half ended within the data, so the follow-up is used).
+
+    Timing uses the same conversion as Analysis C: a median becomes the model's mean
+    with the model's own spread. None when no comparable ended after this age.
+    """
+    if p.recovery is None:
+        return None
+    months, at_least = ((p.median_months_left, False) if p.median_months_left is not None
+                        else (p.follow_up_months, True))
+    outlook = FixedOutlook(Decimal(str(p.recovery)).quantize(Decimal("0.0001")),
+                           years_from_median(Decimal(str(months))))
+    return outlook, at_least
+
+
+def lognormal_open(mean_years: Decimal, months_ahead: float) -> float:
+    """The model's share of cases still open after this many months (lognormal timing, the
+    model's spread), for drawing its curve beside the comparables'."""
+    if months_ahead <= 0:
+        return 1.0
+    sigma = DURATION_SIGMA
+    mu = math.log(float(mean_years) * 12) - sigma**2 / 2
+    return round(1 - NormalDist().cdf((math.log(months_ahead) - mu) / sigma), 4)

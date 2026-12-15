@@ -1,13 +1,17 @@
 """Tests for engine/comparables.py (comparable public cases, step 2). No database needed."""
+from decimal import Decimal
+
 import numpy as np
 import pandas as pd
 import pytest
 
 from engine.comparables import (
     CaseProfile,
+    comparable_outlook,
     find_comparables,
     kaplan_meier,
     load_public_cases,
+    lognormal_open,
     project,
     share_open_at,
 )
@@ -98,3 +102,23 @@ def test_matches_the_validation_kaplan_meier():
     reference = ca.kaplan_meier(pd.Series(months), pd.Series(ended))
     for t in (1, 6, 12, 24, 36, 60):
         assert share_open_at(times, share, t) == pytest.approx(ca.km_share_open_at(reference, t), abs=1e-9)
+
+
+def test_outlook_for_valuing_from_comparables():
+    data = public(cases(100, months=6.0), cases(100, months=18.0), cases(100, months=40.0, resolved=0,
+                                                                         outcome="still open"))
+    case = CaseProfile("pi", 12.0)
+    outlook, at_least = comparable_outlook(project(find_comparables(data, case, min_at_risk=150), case))
+    assert (outlook.probability, outlook.years_remaining, at_least) == (Decimal("1"), Decimal("0.57"), False)
+    old = CaseProfile("pi", 20.0)  # only the open cases are left: timing is a lower bound
+    outlook, at_least = comparable_outlook(project(find_comparables(data, old), old)) or (None, None)
+    assert outlook is None  # nobody ended after 20 months, so there is no recovery to value with
+    stuck = public(cases(250, months=30.0, resolved=0, outcome="still open"), cases(50, months=25.0))
+    outlook, at_least = comparable_outlook(project(find_comparables(stuck, CaseProfile("pi", 20.0)),
+                                                   CaseProfile("pi", 20.0)))
+    assert at_least and outlook.years_remaining == Decimal("0.94")  # the 10-month follow-up, as a minimum
+
+
+def test_model_curve_matches_the_lognormal():
+    assert lognormal_open(Decimal("2.0"), 0) == 1.0
+    assert lognormal_open(Decimal("2.0"), 21.18) == pytest.approx(0.5, abs=0.001)  # the median of a 2-year mean

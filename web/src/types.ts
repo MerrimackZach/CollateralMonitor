@@ -262,3 +262,60 @@ export interface PublicData {
     narrow_recovery: number | null;
   };
 }
+
+// ---------- compare a case with public cases (Track D) ----------
+
+export interface PublicChoice {
+  value: string;
+  label: string;
+  cases: number;
+}
+
+export interface PublicOptions {
+  nos: Record<string, PublicChoice[]>; // case type -> natures of suit
+  courts: Record<string, PublicChoice[]>; // case type -> courts
+  mdls: PublicChoice[];
+}
+
+export interface CompareRequest {
+  case_type: "pi" | "class_action" | "mass_tort";
+  filed_date: string; // YYYY-MM-DD
+  stage: "filed" | "discovery" | "settlement_talks";
+  projected_fee: string;
+  nos: number | null;
+  district: string | null;
+  mdl_docket: string | null;
+  include_paper_closures: boolean;
+}
+
+export interface CompareFigure {
+  value: number | null; // null: beyond what the data covers
+  cases: number;
+  few_cases: boolean; // fewer than 30 comparable cases behind it
+}
+
+export interface CompareValuation {
+  probability: number;
+  years: number;
+  present_value: string;
+  at_least_years: boolean;
+}
+
+export interface CompareResult {
+  age_months: number;
+  match_level: "mdl" | "nos_court" | "nos" | "case_type";
+  match_description: string;
+  comparable_cases: number;
+  at_risk: number;
+  median_months_left: number | null;
+  follow_up_months: number;
+  end_within: Record<"12" | "24" | "36", CompareFigure>;
+  recovery: CompareFigure;
+  outcomes: Record<string, number>;
+  age_percentile: number | null;
+  curve_months: number[];
+  comparables_curve: number[];
+  model_curve: number[];
+  model: CompareValuation;
+  comparables: CompareValuation | null;
+}

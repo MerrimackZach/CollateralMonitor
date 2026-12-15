@@ -1,11 +1,14 @@
 import type {
   AgingReport,
   BorrowingBase,
+  CompareRequest,
+  CompareResult,
   ConcentrationReport,
   CovenantStatus,
   Firm,
   FirmDetail,
   PublicData,
+  PublicOptions,
   SimulationRun,
   Valuation,
 } from "./types";
@@ -69,3 +72,25 @@ export const reportUrl = (id: number) => `${BASE_URL}/firms/${id}/report.pdf`;
 // Public court data (Track B): the results, and the PDF report as a download.
 export const getPublicData = () => get<PublicData>("/public-data");
 export const publicReportUrl = () => `${BASE_URL}/public-data/report.pdf`;
+
+async function post<T>(path: string, body: unknown): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(`${BASE_URL}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new Error(`Could not reach the API at ${BASE_URL}. Is it running?`);
+  }
+  if (!response.ok) {
+    const data: unknown = await response.json().catch(() => null);
+    throw new Error(describeError(response.status, data));
+  }
+  return (await response.json()) as T;
+}
+
+// Compare a case with public cases (Track D): the form's choices, and the comparison.
+export const getPublicOptions = () => get<PublicOptions>("/public/options");
+export const comparePublic = (body: CompareRequest) => post<CompareResult>("/public/compare", body);

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getPublicData, publicReportUrl } from "../api";
 import { formatPercent, label } from "../format";
 import type { PublicComparison, PublicData as PublicDataT } from "../types";
+import { CompareCase } from "./CompareCase";
 import { Dumbbell, MdlMap, ShareOpenChart } from "./PublicCharts";
 import type { DumbbellRow } from "./PublicCharts";
 import { StatCard } from "./StatCard";
@@ -64,6 +65,8 @@ export function PublicData() {
           Export PDF report
         </a>
       </p>
+
+      <CompareCase />
 
       <section>
         <h3>The answer in four questions</h3>

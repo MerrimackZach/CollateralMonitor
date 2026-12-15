@@ -105,9 +105,10 @@ interface ShareOpenProps {
   series: Series[];
   band?: { months: number[]; low: number[]; high: number[] };
   marker?: number; // a month to mark, e.g. a case's age
+  xLabel?: string; // under the axis
 }
 
-export function ShareOpenChart({ title, series, band, marker }: ShareOpenProps) {
+export function ShareOpenChart({ title, series, band, marker, xLabel }: ShareOpenProps) {
   const H = 280;
   const M = { top: 24, right: 16, bottom: 36, left: 48 };
   const plotW = W - M.left - M.right;
@@ -145,7 +146,7 @@ export function ShareOpenChart({ title, series, band, marker }: ShareOpenProps) 
         </text>
       ))}
       <text className="hist-label" x={M.left + plotW / 2} y={H - 3} textAnchor="middle">
-        months since filing
+        {xLabel ?? "months since filing"}
       </text>
       {bandPath && <path className="pd-band" d={bandPath} />}
       {marker !== undefined && (

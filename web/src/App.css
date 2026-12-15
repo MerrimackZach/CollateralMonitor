@@ -543,3 +543,42 @@ select {
 .pd-findings li {
   margin: 6px 0;
 }
+
+/* ---------- Compare a case (Track D) ---------- */
+
+.cmp-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px 16px;
+  align-items: end;
+  margin: 8px 0 12px;
+}
+
+.cmp-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+.cmp-form input[type="date"],
+.cmp-form input[type="number"] {
+  font: inherit;
+  padding: 4px 8px;
+}
+
+.cmp-form label.cmp-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.cmp-submit {
+  border-radius: 6px;
+  padding: 6px 16px;
+  justify-self: start;
+}
+
+.cmp-result {
+  margin-top: 8px;
+}
