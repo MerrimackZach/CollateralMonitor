@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getPublicData, publicReportUrl } from "../api";
 import { formatPercent, label } from "../format";
-import type { PublicComparison, PublicData as PublicDataT } from "../types";
+import type { CaseSeed, PublicComparison, PublicData as PublicDataT } from "../types";
 import { CompareCase } from "./CompareCase";
 import { Dumbbell, MdlMap, ShareOpenChart } from "./PublicCharts";
 import type { DumbbellRow } from "./PublicCharts";
@@ -25,7 +25,7 @@ const points = (model: number, pub: number, more: string, less: string) => {
 
 // The "Public data" page: what federal court data says about the model's
 // assumptions (Track B). Everything shown comes from GET /public-data.
-export function PublicData() {
+export function PublicData({ seed }: { seed: { case: CaseSeed; key: number } | null }) {
   const [data, setData] = useState<PublicDataT | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [caseType, setCaseType] = useState("pi");
@@ -66,7 +66,7 @@ export function PublicData() {
         </a>
       </p>
 
-      <CompareCase />
+      <CompareCase key={seed?.key ?? 0} seed={seed?.case} />
 
       <section>
         <h3>The answer in four questions</h3>

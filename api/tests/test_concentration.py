@@ -43,6 +43,10 @@ def test_top_cases_are_ranked_largest_first(client):
     assert values == sorted(values, reverse=True)
     assert top[0]["case_type"] == "class_action"  # Alpha's class actions dominate
     assert top[0]["share"] > 0.10  # above the single-case cap
+    fid, _ = concentration(client)
+    cases = client.get(f"/firms/{fid}/cases", params={"limit": 500}).json()
+    known = {(c["filed_date"], Decimal(c["projected_fee"])) for c in cases}
+    assert all((c["filed_date"], Decimal(c["projected_fee"])) in known for c in top)  # Compare button
 
 
 def test_groups_are_sorted_largest_first(client):

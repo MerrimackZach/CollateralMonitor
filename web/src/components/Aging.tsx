@@ -1,11 +1,12 @@
 import { getAging } from "../api";
 import { formatMoney, label } from "../format";
+import type { CompareHandler } from "../types";
 import { useFirmData } from "../useFirmData";
 
 // Earliest to furthest along. Darker blue means closer to a payout.
 const STAGES = ["filed", "discovery", "settlement_talks"];
 
-export function Aging({ firmId }: { firmId: number }) {
+export function Aging({ firmId, onCompare }: { firmId: number; onCompare?: CompareHandler }) {
   const { data, error, loading } = useFirmData(getAging, firmId);
 
   if (error) return <p className="error">Could not load aging: {error}</p>;
@@ -68,6 +69,7 @@ export function Aging({ firmId }: { firmId: number }) {
                 <th>Filed</th>
                 <th className="num">Years open</th>
                 <th className="num">Present value</th>
+                {onCompare && <th />}
               </tr>
             </thead>
             <tbody>
@@ -80,6 +82,13 @@ export function Aging({ firmId }: { firmId: number }) {
                   <td>{c.filed_date}</td>
                   <td className="num">{c.age_years.toFixed(1)}</td>
                   <td className="num">{formatMoney(c.present_value)}</td>
+                  {onCompare && (
+                    <td>
+                      <button className="cmp-row-btn" onClick={() => onCompare(c, `oldest case #${c.rank}`)}>
+                        Compare
+                      </button>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

@@ -1,5 +1,6 @@
 """Concentration endpoint: where a portfolio's value sits, against the firm's caps."""
 from collections.abc import Callable
+from datetime import date
 from decimal import Decimal
 
 from fastapi import APIRouter
@@ -33,6 +34,8 @@ class TopCase(BaseModel):
     case_type: str
     stage: str
     jurisdiction: str
+    filed_date: date  # with projected_fee, for the Compare button
+    projected_fee: Decimal
     present_value: Decimal
     share: float
     over_cap: bool  # above the single-case cap
@@ -144,6 +147,8 @@ def get_concentration(firm_id: int, session: SessionDep):
                 case_type=case.case_type,
                 stage=case.stage,
                 jurisdiction=case.jurisdiction,
+                filed_date=case.filed_date,
+                projected_fee=case.projected_fee,
                 present_value=valuation.present_value,
                 share=_share(valuation.present_value, total),
                 over_cap=_over(valuation.present_value, single_cap, total),

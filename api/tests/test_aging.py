@@ -59,6 +59,8 @@ def test_oldest_cases_are_ranked_oldest_first(client):
     ages = [c["age_years"] for c in oldest]
     assert ages == sorted(ages, reverse=True)
     assert ages[0] == round(max(age_years(c, AS_OF) for c in cases), 2)
+    by_date = {(c["filed_date"], Decimal(c["projected_fee"])) for c in cases}
+    assert all((c["filed_date"], Decimal(c["projected_fee"])) in by_date for c in oldest)  # Compare button
 
 
 def test_a_far_future_date_puts_every_case_in_the_last_bucket(client):

@@ -582,3 +582,16 @@ select {
 .cmp-result {
   margin-top: 8px;
 }
+
+.cmp-row-btn {
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.cmp-seed {
+  border-left: 4px solid #3b82f6;
+  background: rgba(59, 130, 246, 0.12);
+  padding: 8px 12px;
+  border-radius: 4px;
+}

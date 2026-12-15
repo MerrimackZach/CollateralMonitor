@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { comparePublic, getPublicOptions } from "../api";
 import { formatMoney, formatPercent, label } from "../format";
-import type { CompareRequest, CompareResult, PublicOptions } from "../types";
+import type { CaseSeed, CompareRequest, CompareResult, PublicOptions } from "../types";
 import { ShareOpenChart } from "./PublicCharts";
 import { StatCard } from "./StatCard";
 
@@ -15,6 +15,36 @@ function twoYearsAgo(): string {
   return d.toISOString().slice(0, 10);
 }
 
+// The portfolio's states, so a sent case can list that state's federal courts first.
+const STATE_NAMES: Record<string, string> = {
+  NY: "New York",
+  CA: "California",
+  TX: "Texas",
+  FL: "Florida",
+  IL: "Illinois",
+  NJ: "New Jersey",
+  PA: "Pennsylvania",
+  OH: "Ohio",
+};
+
+function isOneOf<T extends string>(list: readonly T[], value: string): value is T {
+  return (list as readonly string[]).includes(value);
+}
+
+// The form's starting values: blank, or filled from a case sent by the Compare button.
+function startForm(seed?: CaseSeed): CompareRequest {
+  return {
+    case_type: seed && isOneOf(CASE_TYPES, seed.case_type) ? seed.case_type : "pi",
+    filed_date: seed?.filed_date ?? twoYearsAgo(),
+    stage: seed && isOneOf(STAGES, seed.stage) ? seed.stage : "filed",
+    projected_fee: seed ? String(Math.round(Number(seed.projected_fee))) : "100000",
+    nos: null,
+    district: null,
+    mdl_docket: null,
+    include_paper_closures: true,
+  };
+}
+
 // A figure, or "few cases" beside it when it rests on fewer than 30 comparables.
 function figure(value: number | null, fewCases: boolean, format: (v: number) => string): string {
   if (value === null) return "beyond the data";
@@ -24,21 +54,34 @@ function figure(value: number | null, fewCases: boolean, format: (v: number) => 
 // "Compare a case": enter what is known about a case and see how comparable
 // federal cases went, next to the model's view. POST /public/compare does
 // every calculation; this only collects the inputs and draws the answer.
-export function CompareCase() {
+// With a seed (a case sent from a firm's page) it fills itself in and runs at once.
+export function CompareCase({ seed }: { seed?: CaseSeed }) {
   const [options, setOptions] = useState<PublicOptions | null>(null);
-  const [form, setForm] = useState<CompareRequest>({
-    case_type: "pi",
-    filed_date: twoYearsAgo(),
-    stage: "filed",
-    projected_fee: "100000",
-    nos: null,
-    district: null,
-    mdl_docket: null,
-    include_paper_closures: true,
-  });
+  const [form, setForm] = useState<CompareRequest>(() => startForm(seed));
   const [result, setResult] = useState<CompareResult | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(seed !== undefined); // a sent case is compared straight away
+  const top = useRef<HTMLElement>(null);
+
+  // A sent case: scroll the form into view and run the comparison once.
+  useEffect(() => {
+    if (!seed) return;
+    top.current?.scrollIntoView({ behavior: "smooth" });
+    let cancelled = false;
+    comparePublic(startForm(seed))
+      .then((r) => {
+        if (!cancelled) setResult(r);
+      })
+      .catch((e: Error) => {
+        if (!cancelled) setError(e.message);
+      })
+      .finally(() => {
+        if (!cancelled) setBusy(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [seed]);
 
   useEffect(() => {
     let cancelled = false;
@@ -66,11 +109,26 @@ export function CompareCase() {
   };
 
   const nosChoices = options?.nos[form.case_type]?.slice(0, LIST_LIMIT) ?? [];
-  const courtChoices = options?.courts[form.case_type]?.slice(0, LIST_LIMIT) ?? [];
+  // A sent case's state goes first in the court list, so its federal courts are easy to find.
+  const state = seed ? STATE_NAMES[seed.jurisdiction] : undefined;
+  const inState = (label: string) => state !== undefined && label.endsWith(` ${state}`);
+  const allCourts = options?.courts[form.case_type] ?? [];
+  const courtChoices = [
+    ...allCourts.filter((c) => inState(c.label)),
+    ...allCourts.filter((c) => !inState(c.label)).slice(0, LIST_LIMIT),
+  ];
 
   return (
-    <section>
+    <section ref={top}>
       <h3>Compare a case with public cases</h3>
+      {seed && (
+        <p className="cmp-seed">
+          Filled in from {seed.source}: {label(seed.case_type)}, {label(seed.stage)}, filed {seed.filed_date} in{" "}
+          {state ?? seed.jurisdiction}, fee {formatMoney(seed.projected_fee)}. Portfolio cases don't record a nature of
+          suit, court or MDL, so this first match is broad. Pick them below to narrow it
+          {state ? ` (${state}'s federal courts are listed first)` : ""}, then press Compare.
+        </p>
+      )}
       <p className="muted">
         Enter what you know about a case. The comparison finds the most similar federal cases (same MDL, else the
         same nature of suit and court, widening until at least 200 were still open at this case's age) and shows

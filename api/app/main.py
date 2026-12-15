@@ -6,10 +6,10 @@ from sqlalchemy import func, select
 from app.aging import router as aging_router
 from app.analytics import router as analytics_router
 from app.cases import router as cases_router
+from app.compare_routes import router as compare_router
 from app.concentration import router as concentration_router
 from app.deps import SessionDep, get_firm_or_404
 from app.models import Case, Facility, Firm
-from app.compare_routes import router as compare_router
 from app.public_data_routes import router as public_data_router
 from app.report import router as report_router
 from app.schemas import CaseOut, FacilityOut, FirmDetail, FirmOut

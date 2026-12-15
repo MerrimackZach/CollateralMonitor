@@ -74,6 +74,8 @@ export interface TopCase {
   case_type: string;
   stage: string;
   jurisdiction: string;
+  filed_date: string;
+  projected_fee: string;
   present_value: string;
   share: number;
   over_cap: boolean; // above the single-case cap
@@ -112,6 +114,7 @@ export interface OldCase {
   filed_date: string;
   age_years: number;
   present_value: string;
+  projected_fee: string;
 }
 
 export interface AgingReport {
@@ -319,3 +322,19 @@ export interface CompareResult {
   model: CompareValuation;
   comparables: CompareValuation | null;
 }
+
+// A portfolio case sent to the "Compare a case" form (Compare button on a firm's page).
+export interface CaseSeed {
+  case_type: string;
+  stage: string;
+  filed_date: string;
+  projected_fee: string;
+  jurisdiction: string; // two-letter state
+  source: string; // e.g. "Demo Firm Alpha, oldest case #1"
+}
+
+// What a case table hands to its Compare button: the row, and which list it is in.
+export type CompareHandler = (
+  row: Pick<CaseSeed, "case_type" | "stage" | "filed_date" | "projected_fee" | "jurisdiction">,
+  which: string,
+) => void;

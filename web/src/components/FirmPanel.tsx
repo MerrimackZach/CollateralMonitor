@@ -5,12 +5,24 @@ import { Concentration } from "./Concentration";
 import { CovenantAlerts } from "./CovenantAlerts";
 import { Overview } from "./Overview";
 import { Simulation } from "./Simulation";
+import type { CaseSeed, CompareHandler } from "../types";
 
-export function FirmPanel({ firmId }: { firmId: number }) {
+export function FirmPanel({ firmId, onCompare }: { firmId: number; onCompare: (seed: CaseSeed) => void }) {
   const { data, error, loading } = useFirmData(getFirm, firmId);
 
   if (error) return <p className="error">Could not load firm: {error}</p>;
   if (loading || data === null) return <p>Loading…</p>;
+
+  // A row from either case table, plus where it came from, goes to the Compare a case form.
+  const compare: CompareHandler = (c, which) =>
+    onCompare({
+      case_type: c.case_type,
+      stage: c.stage,
+      filed_date: c.filed_date,
+      projected_fee: c.projected_fee,
+      jurisdiction: c.jurisdiction,
+      source: `${data.name}, ${which}`,
+    });
 
   return (
     <>
@@ -29,8 +41,8 @@ export function FirmPanel({ firmId }: { firmId: number }) {
       <CovenantAlerts firmId={firmId} />
       <Overview firmId={firmId} />
       <Simulation firmId={firmId} />
-      <Concentration firmId={firmId} />
-      <Aging firmId={firmId} />
+      <Concentration firmId={firmId} onCompare={compare} />
+      <Aging firmId={firmId} onCompare={compare} />
     </>
   );
 }

@@ -46,6 +46,7 @@ class OldCase(BaseModel):
     filed_date: date
     age_years: float
     present_value: Decimal
+    projected_fee: Decimal  # for the Compare button
 
 
 class AgingOut(BaseModel):
@@ -116,6 +117,7 @@ def get_aging(firm_id: int, session: SessionDep, as_of: date | None = None):
                 filed_date=case.filed_date,
                 age_years=round(days / DAYS_PER_YEAR, 2),
                 present_value=valuation.present_value,
+                projected_fee=case.projected_fee,
             )
             for rank, (case, valuation, days) in enumerate(oldest, start=1)
         ],
