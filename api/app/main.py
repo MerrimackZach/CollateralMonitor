@@ -9,6 +9,7 @@ from app.cases import router as cases_router
 from app.compare_routes import router as compare_router
 from app.concentration import router as concentration_router
 from app.deps import SessionDep, get_firm_or_404
+from app.mdl_tracker_routes import router as mdl_tracker_router
 from app.models import Case, Facility, Firm
 from app.public_data_routes import router as public_data_router
 from app.report import router as report_router
@@ -39,6 +40,7 @@ app.include_router(cases_router)
 app.include_router(report_router)
 app.include_router(public_data_router)
 app.include_router(compare_router)
+app.include_router(mdl_tracker_router)
 
 
 @app.get("/health")
