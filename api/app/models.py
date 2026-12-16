@@ -50,6 +50,7 @@ class Case(Base):
     filed_date: Mapped[date] = mapped_column(Date)
     projected_fee: Mapped[Decimal] = mapped_column(Numeric(14, 2))
     jurisdiction: Mapped[str] = mapped_column(String(50))
+    mdl_docket: Mapped[str | None] = mapped_column(String(10))  # mass torts only, like 2738
 
     firm: Mapped["Firm"] = relationship(back_populates="cases")
 

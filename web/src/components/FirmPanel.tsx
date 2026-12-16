@@ -21,6 +21,7 @@ export function FirmPanel({ firmId, onCompare }: { firmId: number; onCompare: (s
       filed_date: c.filed_date,
       projected_fee: c.projected_fee,
       jurisdiction: c.jurisdiction,
+      mdl_docket: c.mdl_docket,
       source: `${data.name}, ${which}`,
     });
 

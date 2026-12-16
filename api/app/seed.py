@@ -45,6 +45,28 @@ def ensure_limits(session: Session, facility_id: int) -> None:
             )
 
 
+def ensure_mdls(session: Session, firm: Firm, records: list) -> None:
+    """Fill in MDL dockets on a firm seeded before they existed.
+
+    Cases were added in generation order, so the firm's cases sorted by id line up
+    with the generated records. If they don't (cases were added or removed by hand),
+    leave the firm alone rather than guess.
+    """
+    cases = sorted(firm.cases, key=lambda c: c.id)
+    if any(c.mdl_docket for c in cases):
+        return  # already done
+    lined_up = len(cases) == len(records) and all(
+        c.case_type == r.case_type and c.filed_date == r.filed_date and c.projected_fee == r.projected_fee
+        for c, r in zip(cases, records)
+    )
+    if not lined_up:
+        print(f"{firm.name}: cases changed since seeding, MDLs not filled in")
+        return
+    for c, r in zip(cases, records):
+        c.mdl_docket = r.mdl_docket
+    print(f"{firm.name}: MDLs filled in")
+
+
 def seed() -> None:
     with SessionLocal() as session:
         for name, profile in PROFILES.items():
@@ -54,6 +76,7 @@ def seed() -> None:
                     select(Facility).where(Facility.firm_id == firm.id)
                 )
                 ensure_limits(session, facility.id)
+                ensure_mdls(session, firm, generate_cases(profile["counts"], seed=profile["seed"]))
                 session.commit()
                 print(f"{name}: already seeded, limits checked")
                 continue
@@ -90,6 +113,7 @@ def seed() -> None:
                     filed_date=r.filed_date,
                     projected_fee=r.projected_fee,
                     jurisdiction=r.jurisdiction,
+                    mdl_docket=r.mdl_docket,
                 )
                 for r in records
             )

@@ -40,7 +40,7 @@ function startForm(seed?: CaseSeed): CompareRequest {
     projected_fee: seed ? String(Math.round(Number(seed.projected_fee))) : "100000",
     nos: null,
     district: null,
-    mdl_docket: null,
+    mdl_docket: seed?.case_type === "mass_tort" ? seed.mdl_docket : null,
     include_paper_closures: true,
   };
 }
@@ -109,6 +109,13 @@ export function CompareCase({ seed }: { seed?: CaseSeed }) {
   };
 
   const nosChoices = options?.nos[form.case_type]?.slice(0, LIST_LIMIT) ?? [];
+  // The sent case's MDL stays selectable even if it isn't among the largest.
+  const topMdls = (options?.mdls ?? []).slice(0, LIST_LIMIT);
+  const mdlChoices =
+    form.mdl_docket && !topMdls.some((c) => c.value === form.mdl_docket)
+      ? [...topMdls, ...(options?.mdls ?? []).filter((c) => c.value === form.mdl_docket)]
+      : topMdls;
+
   // A sent case's state goes first in the court list, so its federal courts are easy to find.
   const state = seed ? STATE_NAMES[seed.jurisdiction] : undefined;
   const inState = (label: string) => state !== undefined && label.endsWith(` ${state}`);
@@ -124,9 +131,13 @@ export function CompareCase({ seed }: { seed?: CaseSeed }) {
       {seed && (
         <p className="cmp-seed">
           Filled in from {seed.source}: {label(seed.case_type)}, {label(seed.stage)}, filed {seed.filed_date} in{" "}
-          {state ?? seed.jurisdiction}, fee {formatMoney(seed.projected_fee)}. Portfolio cases don't record a nature of
-          suit, court or MDL, so this first match is broad. Pick them below to narrow it
-          {state ? ` (${state}'s federal courts are listed first)` : ""}, then press Compare.
+          {state ?? seed.jurisdiction}, fee {formatMoney(seed.projected_fee)}
+          {seed.mdl_docket ? `, in MDL ${seed.mdl_docket}` : ""}.{" "}
+          {seed.mdl_docket
+            ? "The comparison starts from public cases in the same MDL."
+            : "Portfolio cases don't record a nature of suit or court, so this first match is broad. Pick them below to narrow it"}
+          {!seed.mdl_docket && state ? ` (${state}'s federal courts are listed first)` : ""}
+          {!seed.mdl_docket ? ", then press Compare." : ""}
         </p>
       )}
       <p className="muted">
@@ -215,7 +226,7 @@ export function CompareCase({ seed }: { seed?: CaseSeed }) {
               onChange={(e) => update({ mdl_docket: e.target.value === "" ? null : e.target.value })}
             >
               <option value="">None or unknown</option>
-              {(options?.mdls ?? []).slice(0, LIST_LIMIT).map((c) => (
+              {mdlChoices.map((c) => (
                 <option key={c.value} value={c.value}>
                   {`${c.label} (${c.cases.toLocaleString()})`}
                 </option>

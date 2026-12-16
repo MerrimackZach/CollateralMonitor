@@ -45,6 +45,7 @@ class CaseOut(BaseModel):
     filed_date: date
     projected_fee: Decimal
     jurisdiction: str
+    mdl_docket: str | None = None
 
 
 class TypeValuationOut(BaseModel):

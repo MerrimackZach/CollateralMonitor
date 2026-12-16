@@ -34,8 +34,9 @@ class TopCase(BaseModel):
     case_type: str
     stage: str
     jurisdiction: str
-    filed_date: date  # with projected_fee, for the Compare button
+    filed_date: date  # with projected_fee and mdl_docket, for the Compare button
     projected_fee: Decimal
+    mdl_docket: str | None
     present_value: Decimal
     share: float
     over_cap: bool  # above the single-case cap
@@ -149,6 +150,7 @@ def get_concentration(firm_id: int, session: SessionDep):
                 jurisdiction=case.jurisdiction,
                 filed_date=case.filed_date,
                 projected_fee=case.projected_fee,
+                mdl_docket=case.mdl_docket,
                 present_value=valuation.present_value,
                 share=_share(valuation.present_value, total),
                 over_cap=_over(valuation.present_value, single_cap, total),

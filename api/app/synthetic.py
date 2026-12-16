@@ -4,7 +4,7 @@ All numbers are illustrative; see docs/assumptions.md.
 """
 import math
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -29,6 +29,19 @@ FEE_RANGES = {
 }
 
 JURISDICTIONS = ["NY", "CA", "TX", "FL", "IL", "NJ", "PA", "OH"]
+
+# Real MDL dockets that synthetic mass torts are assigned to, with illustrative weights.
+# None means a mass tort that is not (yet) in an MDL. The weights add up to 1.
+MDLS = [
+    ("2738", 0.22),  # talc (Johnson & Johnson), D. New Jersey
+    ("2873", 0.15),  # AFFF firefighting foam, D. South Carolina
+    ("3060", 0.15),  # hair relaxer, N.D. Illinois
+    ("3047", 0.10),  # social media adolescent addiction, N.D. California
+    ("3094", 0.10),  # GLP-1 drugs, E.D. Pennsylvania
+    ("2741", 0.08),  # Roundup, N.D. California
+    ("2885", 0.05),  # 3M combat arms earplugs, N.D. Florida
+    (None, 0.15),
+]
 
 # Three fictional demo firms with different sizes and risk profiles.
 PROFILES = {
@@ -57,6 +70,7 @@ class CaseRecord:
     filed_date: date
     projected_fee: Decimal
     jurisdiction: str
+    mdl_docket: str | None = None  # mass torts only
 
 
 def generate_cases(counts: dict[str, int], seed: int) -> list[CaseRecord]:
@@ -80,7 +94,17 @@ def generate_cases(counts: dict[str, int], seed: int) -> list[CaseRecord]:
                     jurisdiction=rng.choice(JURISDICTIONS),
                 )
             )
-    return cases
+    # MDLs come from their own generator, so every draw above (and so every
+    # earlier figure in the docs and tests) stays exactly the same.
+    mdl_rng = random.Random(f"mdl-{seed}")
+    dockets = [d for d, _ in MDLS]
+    weights = [w for _, w in MDLS]
+    return [
+        replace(c, mdl_docket=mdl_rng.choices(dockets, weights=weights)[0])
+        if c.case_type == "mass_tort"
+        else c
+        for c in cases
+    ]
 
 
 if __name__ == "__main__":

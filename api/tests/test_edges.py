@@ -1,4 +1,6 @@
 """Edge-case tests that close the gaps found by the coverage report."""
+import hashlib
+
 import numpy as np
 import pytest
 from sqlalchemy import func, select, text
@@ -6,7 +8,7 @@ from sqlalchemy import func, select, text
 from app.deps import get_session
 from app.models import Case, Firm
 from app.services import load_case_inputs
-from app.synthetic import ANCHOR_DATE, FEE_RANGES, generate_cases
+from app.synthetic import ANCHOR_DATE, FEE_RANGES, MDLS, PROFILES, generate_cases
 from engine.simulation import SimCase, simulate_case
 
 DEMO_FIRMS = ("Demo Firm Alpha", "Demo Firm Bravo", "Demo Firm Charlie")
@@ -170,3 +172,29 @@ def test_rerunning_seed_changes_nothing(session):
     before = counts()
     seed()
     assert counts() == before
+
+
+# Fingerprints of every field except mdl_docket for the three demo firms, taken from the
+# generator before MDLs were added (Dec 15). Adding MDLs must not change a single case.
+FINGERPRINTS = {
+    "Demo Firm Alpha": "2067fb6395a3714e",
+    "Demo Firm Bravo": "7e82c94bdab7873c",
+    "Demo Firm Charlie": "f6587de9a6fc08db",
+}
+
+
+def test_adding_mdls_left_every_demo_case_unchanged():
+    for name, profile in PROFILES.items():
+        rows = [(c.case_type, c.stage, c.filed_date.isoformat(), str(c.projected_fee), c.jurisdiction)
+                for c in generate_cases(profile["counts"], seed=profile["seed"])]
+        assert hashlib.sha256(repr(rows).encode()).hexdigest()[:16] == FINGERPRINTS[name]
+
+
+def test_mass_torts_get_an_mdl_and_other_cases_do_not():
+    cases = generate_cases({"mass_tort": 400, "class_action": 20, "pi": 50}, seed=1)
+    known = {d for d, _ in MDLS}
+    assert all(c.mdl_docket in known for c in cases if c.case_type == "mass_tort")
+    assert all(c.mdl_docket is None for c in cases if c.case_type != "mass_tort")
+    in_mdl = sum(c.mdl_docket is not None for c in cases if c.case_type == "mass_tort") / 400
+    assert 0.78 < in_mdl < 0.92  # about 85%: the weights leave 15% outside any MDL
+    assert abs(sum(w for _, w in MDLS) - 1) < 1e-9

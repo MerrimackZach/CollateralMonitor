@@ -22,6 +22,7 @@ Stage = Literal["filed", "discovery", "settlement_talks"]
 STAGE_ORDER = {"filed": 0, "discovery": 1, "settlement_talks": 2}
 
 Jurisdiction = Annotated[str, Field(pattern=r"^[A-Z]{2}$")]  # like NY
+MdlDocket = Annotated[str, Field(pattern=r"^[0-9]{3,4}$")]  # like 2738
 
 
 def _reject_nulls_and_empty(model: BaseModel) -> None:
@@ -71,6 +72,13 @@ class CaseCreate(BaseModel):
     filed_date: date
     projected_fee: PositiveMoney
     jurisdiction: Jurisdiction
+    mdl_docket: MdlDocket | None = None
+
+    @model_validator(mode="after")
+    def mdl_only_for_mass_torts(self):
+        if self.mdl_docket is not None and self.case_type != "mass_tort":
+            raise ValueError("only a mass tort can belong to an MDL")
+        return self
 
     @field_validator("filed_date")
     @classmethod

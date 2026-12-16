@@ -35,6 +35,7 @@ def load_case_inputs(session: Session, firm_name: str) -> list[CaseInput]:
             filed_date=c.filed_date,
             projected_fee=c.projected_fee,
             jurisdiction=c.jurisdiction,
+            mdl_docket=c.mdl_docket,
         )
         for c in sorted(firm.cases, key=lambda c: c.id)
     ]

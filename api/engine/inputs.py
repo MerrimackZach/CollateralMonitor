@@ -12,3 +12,4 @@ class CaseInput:
     filed_date: date
     projected_fee: Decimal
     jurisdiction: str
+    mdl_docket: str | None = None  # mass torts only; the valuation doesn't use it

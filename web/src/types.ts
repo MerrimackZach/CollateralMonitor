@@ -76,6 +76,7 @@ export interface TopCase {
   jurisdiction: string;
   filed_date: string;
   projected_fee: string;
+  mdl_docket: string | null;
   present_value: string;
   share: number;
   over_cap: boolean; // above the single-case cap
@@ -115,6 +116,7 @@ export interface OldCase {
   age_years: number;
   present_value: string;
   projected_fee: string;
+  mdl_docket: string | null;
 }
 
 export interface AgingReport {
@@ -330,11 +332,12 @@ export interface CaseSeed {
   filed_date: string;
   projected_fee: string;
   jurisdiction: string; // two-letter state
+  mdl_docket: string | null; // mass torts only
   source: string; // e.g. "Demo Firm Alpha, oldest case #1"
 }
 
 // What a case table hands to its Compare button: the row, and which list it is in.
 export type CompareHandler = (
-  row: Pick<CaseSeed, "case_type" | "stage" | "filed_date" | "projected_fee" | "jurisdiction">,
+  row: Pick<CaseSeed, "case_type" | "stage" | "filed_date" | "projected_fee" | "jurisdiction" | "mdl_docket">,
   which: string,
 ) => void;

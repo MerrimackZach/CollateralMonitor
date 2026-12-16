@@ -184,3 +184,7 @@ demo firms; both are recorded so they are known rather than rediscovered.
   cap, its cases are scaled by a fraction with many decimal places; adding them in a
   different order can move a total that sits exactly on a half cent by one cent. The
   dashboard and PDF show whole dollars, and no demo firm's borrowing base changes.
+
+## MDLs for mass torts
+
+Each synthetic mass tort is assigned to one of seven real MDL dockets (talc 2738, AFFF 2873, hair relaxer 3060, social media 3047, GLP-1 3094, Roundup 2741, 3M earplugs 2885), or to none, with the weights in `api/app/synthetic.py` (`MDLS`). The weights are illustrative, and a case's filing date is not checked against when its MDL was created. The MDL draw uses its own random generator, so adding it changed no other field of any case and no earlier figure. Existing databases are filled in by re-running the seed script.
