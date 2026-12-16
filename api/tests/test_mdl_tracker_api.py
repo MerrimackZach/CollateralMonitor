@@ -4,6 +4,7 @@ from decimal import Decimal
 
 import pytest
 
+import app.pipeline as pipeline
 import app.public_data_pdf as pdf_module
 
 ROWS = """mdl,litigation,report_date,pending,total,share_pending,year_ago_date,pending_year_ago,change,change_pct,label,lane,first_listed,in_first_report
@@ -29,6 +30,7 @@ def output(monkeypatch, tmp_path):
     (tmp_path / "mdl_momentum_series.csv").write_text(SERIES)
     (tmp_path / "mdl_profiles.csv").write_text(PROFILES)
     monkeypatch.setattr(pdf_module, "OUTPUT", tmp_path)
+    monkeypatch.setattr(pipeline, "LIVE_DIR", tmp_path / "live")  # ignore any real refresh
     return tmp_path
 
 

@@ -21,6 +21,7 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
+import app.pipeline as pipeline
 import app.public_data_pdf as public_data_pdf
 from app.deps import SessionDep, get_firm_or_404
 from app.public_data_content import map_label
@@ -72,6 +73,7 @@ class TrackerOut(BaseModel):
     firm_share_in_mdls: float | None  # share of the firm's value in any MDL (tracked or not)
     firm_share_untracked: float | None  # share in MDLs the tracker doesn't list
     plan: str
+    data_source: str  # "live" after a refresh (validation/live), else "committed"
     rows: list[TrackerRow]
 
 
@@ -81,25 +83,34 @@ def _read(path: Path) -> list[dict]:
 
 
 @lru_cache(maxsize=4)
-def _load(folder: str, mtimes: tuple) -> tuple[list[dict], list[dict], dict[str, dict]]:
+def _load(folder: str, profiles_folder: str, mtimes: tuple) -> tuple[list[dict], list[dict], dict[str, dict]]:
     """The three files, cached until any of them changes (mtimes is part of the key)."""
     base = Path(folder)
-    profiles_path = base / PROFILES_FILE
+    profiles_path = Path(profiles_folder) / PROFILES_FILE
     profiles = {r["mdl"]: r for r in _read(profiles_path)} if profiles_path.exists() else {}
     return _read(base / ROWS_FILE), _read(base / SERIES_FILE), profiles
 
 
-def load_tracker_files() -> tuple[list[dict], list[dict], dict[str, dict]]:
-    base = Path(public_data_pdf.OUTPUT)
+def tracker_folder() -> tuple[Path, str]:
+    """Where the momentum files come from: a refresh's live copy if there is one."""
+    live = pipeline.live_dir()
+    if (live / ROWS_FILE).exists() and (live / SERIES_FILE).exists():
+        return live, "live"
+    return Path(public_data_pdf.OUTPUT), "committed"
+
+
+def load_tracker_files() -> tuple[list[dict], list[dict], dict[str, dict], str]:
+    base, source = tracker_folder()
     missing = [name for name in (ROWS_FILE, SERIES_FILE) if not (base / name).exists()]
     if missing:
         raise HTTPException(
             status_code=503,
             detail=f"{', '.join(missing)} not found: run python validation/mdl_momentum.py",
         )
-    paths = [base / n for n in (ROWS_FILE, SERIES_FILE, PROFILES_FILE)]
+    profiles_base = Path(public_data_pdf.OUTPUT)
+    paths = [base / ROWS_FILE, base / SERIES_FILE, profiles_base / PROFILES_FILE]
     mtimes = tuple(p.stat().st_mtime if p.exists() else 0 for p in paths)
-    return _load(str(base), mtimes)
+    return (*_load(str(base), str(profiles_base), mtimes), source)
 
 
 def tracker_name(litigation: str) -> str:
@@ -133,7 +144,7 @@ def firm_exposure(session, firm) -> tuple[Decimal, dict[str, tuple[int, Decimal]
 
 @router.get("/mdl-tracker", response_model=TrackerOut)
 def mdl_tracker(session: SessionDep, firm_id: int | None = None) -> TrackerOut:
-    rows, series, profiles = load_tracker_files()
+    rows, series, profiles, source = load_tracker_files()
     dates = sorted({s["report_date"] for s in series})
     pending_at = {(s["mdl"], s["report_date"]): int(s["pending"]) for s in series}
 
@@ -172,5 +183,5 @@ def mdl_tracker(session: SessionDep, firm_id: int | None = None) -> TrackerOut:
         firm_id=firm.id if firm else None, firm_name=firm.name if firm else None,
         firm_value_total=total, firm_share_in_mdls=share(in_mdls) if firm else None,
         firm_share_untracked=share(untracked) if firm else None,
-        plan=PLAN, rows=out_rows,
+        plan=PLAN, data_source=source, rows=out_rows,
     )

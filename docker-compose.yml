@@ -22,6 +22,7 @@ services:
       PUBLIC_DATA_DIR: /validation/output  # mounted below
     volumes:
       - ./validation:/validation:ro  # read-only: results, public cases and court names
+      - ./validation/live:/validation/live  # writable: the Refresh button's new reports (ignored by Git)
     ports:
       - "8000:8000"
     depends_on:

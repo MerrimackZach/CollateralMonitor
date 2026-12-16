@@ -1,0 +1,67 @@
+"""Pipeline endpoints (MDL tracker step 5): the sources panel and the real refresh.
+
+GET  /public/pipeline          sources with real counts and freshness, plus the refresh state
+POST /public/pipeline/refresh  start a refresh (runs in the background; poll GET for progress)
+"""
+
+from fastapi import APIRouter
+from pydantic import BaseModel
+from sqlalchemy import func, select
+
+import app.pipeline as pipeline
+from app.compare_routes import public_cases
+from app.deps import SessionDep
+from app.models import Case, Firm
+
+router = APIRouter(prefix="/public/pipeline", tags=["public data"])
+BACKGROUND = True  # tests run the refresh inline
+
+
+class Source(BaseModel):
+    id: str
+    name: str
+    count: str  # "20 reports", "417,678 cases"
+    as_of: str | None
+    freshness: float  # ring fill, 0 to 1
+    status: str  # fresh, aging, stale, reference, live
+    feeds: list[str]  # the dashboard views it feeds
+    detail: str | None = None
+
+
+class RefreshState(BaseModel):
+    status: str  # idle, running, done, error
+    step: int  # 0 to 4
+    progress: float  # 0 to 1
+    message: str
+    new_reports: list[str]
+    error: str | None
+    checked_at: str | None = None  # last completed check (UTC)
+    latest_report: str | None = None
+
+
+class PipelineOut(BaseModel):
+    sources: list[Source]
+    refresh: RefreshState
+
+
+def _public_case_count() -> int:
+    try:
+        return len(public_cases())
+    except Exception:  # the file is missing: show 0 rather than fail the whole panel
+        return 0
+
+
+@router.get("", response_model=PipelineOut)
+def get_pipeline(session: SessionDep) -> PipelineOut:
+    cases = session.scalar(select(func.count()).select_from(Case)) or 0
+    firms = session.scalar(select(func.count()).select_from(Firm)) or 0
+    return PipelineOut(
+        sources=[Source(**s) for s in pipeline.sources(cases, firms, _public_case_count())],
+        refresh=RefreshState(**pipeline.refresh_state()),
+    )
+
+
+@router.post("/refresh", response_model=RefreshState, status_code=202)
+def post_refresh() -> RefreshState:
+    pipeline.start_refresh(background=BACKGROUND)
+    return RefreshState(**pipeline.refresh_state())
