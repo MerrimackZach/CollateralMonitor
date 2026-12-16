@@ -7,8 +7,11 @@ import type {
   CovenantStatus,
   Firm,
   FirmDetail,
+  MdlTracker,
+  Pipeline,
   PublicData,
   PublicOptions,
+  RefreshState,
   SimulationRun,
   Valuation,
 } from "./types";
@@ -94,3 +97,11 @@ async function post<T>(path: string, body: unknown): Promise<T> {
 // Compare a case with public cases (Track D): the form's choices, and the comparison.
 export const getPublicOptions = () => get<PublicOptions>("/public/options");
 export const comparePublic = (body: CompareRequest) => post<CompareResult>("/public/compare", body);
+
+// MDL tracker: momentum of the large MDLs, plus a firm's exposure when firmId is given.
+export const getMdlTracker = (firmId: number | null) =>
+  get<MdlTracker>(firmId === null ? "/public/mdl-tracker" : `/public/mdl-tracker?firm_id=${firmId}`);
+
+// Data pipeline: the sources panel, and the real Refresh (runs in the background; poll getPipeline).
+export const getPipeline = () => get<Pipeline>("/public/pipeline");
+export const startRefresh = () => post<RefreshState>("/public/pipeline/refresh", {});

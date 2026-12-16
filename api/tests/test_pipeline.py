@@ -1,6 +1,7 @@
 """Tests for the data pipeline (MDL tracker step 5): a fake JPML site and fake PDFs, no network."""
 from datetime import date
 
+import mdl_momentum as mm
 import pandas as pd
 import pytest
 
@@ -52,7 +53,8 @@ def reader(bad: bool = False):
     def read(path):
         day = date.fromisoformat(path.stem.removeprefix("jpml_"))
         talc = 69500 if day.month == 9 else 70100
-        return report_lines(day, talc, 3900, summary_pending=1 if bad else None)
+        roundup = 3900 if day.month == 9 else 4300  # October: Roundup stops shrinking
+        return report_lines(day, talc, roundup, summary_pending=1 if bad else None)
     return read
 
 
@@ -61,6 +63,9 @@ def folders(monkeypatch, tmp_path):
     output = tmp_path / "output"
     output.mkdir()
     (output / "jpml_mdl_counts.csv").write_text(COUNTS)
+    table, series = mm.momentum(mm.load_counts(output / "jpml_mdl_counts.csv"), ["2738", "2741"])
+    table.to_csv(output / "mdl_momentum.csv", index=False)  # the committed results, before any refresh
+    series.to_csv(output / "mdl_momentum_series.csv", index=False)
     monkeypatch.setattr(pdf_module, "OUTPUT", output)
     monkeypatch.setattr(pipeline, "LIVE_DIR", tmp_path / "live")
     monkeypatch.setitem(pipeline._state, "status", "idle")
@@ -91,6 +96,27 @@ def test_refresh_adds_the_new_reports(folders):
     assert pipeline.read_saved()["latest_report"] == "2026-10-01"
     assert pipeline.counts_path() == live / "jpml_mdl_counts.csv"  # the tracker now reads the live copy
     assert pd.read_csv(folders / "output" / "jpml_mdl_counts.csv")["report_date"].nunique() == 2  # untouched
+
+
+def test_refresh_lists_label_changes_and_remembers_the_run(folders):
+    state = pipeline.run_refresh(get=FakeSite(), read_lines=reader())
+    # Talc stays Growing; Roundup goes from -10.6% (Shrinking) to -2.3% over the year (Flat)
+    assert state["changes"] == [{"mdl": "2741", "name": "Roundup", "label_from": "Shrinking", "label_to": "Flat",
+                                 "lane_from": "Winding down", "lane_to": "Mature"}]
+    last = pipeline.read_saved()["last_run"]
+    assert (last["status"], last["new_reports"], last["changes"]) == ("done", ["2026-09-01", "2026-10-01"],
+                                                                     state["changes"])
+    again = pipeline.run_refresh(get=FakeSite(), read_lines=reader())  # nothing new the second time
+    assert again["changes"] == [] and pipeline.read_saved()["last_run"]["new_reports"] == []
+
+
+def test_a_failed_run_is_remembered_but_last_checked_stays(folders):
+    pipeline.run_refresh(get=FakeSite(current="", archive=""), read_lines=reader())  # a good check
+    checked = pipeline.read_saved()["checked_at"]
+    pipeline.run_refresh(get=FakeSite(fail=True), read_lines=reader())
+    saved = pipeline.read_saved()
+    assert saved["last_run"]["status"] == "error" and "network unreachable" in saved["last_run"]["message"]
+    assert saved["checked_at"] == checked  # "last checked" means the last check that worked
 
 
 def test_no_new_report_downloads_nothing(folders):
@@ -139,6 +165,8 @@ def test_endpoints_run_a_refresh_and_the_tracker_follows(client, monkeypatch, fo
     reply = client.post("/public/pipeline/refresh")
     assert reply.status_code == 202 and reply.json()["status"] == "done"
     assert reply.json()["latest_report"] == "2026-10-01"
+    last = client.get("/public/pipeline").json()["refresh"]["last_run"]
+    assert last["new_reports"] == ["2026-09-01", "2026-10-01"] and last["changes"][0]["mdl"] == "2741"
     assert client.get("/public/pipeline").json()["sources"][0]["count"] == "4 reports"
     tracker = client.get("/public/mdl-tracker").json()
     assert tracker["data_source"] == "live" and tracker["latest_report"] == "2026-10-01"

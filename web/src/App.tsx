@@ -1,15 +1,23 @@
 import { useEffect, useState } from "react";
 import { listFirms } from "./api";
 import { FirmPanel } from "./components/FirmPanel";
+import { MdlTracker } from "./components/MdlTracker";
 import { PublicData } from "./components/PublicData";
 import type { CaseSeed, Firm } from "./types";
 import "./App.css";
+
+type View = "portfolios" | "public" | "tracker";
+const VIEWS: { id: View; label: string }[] = [
+  { id: "portfolios", label: "Portfolios" },
+  { id: "public", label: "Public data" },
+  { id: "tracker", label: "MDL tracker" },
+];
 
 function App() {
   const [firms, setFirms] = useState<Firm[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [view, setView] = useState<"portfolios" | "public">("portfolios");
+  const [view, setView] = useState<View>("portfolios");
   // A portfolio case sent to the Compare form; key changes on every click so the form starts fresh.
   const [seed, setSeed] = useState<{ case: CaseSeed; key: number } | null>(null);
 
@@ -36,45 +44,43 @@ function App() {
         <p className="subtitle">Synthetic data only</p>
       </header>
 
-      <div className="toggle views">
-        <button
-          className={`toggle-btn${view === "portfolios" ? " active" : ""}`}
-          onClick={() => setView("portfolios")}
-        >
-          Portfolios
-        </button>
-        <button
-          className={`toggle-btn${view === "public" ? " active" : ""}`}
-          onClick={() => {
-            setSeed(null); // the toggle opens a blank form
-            setView("public");
-          }}
-        >
-          Public data
-        </button>
-      </div>
-
-      {view === "public" && <PublicData seed={seed} />}
-
-      {view === "portfolios" && (
-        <>
-      <label>
-        Portfolio{" "}
-        <select
-          value={selectedId ?? ""}
-          onChange={(e) => setSelectedId(Number(e.target.value))}
-        >
-          {firms.map((f) => (
-            <option key={f.id} value={f.id}>
-              {f.name}
-            </option>
+      {/* Tabs on the left; the firm picker on the right, shared by every view that shows a firm. */}
+      <nav className="topbar">
+        <div className="tabs" role="tablist" aria-label="Views">
+          {VIEWS.map((v) => (
+            <button
+              key={v.id}
+              role="tab"
+              aria-selected={view === v.id}
+              className={`tab${view === v.id ? " active" : ""}`}
+              onClick={() => {
+                if (v.id === "public") setSeed(null); // the tab opens a blank Compare form
+                setView(v.id);
+              }}
+            >
+              {v.label}
+            </button>
           ))}
-        </select>
-      </label>
+        </div>
+        {view !== "public" && (
+          <label className="firm-picker">
+            <span>Firm</span>
+            <select value={selectedId ?? ""} onChange={(e) => setSelectedId(Number(e.target.value))}>
+              {firms.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      </nav>
 
       {error && <p className="error">Could not load data: {error}</p>}
-      {selectedId !== null && <FirmPanel firmId={selectedId} onCompare={compareCase} />}
-        </>
+      {view === "public" && <PublicData seed={seed} />}
+      {view === "tracker" && <MdlTracker firmId={selectedId} />}
+      {view === "portfolios" && selectedId !== null && (
+        <FirmPanel firmId={selectedId} onCompare={compareCase} />
       )}
     </main>
   );

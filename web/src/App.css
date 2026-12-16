@@ -595,3 +595,435 @@ select {
   padding: 8px 12px;
   border-radius: 4px;
 }
+
+/* ---------- MDL tracker ---------- */
+/* Colour carries meaning: red/orange = risk growing, green = winding down,
+   violet = new, aqua/blue = neutral facts. Translucent fills read in dark mode too. */
+
+.trk-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.trk-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.trk-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #30a46c;
+}
+
+.trk-ticker {
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(127, 127, 127, 0.12);
+  padding: 6px 0;
+  margin-bottom: 12px;
+}
+
+.trk-ticker-track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  white-space: nowrap;
+  animation: trk-scroll 40s linear infinite;
+}
+
+.trk-ticker:hover .trk-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes trk-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trk-ticker-track {
+    animation: none;
+    flex-wrap: wrap;
+  }
+}
+
+.trk-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.trk-tile {
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.trk-tile-label { font-size: 0.85rem; }
+.trk-tile-value { font-size: 1.6rem; font-weight: 600; }
+.trk-tile-note { font-size: 0.8rem; opacity: 0.8; }
+
+.trk-tile.blue { background: rgba(59, 130, 246, 0.14); color: #3b82f6; }
+.trk-tile.violet { background: rgba(142, 78, 198, 0.14); color: #8e4ec6; }
+.trk-tile.orange { background: rgba(247, 107, 21, 0.14); color: #e5640f; }
+.trk-tile.aqua { background: rgba(18, 165, 148, 0.14); color: #12a594; }
+
+.trk-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trk-controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.trk-table td { vertical-align: middle; }
+.trk-loading { opacity: 0.5; }
+.trk-sub { font-size: 0.78rem; opacity: 0.7; }
+
+.trk-label.fast { color: #e5484d; }
+.trk-label.growing { color: #e5640f; }
+.trk-label.flat,
+.trk-label.not-enough-history { color: inherit; }
+.trk-label.shrinking { color: #30a46c; }
+.trk-label.new { color: #8e4ec6; }
+
+.trk-pill {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: rgba(127, 127, 127, 0.14);
+}
+
+.trk-pill.fast { background: rgba(229, 72, 77, 0.14); }
+.trk-pill.growing { background: rgba(247, 107, 21, 0.14); }
+.trk-pill.shrinking { background: rgba(48, 164, 108, 0.14); }
+.trk-pill.new { background: rgba(142, 78, 198, 0.14); }
+
+.trk-spark polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.trk-spark.flat,
+.trk-spark.not-enough-history { color: #8b8d98; }
+
+.trk-share {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 110px;
+}
+
+.trk-share-bar {
+  height: 6px;
+  max-width: 60px;
+  min-width: 3px;
+  border-radius: 3px;
+  background: #8e4ec6;
+}
+
+.trk-lanes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.trk-lane {
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.trk-lane-name { font-weight: 600; }
+.trk-lane-note { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
+
+.trk-lane.emerging { background: rgba(18, 165, 148, 0.14); }
+.trk-lane.growing { background: rgba(247, 107, 21, 0.14); }
+.trk-lane.mature { background: rgba(142, 78, 198, 0.14); }
+.trk-lane.winding-down { background: rgba(48, 164, 108, 0.14); }
+
+.trk-chip {
+  display: inline-block;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  margin: 4px 4px 0 0;
+  border-radius: 6px;
+  background: rgba(127, 127, 127, 0.16);
+  border: 1px solid transparent;
+}
+
+.trk-chip.held { border-color: #8e4ec6; }
+
+/* ---------- Data pipeline panel (always dark, like a control panel) ---------- */
+
+.pl {
+  color-scheme: dark;
+  color: #dfe6ff;
+  background-color: #070a14;
+  background-image:
+    linear-gradient(rgba(120, 140, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 140, 255, 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border: 1px solid #1d2540;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.pl-head,
+.pl-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px;
+}
+
+.pl-head { border-bottom: 1px solid #1a2138; }
+.pl-foot { border-top: 1px solid #1a2138; }
+
+.pl-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+
+.pl-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  color: #7f8bb3;
+}
+
+.pl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2effb4;
+  box-shadow: 0 0 10px #2effb4;
+}
+
+.pl-dot.busy { background: #ffc15e; box-shadow: 0 0 10px #ffc15e; }
+.pl-dot.bad { background: #ff6b5a; box-shadow: 0 0 10px #ff6b5a; }
+
+.pl svg { display: block; }
+.pl-text { font-size: 11.5px; fill: #dfe6ff; }
+.pl-sub { font-size: 10px; fill: #7f8bb3; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.pl-source { cursor: default; }
+
+/* The progress bar grows from its left edge and glides between the API's real steps. */
+.pl-fill {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 0.6s ease-out;
+}
+
+.pl-btn {
+  font: inherit;
+  font-size: 0.85rem;
+  color: #e9f6ff;
+  background: #0d1830;
+  border: 1px solid #2bb8ff;
+  border-radius: 999px;
+  padding: 6px 16px;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(43, 184, 255, 0.5), inset 0 0 8px rgba(43, 184, 255, 0.18);
+  transition: box-shadow 0.2s;
+}
+
+.pl-btn:hover:not(:disabled) {
+  box-shadow: 0 0 24px rgba(43, 184, 255, 0.8), inset 0 0 10px rgba(43, 184, 255, 0.3);
+}
+
+.pl-btn:disabled { cursor: default; opacity: 0.85; }
+.pl-btn:focus-visible { outline: 2px solid #2bb8ff; outline-offset: 2px; }
+
+.pl-spin {
+  display: inline-block;
+  animation: pl-spin 0.9s linear infinite;
+}
+
+@keyframes pl-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-spin { animation: none; }
+  .pl-fill { transition: none; }
+}
+
+/* ---------- Top bar: view tabs, and the firm picker on the right ---------- */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+  margin: 4px 0 20px;
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.tabs {
+  padding-bottom: 8px;
+}
+
+/* Rounded pills; the active one glows. */
+.tab {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 7px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  opacity: 0.75;
+  cursor: pointer;
+  transition: opacity 0.15s, background-color 0.15s, box-shadow 0.2s;
+}
+
+.tab:hover {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.1);
+}
+
+.tab.active {
+  opacity: 1;
+  font-weight: 600;
+  color: #1d9bf0;
+  border-color: rgba(29, 155, 240, 0.55);
+  background: rgba(29, 155, 240, 0.1);
+  box-shadow: 0 0 14px rgba(29, 155, 240, 0.35);
+}
+
+.tab.active:hover {
+  box-shadow: 0 0 20px rgba(29, 155, 240, 0.55);
+}
+
+.tab:focus-visible,
+.firm-picker select:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.firm-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+
+.firm-picker span {
+  opacity: 0.7;
+}
+
+.firm-picker select {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  font-size: 0.95rem;
+  min-width: 190px;
+  padding: 6px 34px 6px 12px;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  border-radius: 8px;
+  color: inherit;
+  cursor: pointer;
+  background-color: rgba(127, 127, 127, 0.08);
+  /* A small chevron, mid-gray so it reads in light and dark mode. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%238b8d98' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: border-color 0.15s;
+}
+
+.firm-picker select:hover {
+  border-color: #1d9bf0;
+  box-shadow: 0 0 12px rgba(29, 155, 240, 0.3);
+}
+
+/* ---------- Update notification (new JPML reports) ---------- */
+
+.pl-new {
+  fill: #2effb4;
+  filter: drop-shadow(0 0 4px rgba(46, 255, 180, 0.7));
+}
+
+.pl-note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: -6px 0 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #dfe6ff;
+  background: #070a14;
+  border: 1px solid rgba(46, 255, 180, 0.55);
+  box-shadow: 0 0 16px rgba(46, 255, 180, 0.25);
+  color-scheme: dark;
+}
+
+.pl-note-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #2effb4;
+  box-shadow: 0 0 10px #2effb4;
+}
+
+.pl-note-body { flex: 1; }
+.pl-note-sum { font-size: 0.8rem; color: #7f8bb3; }
+.pl-note-line { font-size: 0.85rem; color: #b9c3e6; margin-top: 6px; }
+.pl-note-lane { color: #7f8bb3; }
+.pl-note-held { color: #b388ff; }
+
+.pl-note-x {
+  font: inherit;
+  font-size: 0.8rem;
+  color: #7f8bb3;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.pl-note-x:hover { color: #dfe6ff; }
+
+/* A small glowing dot on table rows the latest refresh relabelled. */
+.trk-changed {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #2effb4;
+  box-shadow: 0 0 8px #2effb4;
+  vertical-align: middle;
+}

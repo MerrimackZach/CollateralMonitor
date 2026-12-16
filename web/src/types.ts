@@ -341,3 +341,91 @@ export type CompareHandler = (
   row: Pick<CaseSeed, "case_type" | "stage" | "filed_date" | "projected_fee" | "jurisdiction" | "mdl_docket">,
   which: string,
 ) => void;
+
+// ---------- MDL tracker (GET /public/mdl-tracker) ----------
+
+export interface MdlTrackerRow {
+  mdl: string;
+  litigation: string;
+  short_name: string;
+  court: string | null; // null: not profiled in the federal court data
+  pending: number;
+  total: number;
+  share_pending: number | null;
+  pending_year_ago: number | null;
+  change: number | null;
+  change_pct: number | null;
+  label: string; // Fast, Growing, Flat, Shrinking, New, Not enough history
+  lane: string; // Emerging, Growing, Mature, Winding down
+  first_listed: string;
+  series: (number | null)[]; // pending at each of MdlTracker.report_dates
+  recovery: number | null;
+  recovery_cases: number | null;
+  firm_cases: number;
+  firm_value: string;
+  firm_share: number; // of the firm's present value
+}
+
+export interface MdlTracker {
+  latest_report: string;
+  year_ago_report: string | null;
+  report_dates: string[];
+  mdls_tracked: number;
+  pending_total: number;
+  change_total: number;
+  firm_id: number | null;
+  firm_name: string | null;
+  firm_value_total: string | null;
+  firm_share_in_mdls: number | null;
+  firm_share_untracked: number | null;
+  plan: string;
+  rows: MdlTrackerRow[];
+}
+
+// ---------- Data pipeline (GET /public/pipeline) ----------
+
+export interface PipelineSource {
+  id: string; // jpml, idb, tables, courts, demo
+  name: string;
+  count: string; // "20 reports"
+  as_of: string | null;
+  freshness: number; // ring fill, 0 to 1
+  status: "fresh" | "aging" | "stale" | "reference" | "live";
+  feeds: string[]; // the dashboard views it feeds
+  detail: string | null;
+}
+
+export interface RefreshState {
+  status: "idle" | "running" | "done" | "error";
+  step: number; // 0 to 4
+  progress: number; // 0 to 1
+  message: string;
+  new_reports: string[];
+  error: string | null;
+  changes: PipelineChange[];
+  checked_at: string | null; // last successful check (UTC)
+  latest_report: string | null;
+  last_run: LastRun | null; // remembered across restarts
+}
+
+export interface PipelineChange {
+  mdl: string;
+  name: string;
+  label_from: string | null; // null: the MDL only now reached the tracker
+  label_to: string;
+  lane_from: string | null;
+  lane_to: string;
+}
+
+export interface LastRun {
+  status: "done" | "error";
+  finished_at: string;
+  message: string;
+  new_reports: string[];
+  changes: PipelineChange[];
+}
+
+export interface Pipeline {
+  sources: PipelineSource[];
+  refresh: RefreshState;
+}

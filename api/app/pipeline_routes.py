@@ -28,6 +28,23 @@ class Source(BaseModel):
     detail: str | None = None
 
 
+class Change(BaseModel):
+    mdl: str
+    name: str
+    label_from: str | None  # None: the MDL only now reached the tracker
+    label_to: str
+    lane_from: str | None
+    lane_to: str
+
+
+class LastRun(BaseModel):
+    status: str  # done or error
+    finished_at: str
+    message: str
+    new_reports: list[str]
+    changes: list[Change]  # labels or lanes that changed, for the notification
+
+
 class RefreshState(BaseModel):
     status: str  # idle, running, done, error
     step: int  # 0 to 4
@@ -35,8 +52,10 @@ class RefreshState(BaseModel):
     message: str
     new_reports: list[str]
     error: str | None
-    checked_at: str | None = None  # last completed check (UTC)
+    changes: list[Change] = []
+    checked_at: str | None = None  # last successful check (UTC)
     latest_report: str | None = None
+    last_run: LastRun | None = None  # remembered across restarts, so a missed update still shows
 
 
 class PipelineOut(BaseModel):

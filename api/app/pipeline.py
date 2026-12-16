@@ -55,13 +55,20 @@ IDB_THROUGH = date(2026, 9, 30)  # the federal case file is followed to this dat
 TABLES_THROUGH = date(2025, 9, 30)  # uscourts.gov tables C-4, C-5, C-12 for fiscal 2025
 
 _lock = threading.Lock()
-_state: dict = {"status": "idle", "step": 0, "progress": 0.0, "message": "", "new_reports": [], "error": None}
+_state: dict = {"status": "idle", "step": 0, "progress": 0.0, "message": "", "new_reports": [], "error": None,
+                "changes": []}
 
 
 # ---------- files ----------
 
 def live_dir() -> Path:
     return Path(LIVE_DIR)
+
+
+def momentum_path() -> Path:
+    """The momentum rows the tracker shows now: the live copy once a refresh has written one."""
+    live = live_dir() / "mdl_momentum.csv"
+    return live if live.exists() else Path(public_data_pdf.OUTPUT) / "mdl_momentum.csv"
 
 
 def counts_path() -> Path:
@@ -89,6 +96,39 @@ def _save(**fields) -> None:
     live_dir().mkdir(parents=True, exist_ok=True)
     saved = {**read_saved(), **fields}
     (live_dir() / "state.json").write_text(json.dumps(saved, indent=2))
+
+
+def label_changes(before: pd.DataFrame, after: pd.DataFrame) -> list[dict]:
+    """Every tracked MDL whose trend label or stage lane is different after a refresh,
+    including MDLs that only now reached the tracker (their "before" is None).
+    tracker_name is imported inside: mdl_tracker_routes imports this module."""
+    from app.mdl_tracker_routes import tracker_name
+
+    old = before.set_index(before["mdl"].astype(str)) if len(before) else pd.DataFrame(columns=["label", "lane"])
+    changes = []
+    for row in after.itertuples(index=False):
+        mdl = str(row.mdl)
+        was = old.loc[mdl] if mdl in old.index else None
+        label_from = None if was is None else was["label"]
+        lane_from = None if was is None else was["lane"]
+        if label_from != row.label or lane_from != row.lane:
+            changes.append({"mdl": mdl, "name": tracker_name(row.litigation), "label_from": label_from,
+                            "label_to": row.label, "lane_from": lane_from, "lane_to": row.lane})
+    return changes
+
+
+def _finish(status: str, message: str, new_reports: list[str], changes: list[dict], error: str | None = None,
+            checked: str | None = None, latest: str | None = None) -> None:
+    """Record the end of a run, in memory (for polling) and in state.json (for the next visit)."""
+    finished = datetime.now(UTC).isoformat(timespec="seconds")
+    with _lock:
+        _state.update(status=status, message=message, new_reports=new_reports, changes=changes, error=error,
+                      **({"step": STEPS, "progress": 1.0} if status == "done" else {}))
+    saved = {"last_run": {"status": status, "finished_at": finished, "message": message,
+                          "new_reports": new_reports, "changes": changes}}
+    if checked:  # only a successful check moves "last checked"
+        saved |= {"checked_at": checked, "latest_report": latest}
+    _save(**saved)
 
 
 # ---------- step 1: find reports ----------
@@ -128,7 +168,8 @@ def run_refresh(get=None, read_lines=None) -> dict:
     get = get or fetch  # looked up now, so a test can replace pipeline.fetch
     read_lines = read_lines or READ_LINES or jp.read_pdf_lines
     with _lock:
-        _state.update(status="running", step=0, progress=0.0, message="Starting", new_reports=[], error=None)
+        _state.update(status="running", step=0, progress=0.0, message="Starting", new_reports=[], error=None,
+                      changes=[])
     try:
         counts = pd.read_csv(counts_path(), dtype={"mdl": str})
         latest = latest_known(counts)
@@ -140,10 +181,8 @@ def run_refresh(get=None, read_lines=None) -> dict:
         new = sorted(d for d in links if d > latest)
         checked = datetime.now(UTC).isoformat(timespec="seconds")
         if not new:
-            _save(checked_at=checked, latest_report=latest.isoformat())
-            with _lock:
-                _state.update(status="done", step=STEPS, progress=1.0,
-                              message=f"No new report since {latest:%b %-d, %Y}")
+            _finish("done", f"No new report since {latest:%b %-d, %Y}", [], [], checked=checked,
+                    latest=latest.isoformat())
             return dict(_state)
 
         _progress(1, f"Downloading {len(new)} new report{'s' if len(new) > 1 else ''}")
@@ -170,20 +209,19 @@ def run_refresh(get=None, read_lines=None) -> dict:
         merged = pd.concat([counts[~counts["report_date"].isin(added["report_date"])], added], ignore_index=True)
         merged = merged.sort_values(["report_date", "mdl"], key=lambda s: s if s.name == "report_date"
                                     else s.astype(int), ignore_index=True)
+        before = pd.read_csv(momentum_path(), dtype={"mdl": str}) if momentum_path().exists() else pd.DataFrame()
         live_dir().mkdir(parents=True, exist_ok=True)
         merged.to_csv(live_dir() / "jpml_mdl_counts.csv", index=False)
         table, series = mm.momentum(mm.load_counts(live_dir() / "jpml_mdl_counts.csv"), mm.portfolio_mdls())
+        changes = label_changes(before, table)
         table.to_csv(live_dir() / "mdl_momentum.csv", index=False)
         series.to_csv(live_dir() / "mdl_momentum_series.csv", index=False)
 
         newest = new[-1]
-        _save(checked_at=checked, latest_report=newest.isoformat())
-        with _lock:
-            _state.update(status="done", step=STEPS, progress=1.0, new_reports=[d.isoformat() for d in new],
-                          message=f"Added {len(new)} report{'s' if len(new) > 1 else ''}, newest {newest:%b %-d, %Y}")
+        _finish("done", f"Added {len(new)} report{'s' if len(new) > 1 else ''}, newest {newest:%b %-d, %Y}",
+                [d.isoformat() for d in new], changes, checked=checked, latest=newest.isoformat())
     except Exception as err:  # network, parsing or check failure: report it, keep the old data
-        with _lock:
-            _state.update(status="error", error=str(err), message=f"Refresh failed: {err}")
+        _finish("error", f"Refresh failed: {err}", [], [], error=str(err))
     return dict(_state)
 
 
@@ -201,8 +239,10 @@ def start_refresh(background: bool = True) -> dict:
 
 
 def refresh_state() -> dict:
+    """The live state (for polling) plus what state.json remembers: last check, newest report, last run."""
+    saved = read_saved()
     with _lock:
-        return {**_state, **{k: v for k, v in read_saved().items() if k in ("checked_at", "latest_report")}}
+        return {**_state, **{k: saved.get(k) for k in ("checked_at", "latest_report", "last_run")}}
 
 
 # ---------- the sources panel ----------
