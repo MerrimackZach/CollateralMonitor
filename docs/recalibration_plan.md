@@ -197,3 +197,15 @@ The JPML rule stands: its monthly reports only count cases. A possible source be
 ### Order of work
 
 The curves, groups and blend (step 2) use the once-per-cell rule from the start. The safe, middle and aggressive cases are built with the proposal (step 5) and appear in the dashboard and PDF (step 6).
+
+## Addendum 2, 2026-12-16: showing the lending range (written before any recalibration code)
+
+Each firm's page shows the safe, middle and aggressive borrowing bases side by side, always, with the loan balance marked. Below them, a **slider** runs from safe through middle to aggressive and shows the figures at any point between.
+
+- **The slider explores; it never sets the limit.** It opens at the middle, the official limit. At any other position the screen says "what-if only" and still names the official figure. Moving it saves nothing, and the PDF prints the three fixed figures only.
+- **It moves the assumptions, not the dollars.** Halfway between safe and middle means recovery chances and curves halfway between the two, and the firm is valued again from those. Averaging the dollar figures would be wrong, because the concentration caps do not move in a straight line.
+- **Each position shows** the borrowing base, available credit or shortfall, coverage ratio and covenant status.
+- **The API calculates every position** (21 steps, 5 points apart), so the dashboard only displays, as everywhere else in the app.
+- The slider has no probability attached: "25" is a quarter of the way from safe to aggressive, not a 25% chance.
+
+Built with the safe, middle and aggressive cases in steps 5 and 6.
