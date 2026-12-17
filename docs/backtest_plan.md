@@ -144,3 +144,15 @@ If a bug is found after the real run, the fix and the before-and-after results a
 - Every miss is written up with its size and direction. **No assumption changes in this step.**
 - Case features are added only later, under their own plan, and only if they beat the benchmark.
 - Recalibration gets its own plan. Its credibility constant *k* will be chosen on the 12-month results from 2023-09-30 and 2024-09-30, whose outcomes all fall by 2025-09-30, and checked on the 2025-09-30 freeze date, so it is not judged on the outcomes that chose it.
+
+## Addendum, 2026-12-16 (written after the code was rehearsed, before the real run)
+
+**Details settled before the real run.** The plan left three points open:
+
+- The "largest MDL" check leaves that MDL out of the cases being scored, not out of the benchmark's look-back or the engine's matches.
+- The "ended in a recovery" check uses the 24-month headline setting and is compared with Test 9's verdicts.
+- "Not robust" and "not stable over time" are judged on all cases together. Every score by case type is still in the results file.
+
+**Something was seen early.** The scoring script was rehearsed on the full file with made-up outcomes after each freeze date, but with real history before it. The rehearsal's write-up therefore showed the real predictions, including the benchmark's averages. Those overlap the tests: the share of cases that ended in the year to 2024-09-30 (32.9%) is close to what Test 7's 2023 repeat scores, and the share in the year to 2025-09-30 (48.3%, with 90.2% of those recovering) is close to what Test 7's headline scores and bears on Test 9. So the size of the stage model's likely timing miss was partly visible before the real run. No score against a real outcome was computed.
+
+The three details above were already in the code before that rehearsal ran. No method, score, pass mark or check changed because of what it showed. The rehearsal now gives every case a made-up ending, so it no longer reveals anything.
