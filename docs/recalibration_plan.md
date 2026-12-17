@@ -143,3 +143,57 @@ If nothing passes in step 3, steps 4 to 6 still go ahead for hand-made versions,
 - Recovery is counted among cases that ended. Cases that end sooner are over-represented, most of all in mass torts.
 - The same cases appear at several dates, so Tests 10 and 11 are a check, not independent proof.
 - **Next candidate, under its own plan:** a separate curve for each large MDL, since the comparable-cases engine, which starts from the MDL, beat the benchmark.
+
+## Addendum, 2026-12-16 (written before any recalibration code)
+
+No recalibration result has been seen. For change 1, only case counts were looked up.
+
+### 1. No case counts twice within a cell
+
+"Stack all snapshots" could put one case in the same cell twice, because `settlement_talks` has no upper age limit. The rule is now: **within a cell, each case is used once, at its first snapshot there.** A case can still appear in different cells, because it answers a different question in each (how long was left when it was `filed`, and how long when it was in `discovery`).
+
+This changes the case counts in the plan's table, with data to 2026-09-30:
+
+| Cell | Cases before | Cases now | Effective groups now |
+|---|---|---|---|
+| `mass_tort`, `settlement_talks` | 71,175 | 57,771 | 5.7 |
+| `class_action`, `settlement_talks` | 2,609 | 2,064 | 16.9 |
+| `pi`, `settlement_talks` | 6,419 | 5,942 | 5.8 |
+
+The three `filed` cells lose 0.1% or less, and `discovery` does not change. Two rules in the plan already prevent the other kinds of double counting: blends always start from the original assumptions, and groups rather than cases measure the evidence.
+
+### 2. A lending range: safe, middle and aggressive
+
+One borrowing base hides how unsure the assumptions are. Each firm is therefore valued three times:
+
+| Case | Recovery used in each cell | Timing used in each cell |
+|---|---|---|
+| **Safe** | the lowest of the candidates | the slowest |
+| **Middle** | the approved version | the approved version |
+| **Aggressive** | the highest of the candidates | the fastest |
+
+The **candidates** for a cell are the original assumption, the approved version, and the low and high ends of the public data. Those ends are the 10th and 90th percentiles when whole groups are redrawn 1,000 times (the same cluster bootstrap, seed 42). For timing, the slowest and fastest are taken month by month along the curve.
+
+- **Where we know least, the range is widest.** If the data and the original assumption disagree, the range covers both. A case type that does not pass Tests 10 or 11 keeps its current middle figure, but its range still shows what the data says.
+- **What is shown for each:** present value, borrowing base, available credit, coverage ratio and covenant status, with the loan balance marked against the range.
+- **It is not a forecast.** Safe assumes every cell is at its worst end at once, and aggressive the opposite, so the true result should rarely be that extreme. No probability is attached to either end.
+- **It is not the Monte Carlo range.** P10 to P90 shows luck if the assumptions are right. This range shows what happens if the assumptions are off.
+- A cell with no public data has no range of its own, and the screen says so.
+
+**Which one sets the limit.** Available credit uses the **middle**. The advance rates (30% to 45% of value) are already the lender's safety margin, so lending on the safe case as well would count the same caution twice. The other two guide the decision:
+
+- If a firm's loan balance is above its **safe** borrowing base, the dashboard and PDF show a "watch" notice: the loan depends on the middle assumptions holding.
+- The **aggressive** case never sets a limit, and is labeled "for information only".
+- A version that raises any firm's middle borrowing base still needs a written reason, and the approval screen shows the safe figure beside it.
+
+The existing caps can interact (see "Known interactions" in `docs/assumptions.md`), so a higher-valued case could in rare cases give a slightly lower counted value. If the three figures are ever out of order for a firm, the screen says so instead of hiding it.
+
+### 3. Where case lengths come from
+
+How long a federal case took is public. The FJC file gives each case's filing and termination dates, which is what the curves are built from: 246,234 of our 417,678 cases have ended, 157,372 are still open and 14,072 moved to another court. What is not public is money: settlement amounts and fees.
+
+The JPML rule stands: its monthly reports only count cases. A possible source between yearly FJC files is CourtListener, a free archive of federal dockets with filing and termination dates. It is not used in this plan, because it holds only the dockets people have contributed, which may not be typical. Adding it needs its own plan, with each case matched to the FJC file by court and docket number so that none is counted twice.
+
+### Order of work
+
+The curves, groups and blend (step 2) use the once-per-cell rule from the start. The safe, middle and aggressive cases are built with the proposal (step 5) and appear in the dashboard and PDF (step 6).
