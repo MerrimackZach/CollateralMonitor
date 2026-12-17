@@ -1,0 +1,1617 @@
+check,test,freeze,months,scope,predictor,bin_low,bin_high,cases,predicted,actual,gap
+headline,Test 7,2024-09-30,12,all,benchmark,0.3,0.4,121671,0.329163,0.46929,0.140127
+headline,Test 7,2024-09-30,12,all,stage,0,0.1,100637,0.00916782,0.459274,0.450107
+headline,Test 7,2024-09-30,12,all,stage,0.1,0.2,13552,0.1279,0.592459,0.464559
+headline,Test 7,2024-09-30,12,all,stage,0.4,0.5,7482,0.4544,0.380914,0.0734858
+headline,Test 7,2024-09-30,12,all,engine,0,0.1,37843,0.00978617,0.0195545,0.00976831
+headline,Test 7,2024-09-30,12,all,engine,0.1,0.2,2124,0.130048,0.195857,0.0658093
+headline,Test 7,2024-09-30,12,all,engine,0.2,0.3,26217,0.262304,0.87325,0.610947
+headline,Test 7,2024-09-30,12,all,engine,0.3,0.4,18941,0.339738,0.54089,0.201152
+headline,Test 7,2024-09-30,12,all,engine,0.4,0.5,10300,0.450309,0.657087,0.206778
+headline,Test 7,2024-09-30,12,all,engine,0.5,0.6,8234,0.538609,0.549065,0.0104559
+headline,Test 7,2024-09-30,12,all,engine,0.6,0.7,12493,0.653488,0.584647,0.0688404
+headline,Test 7,2024-09-30,12,all,engine,0.7,0.8,3500,0.736318,0.724857,0.0114605
+headline,Test 7,2024-09-30,12,all,engine,0.8,0.9,964,0.849482,0.820539,0.0289424
+headline,Test 7,2024-09-30,12,all,engine,0.9,1,1055,0.951339,0.836967,0.114372
+headline,Test 7,2024-09-30,12,all,type_average,0.2,0.3,93854,0.284033,0.4533,0.169266
+headline,Test 7,2024-09-30,12,all,type_average,0.5,0.6,27817,0.544513,0.523241,0.0212714
+headline,Test 7,2024-09-30,12,all,engine_answered_only,0,0.1,37843,0.00978617,0.0195545,0.00976831
+headline,Test 7,2024-09-30,12,all,engine_answered_only,0.1,0.2,2124,0.130048,0.195857,0.0658093
+headline,Test 7,2024-09-30,12,all,engine_answered_only,0.2,0.3,26217,0.262304,0.87325,0.610947
+headline,Test 7,2024-09-30,12,all,engine_answered_only,0.3,0.4,11950,0.345925,0.759582,0.413656
+headline,Test 7,2024-09-30,12,all,engine_answered_only,0.4,0.5,10300,0.450309,0.657087,0.206778
+headline,Test 7,2024-09-30,12,all,engine_answered_only,0.5,0.6,8234,0.538609,0.549065,0.0104559
+headline,Test 7,2024-09-30,12,all,engine_answered_only,0.6,0.7,12493,0.653488,0.584647,0.0688404
+headline,Test 7,2024-09-30,12,all,engine_answered_only,0.7,0.8,3500,0.736318,0.724857,0.0114605
+headline,Test 7,2024-09-30,12,all,engine_answered_only,0.8,0.9,964,0.849482,0.820539,0.0289424
+headline,Test 7,2024-09-30,12,all,engine_answered_only,0.9,1,1055,0.951339,0.836967,0.114372
+headline,Test 7,2024-09-30,12,mass_tort,benchmark,0.3,0.4,93854,0.329163,0.4533,0.124137
+headline,Test 7,2024-09-30,12,mass_tort,stage,0,0.1,93854,0.00833149,0.4533,0.444968
+headline,Test 7,2024-09-30,12,mass_tort,engine,0,0.1,36754,0.00844591,0.0189911,0.0105452
+headline,Test 7,2024-09-30,12,mass_tort,engine,0.1,0.2,2078,0.128686,0.193936,0.0652505
+headline,Test 7,2024-09-30,12,mass_tort,engine,0.2,0.3,25906,0.262532,0.879372,0.616839
+headline,Test 7,2024-09-30,12,mass_tort,engine,0.3,0.4,18587,0.339178,0.542046,0.202867
+headline,Test 7,2024-09-30,12,mass_tort,engine,0.4,0.5,5447,0.444862,0.815128,0.370265
+headline,Test 7,2024-09-30,12,mass_tort,engine,0.5,0.6,1856,0.528736,0.764009,0.235272
+headline,Test 7,2024-09-30,12,mass_tort,engine,0.6,0.7,2953,0.643634,0.911615,0.267982
+headline,Test 7,2024-09-30,12,mass_tort,engine,0.7,0.8,86,0.741003,0.0581395,0.682864
+headline,Test 7,2024-09-30,12,mass_tort,engine,0.8,0.9,55,0.860993,0.327273,0.53372
+headline,Test 7,2024-09-30,12,mass_tort,engine,0.9,1,132,0.98104,0.106061,0.87498
+headline,Test 7,2024-09-30,12,mass_tort,type_average,0.2,0.3,93854,0.284033,0.4533,0.169266
+headline,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0,0.1,36754,0.00844591,0.0189911,0.0105452
+headline,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.1,0.2,2078,0.128686,0.193936,0.0652505
+headline,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.2,0.3,25906,0.262532,0.879372,0.616839
+headline,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.3,0.4,11607,0.345201,0.767899,0.422697
+headline,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.4,0.5,5447,0.444862,0.815128,0.370265
+headline,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.5,0.6,1856,0.528736,0.764009,0.235272
+headline,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.6,0.7,2953,0.643634,0.911615,0.267982
+headline,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.7,0.8,86,0.741003,0.0581395,0.682864
+headline,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.8,0.9,55,0.860993,0.327273,0.53372
+headline,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.9,1,132,0.98104,0.106061,0.87498
+headline,Test 7,2024-09-30,12,pi,benchmark,0.3,0.4,21034,0.329163,0.51721,0.188047
+headline,Test 7,2024-09-30,12,pi,stage,0.1,0.2,13552,0.1279,0.592459,0.464559
+headline,Test 7,2024-09-30,12,pi,stage,0.4,0.5,7482,0.4544,0.380914,0.0734858
+headline,Test 7,2024-09-30,12,pi,engine,0,0.1,1089,0.0550201,0.0385675,0.0164526
+headline,Test 7,2024-09-30,12,pi,engine,0.1,0.2,1,0.121,0,0.121
+headline,Test 7,2024-09-30,12,pi,engine,0.2,0.3,16,0.271019,0.625,0.353981
+headline,Test 7,2024-09-30,12,pi,engine,0.3,0.4,164,0.366795,0.493902,0.127107
+headline,Test 7,2024-09-30,12,pi,engine,0.4,0.5,1778,0.459334,0.505062,0.0457274
+headline,Test 7,2024-09-30,12,pi,engine,0.5,0.6,4640,0.543236,0.475862,0.0673738
+headline,Test 7,2024-09-30,12,pi,engine,0.6,0.7,9257,0.65696,0.481798,0.175163
+headline,Test 7,2024-09-30,12,pi,engine,0.7,0.8,2973,0.736566,0.741675,0.00510864
+headline,Test 7,2024-09-30,12,pi,engine,0.8,0.9,849,0.848608,0.855124,0.00651543
+headline,Test 7,2024-09-30,12,pi,engine,0.9,1,267,0.923939,0.932584,0.00864532
+headline,Test 7,2024-09-30,12,pi,type_average,0.5,0.6,21034,0.543457,0.51721,0.0262468
+headline,Test 7,2024-09-30,12,pi,engine_answered_only,0,0.1,1089,0.0550201,0.0385675,0.0164526
+headline,Test 7,2024-09-30,12,pi,engine_answered_only,0.1,0.2,1,0.121,0,0.121
+headline,Test 7,2024-09-30,12,pi,engine_answered_only,0.2,0.3,16,0.271019,0.625,0.353981
+headline,Test 7,2024-09-30,12,pi,engine_answered_only,0.3,0.4,153,0.369501,0.490196,0.120695
+headline,Test 7,2024-09-30,12,pi,engine_answered_only,0.4,0.5,1778,0.459334,0.505062,0.0457274
+headline,Test 7,2024-09-30,12,pi,engine_answered_only,0.5,0.6,4640,0.543236,0.475862,0.0673738
+headline,Test 7,2024-09-30,12,pi,engine_answered_only,0.6,0.7,9257,0.65696,0.481798,0.175163
+headline,Test 7,2024-09-30,12,pi,engine_answered_only,0.7,0.8,2973,0.736566,0.741675,0.00510864
+headline,Test 7,2024-09-30,12,pi,engine_answered_only,0.8,0.9,849,0.848608,0.855124,0.00651543
+headline,Test 7,2024-09-30,12,pi,engine_answered_only,0.9,1,267,0.923939,0.932584,0.00864532
+headline,Test 7,2024-09-30,12,class_action,benchmark,0.3,0.4,6783,0.329163,0.541943,0.21278
+headline,Test 7,2024-09-30,12,class_action,stage,0,0.1,6783,0.0207398,0.541943,0.521203
+headline,Test 7,2024-09-30,12,class_action,engine,0.1,0.2,45,0.193124,0.288889,0.0957644
+headline,Test 7,2024-09-30,12,class_action,engine,0.2,0.3,295,0.241738,0.349153,0.107415
+headline,Test 7,2024-09-30,12,class_action,engine,0.3,0.4,190,0.371167,0.468421,0.0972537
+headline,Test 7,2024-09-30,12,class_action,engine,0.4,0.5,3075,0.45474,0.465041,0.0103008
+headline,Test 7,2024-09-30,12,class_action,engine,0.5,0.6,1738,0.536799,0.51496,0.0218392
+headline,Test 7,2024-09-30,12,class_action,engine,0.6,0.7,283,0.64272,0.537102,0.105618
+headline,Test 7,2024-09-30,12,class_action,engine,0.7,0.8,441,0.733727,0.741497,0.00777007
+headline,Test 7,2024-09-30,12,class_action,engine,0.8,0.9,60,0.851292,0.783333,0.0679583
+headline,Test 7,2024-09-30,12,class_action,engine,0.9,1,656,0.956515,0.945122,0.011393
+headline,Test 7,2024-09-30,12,class_action,type_average,0.5,0.6,6783,0.547786,0.541943,0.0058428
+headline,Test 7,2024-09-30,12,class_action,engine_answered_only,0.1,0.2,45,0.193124,0.288889,0.0957644
+headline,Test 7,2024-09-30,12,class_action,engine_answered_only,0.2,0.3,295,0.241738,0.349153,0.107415
+headline,Test 7,2024-09-30,12,class_action,engine_answered_only,0.3,0.4,190,0.371167,0.468421,0.0972537
+headline,Test 7,2024-09-30,12,class_action,engine_answered_only,0.4,0.5,3075,0.45474,0.465041,0.0103008
+headline,Test 7,2024-09-30,12,class_action,engine_answered_only,0.5,0.6,1738,0.536799,0.51496,0.0218392
+headline,Test 7,2024-09-30,12,class_action,engine_answered_only,0.6,0.7,283,0.64272,0.537102,0.105618
+headline,Test 7,2024-09-30,12,class_action,engine_answered_only,0.7,0.8,441,0.733727,0.741497,0.00777007
+headline,Test 7,2024-09-30,12,class_action,engine_answered_only,0.8,0.9,60,0.851292,0.783333,0.0679583
+headline,Test 7,2024-09-30,12,class_action,engine_answered_only,0.9,1,656,0.956515,0.945122,0.011393
+transfers count as not ended,Test 7,2024-09-30,12,all,benchmark,0.3,0.4,122851,0.329163,0.464783,0.13562
+transfers count as not ended,Test 7,2024-09-30,12,all,stage,0,0.1,100950,0.00916854,0.45785,0.448682
+transfers count as not ended,Test 7,2024-09-30,12,all,stage,0.1,0.2,14339,0.1279,0.559941,0.432041
+transfers count as not ended,Test 7,2024-09-30,12,all,stage,0.4,0.5,7562,0.4544,0.376884,0.0775156
+transfers count as not ended,Test 7,2024-09-30,12,all,engine,0,0.1,37852,0.00979417,0.0195498,0.00975566
+transfers count as not ended,Test 7,2024-09-30,12,all,engine,0.1,0.2,2127,0.130089,0.195581,0.0654917
+transfers count as not ended,Test 7,2024-09-30,12,all,engine,0.2,0.3,26231,0.262291,0.872784,0.610494
+transfers count as not ended,Test 7,2024-09-30,12,all,engine,0.3,0.4,18959,0.339761,0.540377,0.200616
+transfers count as not ended,Test 7,2024-09-30,12,all,engine,0.4,0.5,10802,0.45029,0.626551,0.176261
+transfers count as not ended,Test 7,2024-09-30,12,all,engine,0.5,0.6,8475,0.538875,0.533451,0.00542367
+transfers count as not ended,Test 7,2024-09-30,12,all,engine,0.6,0.7,12753,0.653353,0.572728,0.0806248
+transfers count as not ended,Test 7,2024-09-30,12,all,engine,0.7,0.8,3590,0.736464,0.706685,0.0297789
+transfers count as not ended,Test 7,2024-09-30,12,all,engine,0.8,0.9,997,0.849196,0.79338,0.0558157
+transfers count as not ended,Test 7,2024-09-30,12,all,engine,0.9,1,1065,0.951291,0.829108,0.122183
+transfers count as not ended,Test 7,2024-09-30,12,all,type_average,0.2,0.3,93872,0.284033,0.453213,0.169179
+transfers count as not ended,Test 7,2024-09-30,12,all,type_average,0.5,0.6,28979,0.544514,0.50226,0.0422541
+transfers count as not ended,Test 7,2024-09-30,12,all,engine_answered_only,0,0.1,37852,0.00979417,0.0195498,0.00975566
+transfers count as not ended,Test 7,2024-09-30,12,all,engine_answered_only,0.1,0.2,2127,0.130089,0.195581,0.0654917
+transfers count as not ended,Test 7,2024-09-30,12,all,engine_answered_only,0.2,0.3,26231,0.262291,0.872784,0.610494
+transfers count as not ended,Test 7,2024-09-30,12,all,engine_answered_only,0.3,0.4,11968,0.345951,0.758439,0.412488
+transfers count as not ended,Test 7,2024-09-30,12,all,engine_answered_only,0.4,0.5,10802,0.45029,0.626551,0.176261
+transfers count as not ended,Test 7,2024-09-30,12,all,engine_answered_only,0.5,0.6,8475,0.538875,0.533451,0.00542367
+transfers count as not ended,Test 7,2024-09-30,12,all,engine_answered_only,0.6,0.7,12753,0.653353,0.572728,0.0806248
+transfers count as not ended,Test 7,2024-09-30,12,all,engine_answered_only,0.7,0.8,3590,0.736464,0.706685,0.0297789
+transfers count as not ended,Test 7,2024-09-30,12,all,engine_answered_only,0.8,0.9,997,0.849196,0.79338,0.0558157
+transfers count as not ended,Test 7,2024-09-30,12,all,engine_answered_only,0.9,1,1065,0.951291,0.829108,0.122183
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,benchmark,0.3,0.4,93872,0.329163,0.453213,0.12405
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,stage,0,0.1,93872,0.00833051,0.453213,0.444882
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine,0,0.1,36762,0.00845277,0.018987,0.0105342
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine,0.1,0.2,2080,0.1287,0.19375,0.06505
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine,0.2,0.3,25912,0.262527,0.879168,0.616641
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine,0.3,0.4,18589,0.339176,0.541987,0.202811
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine,0.4,0.5,5447,0.444862,0.815128,0.370265
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine,0.5,0.6,1856,0.528736,0.764009,0.235272
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine,0.6,0.7,2953,0.643634,0.911615,0.267982
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine,0.7,0.8,86,0.741003,0.0581395,0.682864
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine,0.8,0.9,55,0.860993,0.327273,0.53372
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine,0.9,1,132,0.98104,0.106061,0.87498
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,type_average,0.2,0.3,93872,0.284033,0.453213,0.169179
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0,0.1,36762,0.00845277,0.018987,0.0105342
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.1,0.2,2080,0.1287,0.19375,0.06505
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.2,0.3,25912,0.262527,0.879168,0.616641
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.3,0.4,11609,0.345196,0.767766,0.42257
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.4,0.5,5447,0.444862,0.815128,0.370265
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.5,0.6,1856,0.528736,0.764009,0.235272
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.6,0.7,2953,0.643634,0.911615,0.267982
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.7,0.8,86,0.741003,0.0581395,0.682864
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.8,0.9,55,0.860993,0.327273,0.53372
+transfers count as not ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.9,1,132,0.98104,0.106061,0.87498
+transfers count as not ended,Test 7,2024-09-30,12,pi,benchmark,0.3,0.4,21901,0.329163,0.496735,0.167572
+transfers count as not ended,Test 7,2024-09-30,12,pi,stage,0.1,0.2,14339,0.1279,0.559941,0.432041
+transfers count as not ended,Test 7,2024-09-30,12,pi,stage,0.4,0.5,7562,0.4544,0.376884,0.0775156
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine,0,0.1,1090,0.0550349,0.0385321,0.0165028
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine,0.1,0.2,1,0.121,0,0.121
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine,0.2,0.3,16,0.271019,0.625,0.353981
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine,0.3,0.4,172,0.366135,0.47093,0.104795
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine,0.4,0.5,2126,0.458071,0.422389,0.0356813
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine,0.5,0.6,4802,0.543577,0.459808,0.0837689
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine,0.6,0.7,9487,0.656703,0.470117,0.186586
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine,0.7,0.8,3056,0.736716,0.721531,0.0151848
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine,0.8,0.9,881,0.848298,0.824064,0.0242344
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine,0.9,1,270,0.923846,0.922222,0.00162407
+transfers count as not ended,Test 7,2024-09-30,12,pi,type_average,0.5,0.6,21901,0.543457,0.496735,0.0467217
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine_answered_only,0,0.1,1090,0.0550349,0.0385321,0.0165028
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.1,0.2,1,0.121,0,0.121
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.2,0.3,16,0.271019,0.625,0.353981
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.3,0.4,161,0.368661,0.465839,0.0971776
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.4,0.5,2126,0.458071,0.422389,0.0356813
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.5,0.6,4802,0.543577,0.459808,0.0837689
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.6,0.7,9487,0.656703,0.470117,0.186586
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.7,0.8,3056,0.736716,0.721531,0.0151848
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.8,0.9,881,0.848298,0.824064,0.0242344
+transfers count as not ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.9,1,270,0.923846,0.922222,0.00162407
+transfers count as not ended,Test 7,2024-09-30,12,class_action,benchmark,0.3,0.4,7078,0.329163,0.519356,0.190193
+transfers count as not ended,Test 7,2024-09-30,12,class_action,stage,0,0.1,7078,0.0202829,0.519356,0.499073
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine,0.1,0.2,46,0.193087,0.282609,0.0895217
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine,0.2,0.3,303,0.24161,0.339934,0.0983241
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine,0.3,0.4,198,0.371736,0.449495,0.0777591
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine,0.4,0.5,3229,0.454321,0.442862,0.0114598
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine,0.5,0.6,1817,0.536804,0.49257,0.0442337
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine,0.6,0.7,313,0.643497,0.485623,0.157874
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine,0.7,0.8,448,0.733873,0.729911,0.00396272
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine,0.8,0.9,61,0.851528,0.770492,0.0810361
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine,0.9,1,663,0.956545,0.935143,0.021402
+transfers count as not ended,Test 7,2024-09-30,12,class_action,type_average,0.5,0.6,7078,0.547786,0.519356,0.0284301
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.1,0.2,46,0.193087,0.282609,0.0895217
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.2,0.3,303,0.24161,0.339934,0.0983241
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.3,0.4,198,0.371736,0.449495,0.0777591
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.4,0.5,3229,0.454321,0.442862,0.0114598
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.5,0.6,1817,0.536804,0.49257,0.0442337
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.6,0.7,313,0.643497,0.485623,0.157874
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.7,0.8,448,0.733873,0.729911,0.00396272
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.8,0.9,61,0.851528,0.770492,0.0810361
+transfers count as not ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.9,1,663,0.956545,0.935143,0.021402
+transfers count as ended,Test 7,2024-09-30,12,all,benchmark,0.3,0.4,122851,0.329163,0.474388,0.145225
+transfers count as ended,Test 7,2024-09-30,12,all,stage,0,0.1,100950,0.00916854,0.460951,0.451782
+transfers count as ended,Test 7,2024-09-30,12,all,stage,0.1,0.2,14339,0.1279,0.614827,0.486927
+transfers count as ended,Test 7,2024-09-30,12,all,stage,0.4,0.5,7562,0.4544,0.387464,0.0669364
+transfers count as ended,Test 7,2024-09-30,12,all,engine,0,0.1,37852,0.00979417,0.0197876,0.00999343
+transfers count as ended,Test 7,2024-09-30,12,all,engine,0.1,0.2,2127,0.130089,0.196991,0.0669022
+transfers count as ended,Test 7,2024-09-30,12,all,engine,0.2,0.3,26231,0.262291,0.873318,0.611027
+transfers count as ended,Test 7,2024-09-30,12,all,engine,0.3,0.4,18959,0.339761,0.541326,0.201565
+transfers count as ended,Test 7,2024-09-30,12,all,engine,0.4,0.5,10802,0.45029,0.673024,0.222734
+transfers count as ended,Test 7,2024-09-30,12,all,engine,0.5,0.6,8475,0.538875,0.561888,0.0230129
+transfers count as ended,Test 7,2024-09-30,12,all,engine,0.6,0.7,12753,0.653353,0.593115,0.0602374
+transfers count as ended,Test 7,2024-09-30,12,all,engine,0.7,0.8,3590,0.736464,0.731755,0.00470925
+transfers count as ended,Test 7,2024-09-30,12,all,engine,0.8,0.9,997,0.849196,0.826479,0.0227164
+transfers count as ended,Test 7,2024-09-30,12,all,engine,0.9,1,1065,0.951291,0.838498,0.112794
+transfers count as ended,Test 7,2024-09-30,12,all,type_average,0.2,0.3,93872,0.284033,0.453405,0.169371
+transfers count as ended,Test 7,2024-09-30,12,all,type_average,0.5,0.6,28979,0.544514,0.542358,0.00215606
+transfers count as ended,Test 7,2024-09-30,12,all,engine_answered_only,0,0.1,37852,0.00979417,0.0197876,0.00999343
+transfers count as ended,Test 7,2024-09-30,12,all,engine_answered_only,0.1,0.2,2127,0.130089,0.196991,0.0669022
+transfers count as ended,Test 7,2024-09-30,12,all,engine_answered_only,0.2,0.3,26231,0.262291,0.873318,0.611027
+transfers count as ended,Test 7,2024-09-30,12,all,engine_answered_only,0.3,0.4,11968,0.345951,0.759943,0.413992
+transfers count as ended,Test 7,2024-09-30,12,all,engine_answered_only,0.4,0.5,10802,0.45029,0.673024,0.222734
+transfers count as ended,Test 7,2024-09-30,12,all,engine_answered_only,0.5,0.6,8475,0.538875,0.561888,0.0230129
+transfers count as ended,Test 7,2024-09-30,12,all,engine_answered_only,0.6,0.7,12753,0.653353,0.593115,0.0602374
+transfers count as ended,Test 7,2024-09-30,12,all,engine_answered_only,0.7,0.8,3590,0.736464,0.731755,0.00470925
+transfers count as ended,Test 7,2024-09-30,12,all,engine_answered_only,0.8,0.9,997,0.849196,0.826479,0.0227164
+transfers count as ended,Test 7,2024-09-30,12,all,engine_answered_only,0.9,1,1065,0.951291,0.838498,0.112794
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,benchmark,0.3,0.4,93872,0.329163,0.453405,0.124242
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,stage,0,0.1,93872,0.00833051,0.453405,0.445074
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine,0,0.1,36762,0.00845277,0.0192046,0.0107518
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine,0.1,0.2,2080,0.1287,0.194712,0.0660115
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine,0.2,0.3,25912,0.262527,0.8794,0.616873
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine,0.3,0.4,18589,0.339176,0.542095,0.202919
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine,0.4,0.5,5447,0.444862,0.815128,0.370265
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine,0.5,0.6,1856,0.528736,0.764009,0.235272
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine,0.6,0.7,2953,0.643634,0.911615,0.267982
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine,0.7,0.8,86,0.741003,0.0581395,0.682864
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine,0.8,0.9,55,0.860993,0.327273,0.53372
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine,0.9,1,132,0.98104,0.106061,0.87498
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,type_average,0.2,0.3,93872,0.284033,0.453405,0.169371
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0,0.1,36762,0.00845277,0.0192046,0.0107518
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.1,0.2,2080,0.1287,0.194712,0.0660115
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.2,0.3,25912,0.262527,0.8794,0.616873
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.3,0.4,11609,0.345196,0.767939,0.422742
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.4,0.5,5447,0.444862,0.815128,0.370265
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.5,0.6,1856,0.528736,0.764009,0.235272
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.6,0.7,2953,0.643634,0.911615,0.267982
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.7,0.8,86,0.741003,0.0581395,0.682864
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.8,0.9,55,0.860993,0.327273,0.53372
+transfers count as ended,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.9,1,132,0.98104,0.106061,0.87498
+transfers count as ended,Test 7,2024-09-30,12,pi,benchmark,0.3,0.4,21901,0.329163,0.536323,0.20716
+transfers count as ended,Test 7,2024-09-30,12,pi,stage,0.1,0.2,14339,0.1279,0.614827,0.486927
+transfers count as ended,Test 7,2024-09-30,12,pi,stage,0.4,0.5,7562,0.4544,0.387464,0.0669364
+transfers count as ended,Test 7,2024-09-30,12,pi,engine,0,0.1,1090,0.0550349,0.0394495,0.0155853
+transfers count as ended,Test 7,2024-09-30,12,pi,engine,0.1,0.2,1,0.121,0,0.121
+transfers count as ended,Test 7,2024-09-30,12,pi,engine,0.2,0.3,16,0.271019,0.625,0.353981
+transfers count as ended,Test 7,2024-09-30,12,pi,engine,0.3,0.4,172,0.366135,0.517442,0.151307
+transfers count as ended,Test 7,2024-09-30,12,pi,engine,0.4,0.5,2126,0.458071,0.586077,0.128006
+transfers count as ended,Test 7,2024-09-30,12,pi,engine,0.5,0.6,4802,0.543577,0.493544,0.050033
+transfers count as ended,Test 7,2024-09-30,12,pi,engine,0.6,0.7,9487,0.656703,0.494361,0.162343
+transfers count as ended,Test 7,2024-09-30,12,pi,engine,0.7,0.8,3056,0.736716,0.748691,0.0119749
+transfers count as ended,Test 7,2024-09-30,12,pi,engine,0.8,0.9,881,0.848298,0.860386,0.012088
+transfers count as ended,Test 7,2024-09-30,12,pi,engine,0.9,1,270,0.923846,0.933333,0.00948704
+transfers count as ended,Test 7,2024-09-30,12,pi,type_average,0.5,0.6,21901,0.543457,0.536323,0.00713446
+transfers count as ended,Test 7,2024-09-30,12,pi,engine_answered_only,0,0.1,1090,0.0550349,0.0394495,0.0155853
+transfers count as ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.1,0.2,1,0.121,0,0.121
+transfers count as ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.2,0.3,16,0.271019,0.625,0.353981
+transfers count as ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.3,0.4,161,0.368661,0.515528,0.146867
+transfers count as ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.4,0.5,2126,0.458071,0.586077,0.128006
+transfers count as ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.5,0.6,4802,0.543577,0.493544,0.050033
+transfers count as ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.6,0.7,9487,0.656703,0.494361,0.162343
+transfers count as ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.7,0.8,3056,0.736716,0.748691,0.0119749
+transfers count as ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.8,0.9,881,0.848298,0.860386,0.012088
+transfers count as ended,Test 7,2024-09-30,12,pi,engine_answered_only,0.9,1,270,0.923846,0.933333,0.00948704
+transfers count as ended,Test 7,2024-09-30,12,class_action,benchmark,0.3,0.4,7078,0.329163,0.561034,0.231871
+transfers count as ended,Test 7,2024-09-30,12,class_action,stage,0,0.1,7078,0.0202829,0.561034,0.540751
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine,0.1,0.2,46,0.193087,0.304348,0.111261
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine,0.2,0.3,303,0.24161,0.366337,0.124727
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine,0.3,0.4,198,0.371736,0.489899,0.118163
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine,0.4,0.5,3229,0.454321,0.490554,0.036233
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine,0.5,0.6,1817,0.536804,0.536048,0.000755421
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine,0.6,0.7,313,0.643497,0.58147,0.0620275
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine,0.7,0.8,448,0.733873,0.745536,0.0116623
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine,0.8,0.9,61,0.851528,0.786885,0.0646426
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine,0.9,1,663,0.956545,0.945701,0.0108439
+transfers count as ended,Test 7,2024-09-30,12,class_action,type_average,0.5,0.6,7078,0.547786,0.561034,0.0132483
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.1,0.2,46,0.193087,0.304348,0.111261
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.2,0.3,303,0.24161,0.366337,0.124727
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.3,0.4,198,0.371736,0.489899,0.118163
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.4,0.5,3229,0.454321,0.490554,0.036233
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.5,0.6,1817,0.536804,0.536048,0.000755421
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.6,0.7,313,0.643497,0.58147,0.0620275
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.7,0.8,448,0.733873,0.745536,0.0116623
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.8,0.9,61,0.851528,0.786885,0.0646426
+transfers count as ended,Test 7,2024-09-30,12,class_action,engine_answered_only,0.9,1,663,0.956545,0.945701,0.0108439
+without the largest MDL,Test 7,2024-09-30,12,all,benchmark,0.3,0.4,82209,0.329163,0.214539,0.114624
+without the largest MDL,Test 7,2024-09-30,12,all,stage,0,0.1,61175,0.00896716,0.11047,0.101503
+without the largest MDL,Test 7,2024-09-30,12,all,stage,0.1,0.2,13552,0.1279,0.592459,0.464559
+without the largest MDL,Test 7,2024-09-30,12,all,stage,0.4,0.5,7482,0.4544,0.380914,0.0734858
+without the largest MDL,Test 7,2024-09-30,12,all,engine,0,0.1,37843,0.00978617,0.0195545,0.00976831
+without the largest MDL,Test 7,2024-09-30,12,all,engine,0.1,0.2,2124,0.130048,0.195857,0.0658093
+without the largest MDL,Test 7,2024-09-30,12,all,engine,0.2,0.3,3808,0.229857,0.127363,0.102494
+without the largest MDL,Test 7,2024-09-30,12,all,engine,0.3,0.4,10268,0.336714,0.153097,0.183617
+without the largest MDL,Test 7,2024-09-30,12,all,engine,0.4,0.5,5954,0.451793,0.406785,0.0450078
+without the largest MDL,Test 7,2024-09-30,12,all,engine,0.5,0.6,6857,0.541477,0.45851,0.0829675
+without the largest MDL,Test 7,2024-09-30,12,all,engine,0.6,0.7,9836,0.655922,0.472448,0.183474
+without the largest MDL,Test 7,2024-09-30,12,all,engine,0.7,0.8,3500,0.736318,0.724857,0.0114605
+without the largest MDL,Test 7,2024-09-30,12,all,engine,0.8,0.9,964,0.849482,0.820539,0.0289424
+without the largest MDL,Test 7,2024-09-30,12,all,engine,0.9,1,1055,0.951339,0.836967,0.114372
+without the largest MDL,Test 7,2024-09-30,12,all,type_average,0.2,0.3,54392,0.284033,0.0566627,0.227371
+without the largest MDL,Test 7,2024-09-30,12,all,type_average,0.5,0.6,27817,0.544513,0.523241,0.0212714
+without the largest MDL,Test 7,2024-09-30,12,all,engine_answered_only,0,0.1,37843,0.00978617,0.0195545,0.00976831
+without the largest MDL,Test 7,2024-09-30,12,all,engine_answered_only,0.1,0.2,2124,0.130048,0.195857,0.0658093
+without the largest MDL,Test 7,2024-09-30,12,all,engine_answered_only,0.2,0.3,3808,0.229857,0.127363,0.102494
+without the largest MDL,Test 7,2024-09-30,12,all,engine_answered_only,0.3,0.4,3277,0.352822,0.123283,0.229539
+without the largest MDL,Test 7,2024-09-30,12,all,engine_answered_only,0.4,0.5,5954,0.451793,0.406785,0.0450078
+without the largest MDL,Test 7,2024-09-30,12,all,engine_answered_only,0.5,0.6,6857,0.541477,0.45851,0.0829675
+without the largest MDL,Test 7,2024-09-30,12,all,engine_answered_only,0.6,0.7,9836,0.655922,0.472448,0.183474
+without the largest MDL,Test 7,2024-09-30,12,all,engine_answered_only,0.7,0.8,3500,0.736318,0.724857,0.0114605
+without the largest MDL,Test 7,2024-09-30,12,all,engine_answered_only,0.8,0.9,964,0.849482,0.820539,0.0289424
+without the largest MDL,Test 7,2024-09-30,12,all,engine_answered_only,0.9,1,1055,0.951339,0.836967,0.114372
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,benchmark,0.3,0.4,54392,0.329163,0.0566627,0.2725
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,stage,0,0.1,54392,0.00749904,0.0566627,0.0491637
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine,0,0.1,36754,0.00844591,0.0189911,0.0105452
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine,0.1,0.2,2078,0.128686,0.193936,0.0652505
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine,0.2,0.3,3497,0.228667,0.106377,0.12229
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine,0.3,0.4,9914,0.335556,0.141416,0.19414
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine,0.4,0.5,1101,0.431385,0.0853769,0.346008
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine,0.5,0.6,479,0.541414,0.085595,0.455819
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine,0.6,0.7,296,0.636069,0.118243,0.517825
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine,0.7,0.8,86,0.741003,0.0581395,0.682864
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine,0.8,0.9,55,0.860993,0.327273,0.53372
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine,0.9,1,132,0.98104,0.106061,0.87498
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,type_average,0.2,0.3,54392,0.284033,0.0566627,0.227371
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0,0.1,36754,0.00844591,0.0189911,0.0105452
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.1,0.2,2078,0.128686,0.193936,0.0652505
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.2,0.3,3497,0.228667,0.106377,0.12229
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.3,0.4,2934,0.350764,0.0817996,0.268965
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.4,0.5,1101,0.431385,0.0853769,0.346008
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.5,0.6,479,0.541414,0.085595,0.455819
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.6,0.7,296,0.636069,0.118243,0.517825
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.7,0.8,86,0.741003,0.0581395,0.682864
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.8,0.9,55,0.860993,0.327273,0.53372
+without the largest MDL,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.9,1,132,0.98104,0.106061,0.87498
+without the largest MDL,Test 7,2024-09-30,12,pi,benchmark,0.3,0.4,21034,0.329163,0.51721,0.188047
+without the largest MDL,Test 7,2024-09-30,12,pi,stage,0.1,0.2,13552,0.1279,0.592459,0.464559
+without the largest MDL,Test 7,2024-09-30,12,pi,stage,0.4,0.5,7482,0.4544,0.380914,0.0734858
+without the largest MDL,Test 7,2024-09-30,12,pi,engine,0,0.1,1089,0.0550201,0.0385675,0.0164526
+without the largest MDL,Test 7,2024-09-30,12,pi,engine,0.1,0.2,1,0.121,0,0.121
+without the largest MDL,Test 7,2024-09-30,12,pi,engine,0.2,0.3,16,0.271019,0.625,0.353981
+without the largest MDL,Test 7,2024-09-30,12,pi,engine,0.3,0.4,164,0.366795,0.493902,0.127107
+without the largest MDL,Test 7,2024-09-30,12,pi,engine,0.4,0.5,1778,0.459334,0.505062,0.0457274
+without the largest MDL,Test 7,2024-09-30,12,pi,engine,0.5,0.6,4640,0.543236,0.475862,0.0673738
+without the largest MDL,Test 7,2024-09-30,12,pi,engine,0.6,0.7,9257,0.65696,0.481798,0.175163
+without the largest MDL,Test 7,2024-09-30,12,pi,engine,0.7,0.8,2973,0.736566,0.741675,0.00510864
+without the largest MDL,Test 7,2024-09-30,12,pi,engine,0.8,0.9,849,0.848608,0.855124,0.00651543
+without the largest MDL,Test 7,2024-09-30,12,pi,engine,0.9,1,267,0.923939,0.932584,0.00864532
+without the largest MDL,Test 7,2024-09-30,12,pi,type_average,0.5,0.6,21034,0.543457,0.51721,0.0262468
+without the largest MDL,Test 7,2024-09-30,12,pi,engine_answered_only,0,0.1,1089,0.0550201,0.0385675,0.0164526
+without the largest MDL,Test 7,2024-09-30,12,pi,engine_answered_only,0.1,0.2,1,0.121,0,0.121
+without the largest MDL,Test 7,2024-09-30,12,pi,engine_answered_only,0.2,0.3,16,0.271019,0.625,0.353981
+without the largest MDL,Test 7,2024-09-30,12,pi,engine_answered_only,0.3,0.4,153,0.369501,0.490196,0.120695
+without the largest MDL,Test 7,2024-09-30,12,pi,engine_answered_only,0.4,0.5,1778,0.459334,0.505062,0.0457274
+without the largest MDL,Test 7,2024-09-30,12,pi,engine_answered_only,0.5,0.6,4640,0.543236,0.475862,0.0673738
+without the largest MDL,Test 7,2024-09-30,12,pi,engine_answered_only,0.6,0.7,9257,0.65696,0.481798,0.175163
+without the largest MDL,Test 7,2024-09-30,12,pi,engine_answered_only,0.7,0.8,2973,0.736566,0.741675,0.00510864
+without the largest MDL,Test 7,2024-09-30,12,pi,engine_answered_only,0.8,0.9,849,0.848608,0.855124,0.00651543
+without the largest MDL,Test 7,2024-09-30,12,pi,engine_answered_only,0.9,1,267,0.923939,0.932584,0.00864532
+without the largest MDL,Test 7,2024-09-30,12,class_action,benchmark,0.3,0.4,6783,0.329163,0.541943,0.21278
+without the largest MDL,Test 7,2024-09-30,12,class_action,stage,0,0.1,6783,0.0207398,0.541943,0.521203
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine,0.1,0.2,45,0.193124,0.288889,0.0957644
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine,0.2,0.3,295,0.241738,0.349153,0.107415
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine,0.3,0.4,190,0.371167,0.468421,0.0972537
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine,0.4,0.5,3075,0.45474,0.465041,0.0103008
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine,0.5,0.6,1738,0.536799,0.51496,0.0218392
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine,0.6,0.7,283,0.64272,0.537102,0.105618
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine,0.7,0.8,441,0.733727,0.741497,0.00777007
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine,0.8,0.9,60,0.851292,0.783333,0.0679583
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine,0.9,1,656,0.956515,0.945122,0.011393
+without the largest MDL,Test 7,2024-09-30,12,class_action,type_average,0.5,0.6,6783,0.547786,0.541943,0.0058428
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine_answered_only,0.1,0.2,45,0.193124,0.288889,0.0957644
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine_answered_only,0.2,0.3,295,0.241738,0.349153,0.107415
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine_answered_only,0.3,0.4,190,0.371167,0.468421,0.0972537
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine_answered_only,0.4,0.5,3075,0.45474,0.465041,0.0103008
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine_answered_only,0.5,0.6,1738,0.536799,0.51496,0.0218392
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine_answered_only,0.6,0.7,283,0.64272,0.537102,0.105618
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine_answered_only,0.7,0.8,441,0.733727,0.741497,0.00777007
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine_answered_only,0.8,0.9,60,0.851292,0.783333,0.0679583
+without the largest MDL,Test 7,2024-09-30,12,class_action,engine_answered_only,0.9,1,656,0.956515,0.945122,0.011393
+without paper closures,Test 7,2024-09-30,12,all,benchmark,0.3,0.4,120349,0.325651,0.46346,0.13781
+without paper closures,Test 7,2024-09-30,12,all,stage,0,0.1,99461,0.00915114,0.452881,0.44373
+without paper closures,Test 7,2024-09-30,12,all,stage,0.1,0.2,13428,0.1279,0.588695,0.460795
+without paper closures,Test 7,2024-09-30,12,all,stage,0.4,0.5,7460,0.4544,0.379088,0.0753115
+without paper closures,Test 7,2024-09-30,12,all,engine,0,0.1,38238,0.00998102,0.020137,0.010156
+without paper closures,Test 7,2024-09-30,12,all,engine,0.1,0.2,2806,0.127343,0.13186,0.00451707
+without paper closures,Test 7,2024-09-30,12,all,engine,0.2,0.3,25026,0.264654,0.909854,0.6452
+without paper closures,Test 7,2024-09-30,12,all,engine,0.3,0.4,18364,0.339752,0.517099,0.177346
+without paper closures,Test 7,2024-09-30,12,all,engine,0.4,0.5,10400,0.448338,0.654038,0.2057
+without paper closures,Test 7,2024-09-30,12,all,engine,0.5,0.6,8057,0.538621,0.550701,0.0120798
+without paper closures,Test 7,2024-09-30,12,all,engine,0.6,0.7,12240,0.651163,0.584232,0.0669313
+without paper closures,Test 7,2024-09-30,12,all,engine,0.7,0.8,3277,0.734978,0.725664,0.00931474
+without paper closures,Test 7,2024-09-30,12,all,engine,0.8,0.9,980,0.85015,0.823469,0.0266802
+without paper closures,Test 7,2024-09-30,12,all,engine,0.9,1,961,0.954235,0.828304,0.125931
+without paper closures,Test 7,2024-09-30,12,all,type_average,0.2,0.3,92845,0.28139,0.447359,0.165969
+without paper closures,Test 7,2024-09-30,12,all,type_average,0.5,0.6,27504,0.538843,0.517816,0.0210277
+without paper closures,Test 7,2024-09-30,12,all,engine_answered_only,0,0.1,38238,0.00998102,0.020137,0.010156
+without paper closures,Test 7,2024-09-30,12,all,engine_answered_only,0.1,0.2,2806,0.127343,0.13186,0.00451707
+without paper closures,Test 7,2024-09-30,12,all,engine_answered_only,0.2,0.3,25026,0.264654,0.909854,0.6452
+without paper closures,Test 7,2024-09-30,12,all,engine_answered_only,0.3,0.4,12223,0.346837,0.750879,0.404042
+without paper closures,Test 7,2024-09-30,12,all,engine_answered_only,0.4,0.5,10400,0.448338,0.654038,0.2057
+without paper closures,Test 7,2024-09-30,12,all,engine_answered_only,0.5,0.6,8057,0.538621,0.550701,0.0120798
+without paper closures,Test 7,2024-09-30,12,all,engine_answered_only,0.6,0.7,12240,0.651163,0.584232,0.0669313
+without paper closures,Test 7,2024-09-30,12,all,engine_answered_only,0.7,0.8,3277,0.734978,0.725664,0.00931474
+without paper closures,Test 7,2024-09-30,12,all,engine_answered_only,0.8,0.9,980,0.85015,0.823469,0.0266802
+without paper closures,Test 7,2024-09-30,12,all,engine_answered_only,0.9,1,961,0.954235,0.828304,0.125931
+without paper closures,Test 7,2024-09-30,12,mass_tort,benchmark,0.3,0.4,92845,0.325651,0.447359,0.121708
+without paper closures,Test 7,2024-09-30,12,mass_tort,stage,0,0.1,92845,0.00830891,0.447359,0.43905
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine,0,0.1,37149,0.00868678,0.0195968,0.01091
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine,0.1,0.2,2650,0.12395,0.121887,0.00206275
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine,0.2,0.3,24826,0.264755,0.914404,0.64965
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine,0.3,0.4,17694,0.338436,0.519894,0.181458
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine,0.4,0.5,5444,0.444864,0.815026,0.370162
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine,0.5,0.6,1856,0.528736,0.764009,0.235272
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine,0.6,0.7,2953,0.643634,0.911615,0.267982
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine,0.7,0.8,86,0.741003,0.0581395,0.682864
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine,0.8,0.9,55,0.860993,0.327273,0.53372
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine,0.9,1,132,0.98104,0.106061,0.87498
+without paper closures,Test 7,2024-09-30,12,mass_tort,type_average,0.2,0.3,92845,0.28139,0.447359,0.165969
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0,0.1,37149,0.00868678,0.0195968,0.01091
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.1,0.2,2650,0.12395,0.121887,0.00206275
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.2,0.3,24826,0.264755,0.914404,0.64965
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.3,0.4,11564,0.345213,0.768506,0.423293
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.4,0.5,5444,0.444864,0.815026,0.370162
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.5,0.6,1856,0.528736,0.764009,0.235272
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.6,0.7,2953,0.643634,0.911615,0.267982
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.7,0.8,86,0.741003,0.0581395,0.682864
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.8,0.9,55,0.860993,0.327273,0.53372
+without paper closures,Test 7,2024-09-30,12,mass_tort,engine_answered_only,0.9,1,132,0.98104,0.106061,0.87498
+without paper closures,Test 7,2024-09-30,12,pi,benchmark,0.3,0.4,20888,0.325651,0.513836,0.188185
+without paper closures,Test 7,2024-09-30,12,pi,stage,0.1,0.2,13428,0.1279,0.588695,0.460795
+without paper closures,Test 7,2024-09-30,12,pi,stage,0.4,0.5,7460,0.4544,0.379088,0.0753115
+without paper closures,Test 7,2024-09-30,12,pi,engine,0,0.1,1089,0.0541315,0.0385675,0.015564
+without paper closures,Test 7,2024-09-30,12,pi,engine,0.1,0.2,1,0.1185,0,0.1185
+without paper closures,Test 7,2024-09-30,12,pi,engine,0.2,0.3,18,0.271372,0.555556,0.284183
+without paper closures,Test 7,2024-09-30,12,pi,engine,0.3,0.4,174,0.367397,0.465517,0.0981204
+without paper closures,Test 7,2024-09-30,12,pi,engine,0.4,0.5,1873,0.456421,0.506674,0.0502524
+without paper closures,Test 7,2024-09-30,12,pi,engine,0.5,0.6,4875,0.54494,0.482872,0.0620681
+without paper closures,Test 7,2024-09-30,12,pi,engine,0.6,0.7,9056,0.654082,0.478799,0.175283
+without paper closures,Test 7,2024-09-30,12,pi,engine,0.7,0.8,2764,0.735635,0.744211,0.0085767
+without paper closures,Test 7,2024-09-30,12,pi,engine,0.8,0.9,865,0.849405,0.857803,0.00839815
+without paper closures,Test 7,2024-09-30,12,pi,engine,0.9,1,173,0.925191,0.936416,0.0112249
+without paper closures,Test 7,2024-09-30,12,pi,type_average,0.5,0.6,20888,0.539691,0.513836,0.0258551
+without paper closures,Test 7,2024-09-30,12,pi,engine_answered_only,0,0.1,1089,0.0541315,0.0385675,0.015564
+without paper closures,Test 7,2024-09-30,12,pi,engine_answered_only,0.1,0.2,1,0.1185,0,0.1185
+without paper closures,Test 7,2024-09-30,12,pi,engine_answered_only,0.2,0.3,18,0.271372,0.555556,0.284183
+without paper closures,Test 7,2024-09-30,12,pi,engine_answered_only,0.3,0.4,163,0.370214,0.460123,0.0899086
+without paper closures,Test 7,2024-09-30,12,pi,engine_answered_only,0.4,0.5,1873,0.456421,0.506674,0.0502524
+without paper closures,Test 7,2024-09-30,12,pi,engine_answered_only,0.5,0.6,4875,0.54494,0.482872,0.0620681
+without paper closures,Test 7,2024-09-30,12,pi,engine_answered_only,0.6,0.7,9056,0.654082,0.478799,0.175283
+without paper closures,Test 7,2024-09-30,12,pi,engine_answered_only,0.7,0.8,2764,0.735635,0.744211,0.0085767
+without paper closures,Test 7,2024-09-30,12,pi,engine_answered_only,0.8,0.9,865,0.849405,0.857803,0.00839815
+without paper closures,Test 7,2024-09-30,12,pi,engine_answered_only,0.9,1,173,0.925191,0.936416,0.0112249
+without paper closures,Test 7,2024-09-30,12,class_action,benchmark,0.3,0.4,6616,0.325651,0.530381,0.20473
+without paper closures,Test 7,2024-09-30,12,class_action,stage,0,0.1,6616,0.0209705,0.530381,0.50941
+without paper closures,Test 7,2024-09-30,12,class_action,engine,0.1,0.2,155,0.185421,0.303226,0.117805
+without paper closures,Test 7,2024-09-30,12,class_action,engine,0.2,0.3,182,0.250272,0.324176,0.0739038
+without paper closures,Test 7,2024-09-30,12,class_action,engine,0.3,0.4,496,0.377019,0.435484,0.0584649
+without paper closures,Test 7,2024-09-30,12,class_action,engine,0.4,0.5,3083,0.449563,0.459293,0.00972948
+without paper closures,Test 7,2024-09-30,12,class_action,engine,0.5,0.6,1326,0.529228,0.501508,0.0277197
+without paper closures,Test 7,2024-09-30,12,class_action,engine,0.6,0.7,231,0.632997,0.532468,0.10053
+without paper closures,Test 7,2024-09-30,12,class_action,engine,0.7,0.8,427,0.729518,0.740047,0.010529
+without paper closures,Test 7,2024-09-30,12,class_action,engine,0.8,0.9,60,0.85094,0.783333,0.0676067
+without paper closures,Test 7,2024-09-30,12,class_action,engine,0.9,1,656,0.956501,0.945122,0.011379
+without paper closures,Test 7,2024-09-30,12,class_action,type_average,0.5,0.6,6616,0.536168,0.530381,0.00578671
+without paper closures,Test 7,2024-09-30,12,class_action,engine_answered_only,0.1,0.2,155,0.185421,0.303226,0.117805
+without paper closures,Test 7,2024-09-30,12,class_action,engine_answered_only,0.2,0.3,182,0.250272,0.324176,0.0739038
+without paper closures,Test 7,2024-09-30,12,class_action,engine_answered_only,0.3,0.4,496,0.377019,0.435484,0.0584649
+without paper closures,Test 7,2024-09-30,12,class_action,engine_answered_only,0.4,0.5,3083,0.449563,0.459293,0.00972948
+without paper closures,Test 7,2024-09-30,12,class_action,engine_answered_only,0.5,0.6,1326,0.529228,0.501508,0.0277197
+without paper closures,Test 7,2024-09-30,12,class_action,engine_answered_only,0.6,0.7,231,0.632997,0.532468,0.10053
+without paper closures,Test 7,2024-09-30,12,class_action,engine_answered_only,0.7,0.8,427,0.729518,0.740047,0.010529
+without paper closures,Test 7,2024-09-30,12,class_action,engine_answered_only,0.8,0.9,60,0.85094,0.783333,0.0676067
+without paper closures,Test 7,2024-09-30,12,class_action,engine_answered_only,0.9,1,656,0.956501,0.945122,0.011379
+headline,Test 8,2024-09-30,24,all,benchmark,0.5,0.6,51314,0.513893,0.5114,0.00249239
+headline,Test 8,2024-09-30,24,all,stage,0,0.1,33070,0.0568,0.353583,0.296783
+headline,Test 8,2024-09-30,24,all,stage,0.1,0.2,4745,0.1279,0.762276,0.634376
+headline,Test 8,2024-09-30,24,all,stage,0.5,0.6,13499,0.5987,0.809838,0.211138
+headline,Test 8,2024-09-30,24,all,engine,0,0.1,13199,0.0168178,0.0484885,0.0316707
+headline,Test 8,2024-09-30,24,all,engine,0.1,0.2,1294,0.161346,0.326893,0.165547
+headline,Test 8,2024-09-30,24,all,engine,0.2,0.3,62,0.246195,0.790323,0.544127
+headline,Test 8,2024-09-30,24,all,engine,0.3,0.4,62,0.376389,0.645161,0.268773
+headline,Test 8,2024-09-30,24,all,engine,0.4,0.5,391,0.433112,0.276215,0.156897
+headline,Test 8,2024-09-30,24,all,engine,0.5,0.6,7860,0.527863,0.235369,0.292494
+headline,Test 8,2024-09-30,24,all,engine,0.6,0.7,2753,0.640143,0.276062,0.364081
+headline,Test 8,2024-09-30,24,all,engine,0.7,0.8,13149,0.740435,0.872462,0.132027
+headline,Test 8,2024-09-30,24,all,engine,0.8,0.9,6996,0.853343,0.841195,0.0121482
+headline,Test 8,2024-09-30,24,all,engine,0.9,1,5548,0.942703,0.903929,0.038774
+headline,Test 8,2024-09-30,24,all,type_average,0.4,0.5,33070,0.405596,0.353583,0.0520123
+headline,Test 8,2024-09-30,24,all,type_average,0.7,0.8,4745,0.782043,0.762276,0.019767
+headline,Test 8,2024-09-30,24,all,type_average,0.8,0.9,13499,0.879883,0.809838,0.0700449
+headline,Test 8,2024-09-30,24,all,engine_answered_only,0,0.1,13199,0.0168178,0.0484885,0.0316707
+headline,Test 8,2024-09-30,24,all,engine_answered_only,0.1,0.2,1294,0.161346,0.326893,0.165547
+headline,Test 8,2024-09-30,24,all,engine_answered_only,0.2,0.3,62,0.246195,0.790323,0.544127
+headline,Test 8,2024-09-30,24,all,engine_answered_only,0.3,0.4,62,0.376389,0.645161,0.268773
+headline,Test 8,2024-09-30,24,all,engine_answered_only,0.4,0.5,391,0.433112,0.276215,0.156897
+headline,Test 8,2024-09-30,24,all,engine_answered_only,0.5,0.6,2578,0.556486,0.309542,0.246944
+headline,Test 8,2024-09-30,24,all,engine_answered_only,0.6,0.7,2753,0.640143,0.276062,0.364081
+headline,Test 8,2024-09-30,24,all,engine_answered_only,0.7,0.8,13149,0.740435,0.872462,0.132027
+headline,Test 8,2024-09-30,24,all,engine_answered_only,0.8,0.9,6996,0.853343,0.841195,0.0121482
+headline,Test 8,2024-09-30,24,all,engine_answered_only,0.9,1,5548,0.942703,0.903929,0.038774
+headline,Test 8,2024-09-30,24,mass_tort,benchmark,0.5,0.6,33070,0.513893,0.353583,0.160309
+headline,Test 8,2024-09-30,24,mass_tort,stage,0,0.1,33070,0.0568,0.353583,0.296783
+headline,Test 8,2024-09-30,24,mass_tort,engine,0,0.1,12992,0.0156177,0.0486453,0.0330277
+headline,Test 8,2024-09-30,24,mass_tort,engine,0.1,0.2,1294,0.161346,0.326893,0.165547
+headline,Test 8,2024-09-30,24,mass_tort,engine,0.2,0.3,62,0.246195,0.790323,0.544127
+headline,Test 8,2024-09-30,24,mass_tort,engine,0.3,0.4,51,0.373092,0.666667,0.293575
+headline,Test 8,2024-09-30,24,mass_tort,engine,0.4,0.5,262,0.420936,0.129771,0.291165
+headline,Test 8,2024-09-30,24,mass_tort,engine,0.5,0.6,6215,0.528614,0.174417,0.354198
+headline,Test 8,2024-09-30,24,mass_tort,engine,0.6,0.7,1992,0.633216,0.129016,0.5042
+headline,Test 8,2024-09-30,24,mass_tort,engine,0.7,0.8,10004,0.735772,0.911535,0.175764
+headline,Test 8,2024-09-30,24,mass_tort,engine,0.8,0.9,71,0.824556,0.619718,0.204838
+headline,Test 8,2024-09-30,24,mass_tort,engine,0.9,1,127,0.96492,0.133858,0.831061
+headline,Test 8,2024-09-30,24,mass_tort,type_average,0.4,0.5,33070,0.405596,0.353583,0.0520123
+headline,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0,0.1,12992,0.0156177,0.0486453,0.0330277
+headline,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.1,0.2,1294,0.161346,0.326893,0.165547
+headline,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.2,0.3,62,0.246195,0.790323,0.544127
+headline,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.3,0.4,51,0.373092,0.666667,0.293575
+headline,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.4,0.5,262,0.420936,0.129771,0.291165
+headline,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.5,0.6,1876,0.562664,0.352345,0.210318
+headline,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.6,0.7,1992,0.633216,0.129016,0.5042
+headline,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.7,0.8,10004,0.735772,0.911535,0.175764
+headline,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.8,0.9,71,0.824556,0.619718,0.204838
+headline,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.9,1,127,0.96492,0.133858,0.831061
+headline,Test 8,2024-09-30,24,pi,benchmark,0.5,0.6,13499,0.513893,0.809838,0.295945
+headline,Test 8,2024-09-30,24,pi,stage,0.5,0.6,13499,0.5987,0.809838,0.211138
+headline,Test 8,2024-09-30,24,pi,engine,0,0.1,207,0.0921449,0.0386473,0.0534976
+headline,Test 8,2024-09-30,24,pi,engine,0.5,0.6,1331,0.522085,0.425244,0.0968409
+headline,Test 8,2024-09-30,24,pi,engine,0.6,0.7,7,0.667029,0.571429,0.0956
+headline,Test 8,2024-09-30,24,pi,engine,0.7,0.8,1144,0.768828,0.778846,0.0100181
+headline,Test 8,2024-09-30,24,pi,engine,0.8,0.9,6377,0.854919,0.849459,0.00546006
+headline,Test 8,2024-09-30,24,pi,engine,0.9,1,4433,0.936156,0.9127,0.0234562
+headline,Test 8,2024-09-30,24,pi,type_average,0.8,0.9,13499,0.879883,0.809838,0.0700449
+headline,Test 8,2024-09-30,24,pi,engine_answered_only,0,0.1,207,0.0921449,0.0386473,0.0534976
+headline,Test 8,2024-09-30,24,pi,engine_answered_only,0.5,0.6,495,0.535921,0.0363636,0.499557
+headline,Test 8,2024-09-30,24,pi,engine_answered_only,0.6,0.7,7,0.667029,0.571429,0.0956
+headline,Test 8,2024-09-30,24,pi,engine_answered_only,0.7,0.8,1144,0.768828,0.778846,0.0100181
+headline,Test 8,2024-09-30,24,pi,engine_answered_only,0.8,0.9,6377,0.854919,0.849459,0.00546006
+headline,Test 8,2024-09-30,24,pi,engine_answered_only,0.9,1,4433,0.936156,0.9127,0.0234562
+headline,Test 8,2024-09-30,24,class_action,benchmark,0.5,0.6,4745,0.513893,0.762276,0.248383
+headline,Test 8,2024-09-30,24,class_action,stage,0.1,0.2,4745,0.1279,0.762276,0.634376
+headline,Test 8,2024-09-30,24,class_action,engine,0.3,0.4,11,0.391673,0.545455,0.153782
+headline,Test 8,2024-09-30,24,class_action,engine,0.4,0.5,129,0.457842,0.573643,0.115802
+headline,Test 8,2024-09-30,24,class_action,engine,0.5,0.6,314,0.537481,0.636943,0.0994614
+headline,Test 8,2024-09-30,24,class_action,engine,0.6,0.7,754,0.658193,0.661804,0.00361074
+headline,Test 8,2024-09-30,24,class_action,engine,0.7,0.8,2001,0.747517,0.730635,0.0168819
+headline,Test 8,2024-09-30,24,class_action,engine,0.8,0.9,548,0.838735,0.773723,0.0650122
+headline,Test 8,2024-09-30,24,class_action,engine,0.9,1,988,0.969223,0.963563,0.00565992
+headline,Test 8,2024-09-30,24,class_action,type_average,0.7,0.8,4745,0.782043,0.762276,0.019767
+headline,Test 8,2024-09-30,24,class_action,engine_answered_only,0.3,0.4,11,0.391673,0.545455,0.153782
+headline,Test 8,2024-09-30,24,class_action,engine_answered_only,0.4,0.5,129,0.457842,0.573643,0.115802
+headline,Test 8,2024-09-30,24,class_action,engine_answered_only,0.5,0.6,207,0.549674,0.574879,0.0252048
+headline,Test 8,2024-09-30,24,class_action,engine_answered_only,0.6,0.7,754,0.658193,0.661804,0.00361074
+headline,Test 8,2024-09-30,24,class_action,engine_answered_only,0.7,0.8,2001,0.747517,0.730635,0.0168819
+headline,Test 8,2024-09-30,24,class_action,engine_answered_only,0.8,0.9,548,0.838735,0.773723,0.0650122
+headline,Test 8,2024-09-30,24,class_action,engine_answered_only,0.9,1,988,0.969223,0.963563,0.00565992
+transfers count as not ended,Test 8,2024-09-30,24,all,benchmark,0.5,0.6,52492,0.513893,0.499924,0.013969
+transfers count as not ended,Test 8,2024-09-30,24,all,stage,0,0.1,33088,0.0568,0.353391,0.296591
+transfers count as not ended,Test 8,2024-09-30,24,all,stage,0.1,0.2,5065,0.1279,0.714116,0.586216
+transfers count as not ended,Test 8,2024-09-30,24,all,stage,0.5,0.6,14339,0.5987,0.762396,0.163696
+transfers count as not ended,Test 8,2024-09-30,24,all,engine,0,0.1,13206,0.0168546,0.0484628,0.0316082
+transfers count as not ended,Test 8,2024-09-30,24,all,engine,0.1,0.2,1297,0.161335,0.326137,0.164802
+transfers count as not ended,Test 8,2024-09-30,24,all,engine,0.2,0.3,63,0.246856,0.777778,0.530922
+transfers count as not ended,Test 8,2024-09-30,24,all,engine,0.3,0.4,63,0.376435,0.634921,0.258486
+transfers count as not ended,Test 8,2024-09-30,24,all,engine,0.4,0.5,399,0.433699,0.270677,0.163023
+transfers count as not ended,Test 8,2024-09-30,24,all,engine,0.5,0.6,7896,0.527987,0.234296,0.293692
+transfers count as not ended,Test 8,2024-09-30,24,all,engine,0.6,0.7,2848,0.640739,0.266854,0.373885
+transfers count as not ended,Test 8,2024-09-30,24,all,engine,0.7,0.8,13551,0.741448,0.84658,0.105132
+transfers count as not ended,Test 8,2024-09-30,24,all,engine,0.8,0.9,7405,0.853161,0.794733,0.058428
+transfers count as not ended,Test 8,2024-09-30,24,all,engine,0.9,1,5764,0.942616,0.870056,0.0725607
+transfers count as not ended,Test 8,2024-09-30,24,all,type_average,0.4,0.5,33088,0.405596,0.353391,0.0522046
+transfers count as not ended,Test 8,2024-09-30,24,all,type_average,0.7,0.8,5065,0.782043,0.714116,0.0679266
+transfers count as not ended,Test 8,2024-09-30,24,all,type_average,0.8,0.9,14339,0.879883,0.762396,0.117486
+transfers count as not ended,Test 8,2024-09-30,24,all,engine_answered_only,0,0.1,13206,0.0168546,0.0484628,0.0316082
+transfers count as not ended,Test 8,2024-09-30,24,all,engine_answered_only,0.1,0.2,1297,0.161335,0.326137,0.164802
+transfers count as not ended,Test 8,2024-09-30,24,all,engine_answered_only,0.2,0.3,63,0.246856,0.777778,0.530922
+transfers count as not ended,Test 8,2024-09-30,24,all,engine_answered_only,0.3,0.4,63,0.376435,0.634921,0.258486
+transfers count as not ended,Test 8,2024-09-30,24,all,engine_answered_only,0.4,0.5,399,0.433699,0.270677,0.163023
+transfers count as not ended,Test 8,2024-09-30,24,all,engine_answered_only,0.5,0.6,2602,0.556664,0.306687,0.249977
+transfers count as not ended,Test 8,2024-09-30,24,all,engine_answered_only,0.6,0.7,2848,0.640739,0.266854,0.373885
+transfers count as not ended,Test 8,2024-09-30,24,all,engine_answered_only,0.7,0.8,13551,0.741448,0.84658,0.105132
+transfers count as not ended,Test 8,2024-09-30,24,all,engine_answered_only,0.8,0.9,7405,0.853161,0.794733,0.058428
+transfers count as not ended,Test 8,2024-09-30,24,all,engine_answered_only,0.9,1,5764,0.942616,0.870056,0.0725607
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,benchmark,0.5,0.6,33088,0.513893,0.353391,0.160502
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,stage,0,0.1,33088,0.0568,0.353391,0.296591
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine,0,0.1,12998,0.0156499,0.0486229,0.0329729
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine,0.1,0.2,1297,0.161335,0.326137,0.164802
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine,0.2,0.3,63,0.246856,0.777778,0.530922
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine,0.3,0.4,52,0.373212,0.653846,0.280635
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine,0.4,0.5,265,0.421334,0.128302,0.293032
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine,0.5,0.6,6216,0.52862,0.174389,0.354232
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine,0.6,0.7,1994,0.633212,0.128887,0.504325
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine,0.7,0.8,10005,0.73577,0.911444,0.175674
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine,0.8,0.9,71,0.824556,0.619718,0.204838
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine,0.9,1,127,0.96492,0.133858,0.831061
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,type_average,0.4,0.5,33088,0.405596,0.353391,0.0522046
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0,0.1,12998,0.0156499,0.0486229,0.0329729
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.1,0.2,1297,0.161335,0.326137,0.164802
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.2,0.3,63,0.246856,0.777778,0.530922
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.3,0.4,52,0.373212,0.653846,0.280635
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.4,0.5,265,0.421334,0.128302,0.293032
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.5,0.6,1877,0.562665,0.352158,0.210508
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.6,0.7,1994,0.633212,0.128887,0.504325
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.7,0.8,10005,0.73577,0.911444,0.175674
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.8,0.9,71,0.824556,0.619718,0.204838
+transfers count as not ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.9,1,127,0.96492,0.133858,0.831061
+transfers count as not ended,Test 8,2024-09-30,24,pi,benchmark,0.5,0.6,14339,0.513893,0.762396,0.248503
+transfers count as not ended,Test 8,2024-09-30,24,pi,stage,0.5,0.6,14339,0.5987,0.762396,0.163696
+transfers count as not ended,Test 8,2024-09-30,24,pi,engine,0,0.1,208,0.0921365,0.0384615,0.053675
+transfers count as not ended,Test 8,2024-09-30,24,pi,engine,0.5,0.6,1340,0.52203,0.422388,0.099642
+transfers count as not ended,Test 8,2024-09-30,24,pi,engine,0.6,0.7,8,0.6605,0.5,0.1605
+transfers count as not ended,Test 8,2024-09-30,24,pi,engine,0.7,0.8,1419,0.772681,0.627907,0.144774
+transfers count as not ended,Test 8,2024-09-30,24,pi,engine,0.8,0.9,6726,0.854878,0.805382,0.0494961
+transfers count as not ended,Test 8,2024-09-30,24,pi,engine,0.9,1,4638,0.936271,0.872359,0.0639121
+transfers count as not ended,Test 8,2024-09-30,24,pi,type_average,0.8,0.9,14339,0.879883,0.762396,0.117486
+transfers count as not ended,Test 8,2024-09-30,24,pi,engine_answered_only,0,0.1,208,0.0921365,0.0384615,0.053675
+transfers count as not ended,Test 8,2024-09-30,24,pi,engine_answered_only,0.5,0.6,495,0.535921,0.0363636,0.499557
+transfers count as not ended,Test 8,2024-09-30,24,pi,engine_answered_only,0.6,0.7,8,0.6605,0.5,0.1605
+transfers count as not ended,Test 8,2024-09-30,24,pi,engine_answered_only,0.7,0.8,1419,0.772681,0.627907,0.144774
+transfers count as not ended,Test 8,2024-09-30,24,pi,engine_answered_only,0.8,0.9,6726,0.854878,0.805382,0.0494961
+transfers count as not ended,Test 8,2024-09-30,24,pi,engine_answered_only,0.9,1,4638,0.936271,0.872359,0.0639121
+transfers count as not ended,Test 8,2024-09-30,24,class_action,benchmark,0.5,0.6,5065,0.513893,0.714116,0.200224
+transfers count as not ended,Test 8,2024-09-30,24,class_action,stage,0.1,0.2,5065,0.1279,0.714116,0.586216
+transfers count as not ended,Test 8,2024-09-30,24,class_action,engine,0.3,0.4,11,0.391673,0.545455,0.153782
+transfers count as not ended,Test 8,2024-09-30,24,class_action,engine,0.4,0.5,134,0.458154,0.552239,0.0940851
+transfers count as not ended,Test 8,2024-09-30,24,class_action,engine,0.5,0.6,340,0.539898,0.588235,0.048337
+transfers count as not ended,Test 8,2024-09-30,24,class_action,engine,0.6,0.7,846,0.658294,0.589835,0.0684597
+transfers count as not ended,Test 8,2024-09-30,24,class_action,engine,0.7,0.8,2127,0.747317,0.687353,0.0599635
+transfers count as not ended,Test 8,2024-09-30,24,class_action,engine,0.8,0.9,608,0.837508,0.697368,0.14014
+transfers count as not ended,Test 8,2024-09-30,24,class_action,engine,0.9,1,999,0.96924,0.952953,0.016287
+transfers count as not ended,Test 8,2024-09-30,24,class_action,type_average,0.7,0.8,5065,0.782043,0.714116,0.0679266
+transfers count as not ended,Test 8,2024-09-30,24,class_action,engine_answered_only,0.3,0.4,11,0.391673,0.545455,0.153782
+transfers count as not ended,Test 8,2024-09-30,24,class_action,engine_answered_only,0.4,0.5,134,0.458154,0.552239,0.0940851
+transfers count as not ended,Test 8,2024-09-30,24,class_action,engine_answered_only,0.5,0.6,230,0.552336,0.517391,0.0349443
+transfers count as not ended,Test 8,2024-09-30,24,class_action,engine_answered_only,0.6,0.7,846,0.658294,0.589835,0.0684597
+transfers count as not ended,Test 8,2024-09-30,24,class_action,engine_answered_only,0.7,0.8,2127,0.747317,0.687353,0.0599635
+transfers count as not ended,Test 8,2024-09-30,24,class_action,engine_answered_only,0.8,0.9,608,0.837508,0.697368,0.14014
+transfers count as not ended,Test 8,2024-09-30,24,class_action,engine_answered_only,0.9,1,999,0.96924,0.952953,0.016287
+transfers count as ended,Test 8,2024-09-30,24,all,benchmark,0.5,0.6,52492,0.513893,0.522365,0.00847252
+transfers count as ended,Test 8,2024-09-30,24,all,stage,0,0.1,33088,0.0568,0.353935,0.297135
+transfers count as ended,Test 8,2024-09-30,24,all,stage,0.1,0.2,5065,0.1279,0.777295,0.649395
+transfers count as ended,Test 8,2024-09-30,24,all,stage,0.5,0.6,14339,0.5987,0.820978,0.222278
+transfers count as ended,Test 8,2024-09-30,24,all,engine,0,0.1,13206,0.0168546,0.0489929,0.0321383
+transfers count as ended,Test 8,2024-09-30,24,all,engine,0.1,0.2,1297,0.161335,0.32845,0.167115
+transfers count as ended,Test 8,2024-09-30,24,all,engine,0.2,0.3,63,0.246856,0.793651,0.546795
+transfers count as ended,Test 8,2024-09-30,24,all,engine,0.3,0.4,63,0.376435,0.650794,0.274359
+transfers count as ended,Test 8,2024-09-30,24,all,engine,0.4,0.5,399,0.433699,0.290727,0.142972
+transfers count as ended,Test 8,2024-09-30,24,all,engine,0.5,0.6,7896,0.527987,0.238855,0.289132
+transfers count as ended,Test 8,2024-09-30,24,all,engine,0.6,0.7,2848,0.640739,0.300211,0.340528
+transfers count as ended,Test 8,2024-09-30,24,all,engine,0.7,0.8,13551,0.741448,0.876245,0.134798
+transfers count as ended,Test 8,2024-09-30,24,all,engine,0.8,0.9,7405,0.853161,0.849966,0.00319504
+transfers count as ended,Test 8,2024-09-30,24,all,engine,0.9,1,5764,0.942616,0.907529,0.0350867
+transfers count as ended,Test 8,2024-09-30,24,all,type_average,0.4,0.5,33088,0.405596,0.353935,0.0516606
+transfers count as ended,Test 8,2024-09-30,24,all,type_average,0.7,0.8,5065,0.782043,0.777295,0.00474792
+transfers count as ended,Test 8,2024-09-30,24,all,type_average,0.8,0.9,14339,0.879883,0.820978,0.0589049
+transfers count as ended,Test 8,2024-09-30,24,all,engine_answered_only,0,0.1,13206,0.0168546,0.0489929,0.0321383
+transfers count as ended,Test 8,2024-09-30,24,all,engine_answered_only,0.1,0.2,1297,0.161335,0.32845,0.167115
+transfers count as ended,Test 8,2024-09-30,24,all,engine_answered_only,0.2,0.3,63,0.246856,0.793651,0.546795
+transfers count as ended,Test 8,2024-09-30,24,all,engine_answered_only,0.3,0.4,63,0.376435,0.650794,0.274359
+transfers count as ended,Test 8,2024-09-30,24,all,engine_answered_only,0.4,0.5,399,0.433699,0.290727,0.142972
+transfers count as ended,Test 8,2024-09-30,24,all,engine_answered_only,0.5,0.6,2602,0.556664,0.315911,0.240754
+transfers count as ended,Test 8,2024-09-30,24,all,engine_answered_only,0.6,0.7,2848,0.640739,0.300211,0.340528
+transfers count as ended,Test 8,2024-09-30,24,all,engine_answered_only,0.7,0.8,13551,0.741448,0.876245,0.134798
+transfers count as ended,Test 8,2024-09-30,24,all,engine_answered_only,0.8,0.9,7405,0.853161,0.849966,0.00319504
+transfers count as ended,Test 8,2024-09-30,24,all,engine_answered_only,0.9,1,5764,0.942616,0.907529,0.0350867
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,benchmark,0.5,0.6,33088,0.513893,0.353935,0.159958
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,stage,0,0.1,33088,0.0568,0.353935,0.297135
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine,0,0.1,12998,0.0156499,0.0490845,0.0334345
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine,0.1,0.2,1297,0.161335,0.32845,0.167115
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine,0.2,0.3,63,0.246856,0.793651,0.546795
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine,0.3,0.4,52,0.373212,0.673077,0.299865
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine,0.4,0.5,265,0.421334,0.139623,0.281711
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine,0.5,0.6,6216,0.52862,0.17455,0.354071
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine,0.6,0.7,1994,0.633212,0.12989,0.503322
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine,0.7,0.8,10005,0.73577,0.911544,0.175774
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine,0.8,0.9,71,0.824556,0.619718,0.204838
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine,0.9,1,127,0.96492,0.133858,0.831061
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,type_average,0.4,0.5,33088,0.405596,0.353935,0.0516606
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0,0.1,12998,0.0156499,0.0490845,0.0334345
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.1,0.2,1297,0.161335,0.32845,0.167115
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.2,0.3,63,0.246856,0.793651,0.546795
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.3,0.4,52,0.373212,0.673077,0.299865
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.4,0.5,265,0.421334,0.139623,0.281711
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.5,0.6,1877,0.562665,0.35269,0.209975
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.6,0.7,1994,0.633212,0.12989,0.503322
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.7,0.8,10005,0.73577,0.911544,0.175774
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.8,0.9,71,0.824556,0.619718,0.204838
+transfers count as ended,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.9,1,127,0.96492,0.133858,0.831061
+transfers count as ended,Test 8,2024-09-30,24,pi,benchmark,0.5,0.6,14339,0.513893,0.820978,0.307085
+transfers count as ended,Test 8,2024-09-30,24,pi,stage,0.5,0.6,14339,0.5987,0.820978,0.222278
+transfers count as ended,Test 8,2024-09-30,24,pi,engine,0,0.1,208,0.0921365,0.0432692,0.0488673
+transfers count as ended,Test 8,2024-09-30,24,pi,engine,0.5,0.6,1340,0.52203,0.429104,0.0929256
+transfers count as ended,Test 8,2024-09-30,24,pi,engine,0.6,0.7,8,0.6605,0.625,0.0355
+transfers count as ended,Test 8,2024-09-30,24,pi,engine,0.7,0.8,1419,0.772681,0.821705,0.0490248
+transfers count as ended,Test 8,2024-09-30,24,pi,engine,0.8,0.9,6726,0.854878,0.85727,0.00239208
+transfers count as ended,Test 8,2024-09-30,24,pi,engine,0.9,1,4638,0.936271,0.916559,0.019712
+transfers count as ended,Test 8,2024-09-30,24,pi,type_average,0.8,0.9,14339,0.879883,0.820978,0.0589049
+transfers count as ended,Test 8,2024-09-30,24,pi,engine_answered_only,0,0.1,208,0.0921365,0.0432692,0.0488673
+transfers count as ended,Test 8,2024-09-30,24,pi,engine_answered_only,0.5,0.6,495,0.535921,0.0363636,0.499557
+transfers count as ended,Test 8,2024-09-30,24,pi,engine_answered_only,0.6,0.7,8,0.6605,0.625,0.0355
+transfers count as ended,Test 8,2024-09-30,24,pi,engine_answered_only,0.7,0.8,1419,0.772681,0.821705,0.0490248
+transfers count as ended,Test 8,2024-09-30,24,pi,engine_answered_only,0.8,0.9,6726,0.854878,0.85727,0.00239208
+transfers count as ended,Test 8,2024-09-30,24,pi,engine_answered_only,0.9,1,4638,0.936271,0.916559,0.019712
+transfers count as ended,Test 8,2024-09-30,24,class_action,benchmark,0.5,0.6,5065,0.513893,0.777295,0.263402
+transfers count as ended,Test 8,2024-09-30,24,class_action,stage,0.1,0.2,5065,0.1279,0.777295,0.649395
+transfers count as ended,Test 8,2024-09-30,24,class_action,engine,0.3,0.4,11,0.391673,0.545455,0.153782
+transfers count as ended,Test 8,2024-09-30,24,class_action,engine,0.4,0.5,134,0.458154,0.589552,0.131399
+transfers count as ended,Test 8,2024-09-30,24,class_action,engine,0.5,0.6,340,0.539898,0.664706,0.124808
+transfers count as ended,Test 8,2024-09-30,24,class_action,engine,0.6,0.7,846,0.658294,0.698582,0.0402874
+transfers count as ended,Test 8,2024-09-30,24,class_action,engine,0.7,0.8,2127,0.747317,0.746591,0.000725153
+transfers count as ended,Test 8,2024-09-30,24,class_action,engine,0.8,0.9,608,0.837508,0.796053,0.0414554
+transfers count as ended,Test 8,2024-09-30,24,class_action,engine,0.9,1,999,0.96924,0.963964,0.00527598
+transfers count as ended,Test 8,2024-09-30,24,class_action,type_average,0.7,0.8,5065,0.782043,0.777295,0.00474792
+transfers count as ended,Test 8,2024-09-30,24,class_action,engine_answered_only,0.3,0.4,11,0.391673,0.545455,0.153782
+transfers count as ended,Test 8,2024-09-30,24,class_action,engine_answered_only,0.4,0.5,134,0.458154,0.589552,0.131399
+transfers count as ended,Test 8,2024-09-30,24,class_action,engine_answered_only,0.5,0.6,230,0.552336,0.617391,0.0650557
+transfers count as ended,Test 8,2024-09-30,24,class_action,engine_answered_only,0.6,0.7,846,0.658294,0.698582,0.0402874
+transfers count as ended,Test 8,2024-09-30,24,class_action,engine_answered_only,0.7,0.8,2127,0.747317,0.746591,0.000725153
+transfers count as ended,Test 8,2024-09-30,24,class_action,engine_answered_only,0.8,0.9,608,0.837508,0.796053,0.0414554
+transfers count as ended,Test 8,2024-09-30,24,class_action,engine_answered_only,0.9,1,999,0.96924,0.963964,0.00527598
+without the largest MDL,Test 8,2024-09-30,24,all,benchmark,0.5,0.6,41850,0.513893,0.400908,0.112985
+without the largest MDL,Test 8,2024-09-30,24,all,stage,0,0.1,23606,0.0568,0.0944251,0.0376251
+without the largest MDL,Test 8,2024-09-30,24,all,stage,0.1,0.2,4745,0.1279,0.762276,0.634376
+without the largest MDL,Test 8,2024-09-30,24,all,stage,0.5,0.6,13499,0.5987,0.809838,0.211138
+without the largest MDL,Test 8,2024-09-30,24,all,engine,0,0.1,13199,0.0168178,0.0484885,0.0316707
+without the largest MDL,Test 8,2024-09-30,24,all,engine,0.1,0.2,1294,0.161346,0.326893,0.165547
+without the largest MDL,Test 8,2024-09-30,24,all,engine,0.2,0.3,62,0.246195,0.790323,0.544127
+without the largest MDL,Test 8,2024-09-30,24,all,engine,0.3,0.4,62,0.376389,0.645161,0.268773
+without the largest MDL,Test 8,2024-09-30,24,all,engine,0.4,0.5,381,0.431652,0.257218,0.174434
+without the largest MDL,Test 8,2024-09-30,24,all,engine,0.5,0.6,7380,0.525103,0.185637,0.339466
+without the largest MDL,Test 8,2024-09-30,24,all,engine,0.6,0.7,2739,0.640208,0.272362,0.367846
+without the largest MDL,Test 8,2024-09-30,24,all,engine,0.7,0.8,4189,0.750813,0.599666,0.151147
+without the largest MDL,Test 8,2024-09-30,24,all,engine,0.8,0.9,6996,0.853343,0.841195,0.0121482
+without the largest MDL,Test 8,2024-09-30,24,all,engine,0.9,1,5548,0.942703,0.903929,0.038774
+without the largest MDL,Test 8,2024-09-30,24,all,type_average,0.4,0.5,23606,0.405596,0.0944251,0.31117
+without the largest MDL,Test 8,2024-09-30,24,all,type_average,0.7,0.8,4745,0.782043,0.762276,0.019767
+without the largest MDL,Test 8,2024-09-30,24,all,type_average,0.8,0.9,13499,0.879883,0.809838,0.0700449
+without the largest MDL,Test 8,2024-09-30,24,all,engine_answered_only,0,0.1,13199,0.0168178,0.0484885,0.0316707
+without the largest MDL,Test 8,2024-09-30,24,all,engine_answered_only,0.1,0.2,1294,0.161346,0.326893,0.165547
+without the largest MDL,Test 8,2024-09-30,24,all,engine_answered_only,0.2,0.3,62,0.246195,0.790323,0.544127
+without the largest MDL,Test 8,2024-09-30,24,all,engine_answered_only,0.3,0.4,62,0.376389,0.645161,0.268773
+without the largest MDL,Test 8,2024-09-30,24,all,engine_answered_only,0.4,0.5,381,0.431652,0.257218,0.174434
+without the largest MDL,Test 8,2024-09-30,24,all,engine_answered_only,0.5,0.6,2098,0.553326,0.151573,0.401753
+without the largest MDL,Test 8,2024-09-30,24,all,engine_answered_only,0.6,0.7,2739,0.640208,0.272362,0.367846
+without the largest MDL,Test 8,2024-09-30,24,all,engine_answered_only,0.7,0.8,4189,0.750813,0.599666,0.151147
+without the largest MDL,Test 8,2024-09-30,24,all,engine_answered_only,0.8,0.9,6996,0.853343,0.841195,0.0121482
+without the largest MDL,Test 8,2024-09-30,24,all,engine_answered_only,0.9,1,5548,0.942703,0.903929,0.038774
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,benchmark,0.5,0.6,23606,0.513893,0.0944251,0.419468
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,stage,0,0.1,23606,0.0568,0.0944251,0.0376251
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine,0,0.1,12992,0.0156177,0.0486453,0.0330277
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine,0.1,0.2,1294,0.161346,0.326893,0.165547
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine,0.2,0.3,62,0.246195,0.790323,0.544127
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine,0.3,0.4,51,0.373092,0.666667,0.293575
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine,0.4,0.5,252,0.418246,0.0952381,0.323008
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine,0.5,0.6,5735,0.525125,0.105318,0.419807
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine,0.6,0.7,1978,0.633258,0.122851,0.510406
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine,0.7,0.8,1044,0.737391,0.152299,0.585093
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine,0.8,0.9,71,0.824556,0.619718,0.204838
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine,0.9,1,127,0.96492,0.133858,0.831061
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,type_average,0.4,0.5,23606,0.405596,0.0944251,0.31117
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0,0.1,12992,0.0156177,0.0486453,0.0330277
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.1,0.2,1294,0.161346,0.326893,0.165547
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.2,0.3,62,0.246195,0.790323,0.544127
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.3,0.4,51,0.373092,0.666667,0.293575
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.4,0.5,252,0.418246,0.0952381,0.323008
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.5,0.6,1396,0.560038,0.129656,0.430382
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.6,0.7,1978,0.633258,0.122851,0.510406
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.7,0.8,1044,0.737391,0.152299,0.585093
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.8,0.9,71,0.824556,0.619718,0.204838
+without the largest MDL,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.9,1,127,0.96492,0.133858,0.831061
+without the largest MDL,Test 8,2024-09-30,24,pi,benchmark,0.5,0.6,13499,0.513893,0.809838,0.295945
+without the largest MDL,Test 8,2024-09-30,24,pi,stage,0.5,0.6,13499,0.5987,0.809838,0.211138
+without the largest MDL,Test 8,2024-09-30,24,pi,engine,0,0.1,207,0.0921449,0.0386473,0.0534976
+without the largest MDL,Test 8,2024-09-30,24,pi,engine,0.5,0.6,1331,0.522085,0.425244,0.0968409
+without the largest MDL,Test 8,2024-09-30,24,pi,engine,0.6,0.7,7,0.667029,0.571429,0.0956
+without the largest MDL,Test 8,2024-09-30,24,pi,engine,0.7,0.8,1144,0.768828,0.778846,0.0100181
+without the largest MDL,Test 8,2024-09-30,24,pi,engine,0.8,0.9,6377,0.854919,0.849459,0.00546006
+without the largest MDL,Test 8,2024-09-30,24,pi,engine,0.9,1,4433,0.936156,0.9127,0.0234562
+without the largest MDL,Test 8,2024-09-30,24,pi,type_average,0.8,0.9,13499,0.879883,0.809838,0.0700449
+without the largest MDL,Test 8,2024-09-30,24,pi,engine_answered_only,0,0.1,207,0.0921449,0.0386473,0.0534976
+without the largest MDL,Test 8,2024-09-30,24,pi,engine_answered_only,0.5,0.6,495,0.535921,0.0363636,0.499557
+without the largest MDL,Test 8,2024-09-30,24,pi,engine_answered_only,0.6,0.7,7,0.667029,0.571429,0.0956
+without the largest MDL,Test 8,2024-09-30,24,pi,engine_answered_only,0.7,0.8,1144,0.768828,0.778846,0.0100181
+without the largest MDL,Test 8,2024-09-30,24,pi,engine_answered_only,0.8,0.9,6377,0.854919,0.849459,0.00546006
+without the largest MDL,Test 8,2024-09-30,24,pi,engine_answered_only,0.9,1,4433,0.936156,0.9127,0.0234562
+without the largest MDL,Test 8,2024-09-30,24,class_action,benchmark,0.5,0.6,4745,0.513893,0.762276,0.248383
+without the largest MDL,Test 8,2024-09-30,24,class_action,stage,0.1,0.2,4745,0.1279,0.762276,0.634376
+without the largest MDL,Test 8,2024-09-30,24,class_action,engine,0.3,0.4,11,0.391673,0.545455,0.153782
+without the largest MDL,Test 8,2024-09-30,24,class_action,engine,0.4,0.5,129,0.457842,0.573643,0.115802
+without the largest MDL,Test 8,2024-09-30,24,class_action,engine,0.5,0.6,314,0.537481,0.636943,0.0994614
+without the largest MDL,Test 8,2024-09-30,24,class_action,engine,0.6,0.7,754,0.658193,0.661804,0.00361074
+without the largest MDL,Test 8,2024-09-30,24,class_action,engine,0.7,0.8,2001,0.747517,0.730635,0.0168819
+without the largest MDL,Test 8,2024-09-30,24,class_action,engine,0.8,0.9,548,0.838735,0.773723,0.0650122
+without the largest MDL,Test 8,2024-09-30,24,class_action,engine,0.9,1,988,0.969223,0.963563,0.00565992
+without the largest MDL,Test 8,2024-09-30,24,class_action,type_average,0.7,0.8,4745,0.782043,0.762276,0.019767
+without the largest MDL,Test 8,2024-09-30,24,class_action,engine_answered_only,0.3,0.4,11,0.391673,0.545455,0.153782
+without the largest MDL,Test 8,2024-09-30,24,class_action,engine_answered_only,0.4,0.5,129,0.457842,0.573643,0.115802
+without the largest MDL,Test 8,2024-09-30,24,class_action,engine_answered_only,0.5,0.6,207,0.549674,0.574879,0.0252048
+without the largest MDL,Test 8,2024-09-30,24,class_action,engine_answered_only,0.6,0.7,754,0.658193,0.661804,0.00361074
+without the largest MDL,Test 8,2024-09-30,24,class_action,engine_answered_only,0.7,0.8,2001,0.747517,0.730635,0.0168819
+without the largest MDL,Test 8,2024-09-30,24,class_action,engine_answered_only,0.8,0.9,548,0.838735,0.773723,0.0650122
+without the largest MDL,Test 8,2024-09-30,24,class_action,engine_answered_only,0.9,1,988,0.969223,0.963563,0.00565992
+without paper closures,Test 8,2024-09-30,24,all,benchmark,0.5,0.6,50820,0.511606,0.506651,0.00495473
+without paper closures,Test 8,2024-09-30,24,all,stage,0,0.1,32909,0.0568,0.350421,0.293621
+without paper closures,Test 8,2024-09-30,24,all,stage,0.1,0.2,4569,0.1279,0.753119,0.625219
+without paper closures,Test 8,2024-09-30,24,all,stage,0.5,0.6,13342,0.5987,0.8076,0.2089
+without paper closures,Test 8,2024-09-30,24,all,engine,0,0.1,13360,0.0169246,0.0517964,0.0348718
+without paper closures,Test 8,2024-09-30,24,all,engine,0.1,0.2,1093,0.164292,0.302836,0.138544
+without paper closures,Test 8,2024-09-30,24,all,engine,0.2,0.3,69,0.25061,0.811594,0.560984
+without paper closures,Test 8,2024-09-30,24,all,engine,0.3,0.4,59,0.32272,0.525424,0.202703
+without paper closures,Test 8,2024-09-30,24,all,engine,0.4,0.5,411,0.431628,0.287105,0.144523
+without paper closures,Test 8,2024-09-30,24,all,engine,0.5,0.6,7817,0.527034,0.227709,0.299326
+without paper closures,Test 8,2024-09-30,24,all,engine,0.6,0.7,2854,0.639907,0.286966,0.352941
+without paper closures,Test 8,2024-09-30,24,all,engine,0.7,0.8,13035,0.740127,0.873725,0.133598
+without paper closures,Test 8,2024-09-30,24,all,engine,0.8,0.9,6872,0.850676,0.843568,0.00710827
+without paper closures,Test 8,2024-09-30,24,all,engine,0.9,1,5250,0.941069,0.901905,0.0391646
+without paper closures,Test 8,2024-09-30,24,all,type_average,0.4,0.5,32909,0.405473,0.350421,0.055052
+without paper closures,Test 8,2024-09-30,24,all,type_average,0.7,0.8,4569,0.775975,0.753119,0.0228566
+without paper closures,Test 8,2024-09-30,24,all,type_average,0.8,0.9,13342,0.87806,0.8076,0.0704601
+without paper closures,Test 8,2024-09-30,24,all,engine_answered_only,0,0.1,13360,0.0169246,0.0517964,0.0348718
+without paper closures,Test 8,2024-09-30,24,all,engine_answered_only,0.1,0.2,1093,0.164292,0.302836,0.138544
+without paper closures,Test 8,2024-09-30,24,all,engine_answered_only,0.2,0.3,69,0.25061,0.811594,0.560984
+without paper closures,Test 8,2024-09-30,24,all,engine_answered_only,0.3,0.4,59,0.32272,0.525424,0.202703
+without paper closures,Test 8,2024-09-30,24,all,engine_answered_only,0.4,0.5,411,0.431628,0.287105,0.144523
+without paper closures,Test 8,2024-09-30,24,all,engine_answered_only,0.5,0.6,2658,0.55698,0.320166,0.236815
+without paper closures,Test 8,2024-09-30,24,all,engine_answered_only,0.6,0.7,2854,0.639907,0.286966,0.352941
+without paper closures,Test 8,2024-09-30,24,all,engine_answered_only,0.7,0.8,13035,0.740127,0.873725,0.133598
+without paper closures,Test 8,2024-09-30,24,all,engine_answered_only,0.8,0.9,6872,0.850676,0.843568,0.00710827
+without paper closures,Test 8,2024-09-30,24,all,engine_answered_only,0.9,1,5250,0.941069,0.901905,0.0391646
+without paper closures,Test 8,2024-09-30,24,mass_tort,benchmark,0.5,0.6,32909,0.511606,0.350421,0.161185
+without paper closures,Test 8,2024-09-30,24,mass_tort,stage,0,0.1,32909,0.0568,0.350421,0.293621
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine,0,0.1,13153,0.0157644,0.0520033,0.036239
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine,0.1,0.2,1093,0.164292,0.302836,0.138544
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine,0.2,0.3,69,0.25061,0.811594,0.560984
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine,0.3,0.4,37,0.3168,0.540541,0.223741
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine,0.4,0.5,262,0.420175,0.129771,0.290404
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine,0.5,0.6,6101,0.527281,0.15899,0.368291
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine,0.6,0.7,1992,0.633183,0.129016,0.504167
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine,0.7,0.8,10004,0.735771,0.911535,0.175764
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine,0.8,0.9,71,0.824556,0.619718,0.204838
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine,0.9,1,127,0.96492,0.133858,0.831061
+without paper closures,Test 8,2024-09-30,24,mass_tort,type_average,0.4,0.5,32909,0.405473,0.350421,0.055052
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0,0.1,13153,0.0157644,0.0520033,0.036239
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.1,0.2,1093,0.164292,0.302836,0.138544
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.2,0.3,69,0.25061,0.811594,0.560984
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.3,0.4,37,0.3168,0.540541,0.223741
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.4,0.5,262,0.420175,0.129771,0.290404
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.5,0.6,1876,0.562586,0.352345,0.21024
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.6,0.7,1992,0.633183,0.129016,0.504167
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.7,0.8,10004,0.735771,0.911535,0.175764
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.8,0.9,71,0.824556,0.619718,0.204838
+without paper closures,Test 8,2024-09-30,24,mass_tort,engine_answered_only,0.9,1,127,0.96492,0.133858,0.831061
+without paper closures,Test 8,2024-09-30,24,pi,benchmark,0.5,0.6,13342,0.511606,0.8076,0.295994
+without paper closures,Test 8,2024-09-30,24,pi,stage,0.5,0.6,13342,0.5987,0.8076,0.2089
+without paper closures,Test 8,2024-09-30,24,pi,engine,0,0.1,207,0.0906454,0.0386473,0.0519981
+without paper closures,Test 8,2024-09-30,24,pi,engine,0.5,0.6,1323,0.520486,0.421769,0.0987171
+without paper closures,Test 8,2024-09-30,24,pi,engine,0.6,0.7,7,0.664771,0.571429,0.0933429
+without paper closures,Test 8,2024-09-30,24,pi,engine,0.7,0.8,1237,0.768731,0.780922,0.0121905
+without paper closures,Test 8,2024-09-30,24,pi,engine,0.8,0.9,6426,0.85194,0.850607,0.00133354
+without paper closures,Test 8,2024-09-30,24,pi,engine,0.9,1,4142,0.933697,0.910913,0.0227848
+without paper closures,Test 8,2024-09-30,24,pi,type_average,0.8,0.9,13342,0.87806,0.8076,0.0704601
+without paper closures,Test 8,2024-09-30,24,pi,engine_answered_only,0,0.1,207,0.0906454,0.0386473,0.0519981
+without paper closures,Test 8,2024-09-30,24,pi,engine_answered_only,0.5,0.6,495,0.53534,0.0363636,0.498976
+without paper closures,Test 8,2024-09-30,24,pi,engine_answered_only,0.6,0.7,7,0.664771,0.571429,0.0933429
+without paper closures,Test 8,2024-09-30,24,pi,engine_answered_only,0.7,0.8,1237,0.768731,0.780922,0.0121905
+without paper closures,Test 8,2024-09-30,24,pi,engine_answered_only,0.8,0.9,6426,0.85194,0.850607,0.00133354
+without paper closures,Test 8,2024-09-30,24,pi,engine_answered_only,0.9,1,4142,0.933697,0.910913,0.0227848
+without paper closures,Test 8,2024-09-30,24,class_action,benchmark,0.5,0.6,4569,0.511606,0.753119,0.241513
+without paper closures,Test 8,2024-09-30,24,class_action,stage,0.1,0.2,4569,0.1279,0.753119,0.625219
+without paper closures,Test 8,2024-09-30,24,class_action,engine,0.3,0.4,22,0.332677,0.5,0.167323
+without paper closures,Test 8,2024-09-30,24,class_action,engine,0.4,0.5,149,0.451766,0.563758,0.111992
+without paper closures,Test 8,2024-09-30,24,class_action,engine,0.5,0.6,393,0.545243,0.641221,0.0959781
+without paper closures,Test 8,2024-09-30,24,class_action,engine,0.6,0.7,855,0.655369,0.652632,0.00273696
+without paper closures,Test 8,2024-09-30,24,class_action,engine,0.7,0.8,1794,0.744691,0.726867,0.0178234
+without paper closures,Test 8,2024-09-30,24,class_action,engine,0.8,0.9,375,0.833961,0.765333,0.0686272
+without paper closures,Test 8,2024-09-30,24,class_action,engine,0.9,1,981,0.969108,0.963303,0.0058051
+without paper closures,Test 8,2024-09-30,24,class_action,type_average,0.7,0.8,4569,0.775975,0.753119,0.0228566
+without paper closures,Test 8,2024-09-30,24,class_action,engine_answered_only,0.3,0.4,22,0.332677,0.5,0.167323
+without paper closures,Test 8,2024-09-30,24,class_action,engine_answered_only,0.4,0.5,149,0.451766,0.563758,0.111992
+without paper closures,Test 8,2024-09-30,24,class_action,engine_answered_only,0.5,0.6,287,0.557667,0.599303,0.0416362
+without paper closures,Test 8,2024-09-30,24,class_action,engine_answered_only,0.6,0.7,855,0.655369,0.652632,0.00273696
+without paper closures,Test 8,2024-09-30,24,class_action,engine_answered_only,0.7,0.8,1794,0.744691,0.726867,0.0178234
+without paper closures,Test 8,2024-09-30,24,class_action,engine_answered_only,0.8,0.9,375,0.833961,0.765333,0.0686272
+without paper closures,Test 8,2024-09-30,24,class_action,engine_answered_only,0.9,1,981,0.969108,0.963303,0.0058051
+headline,Test 9,2024-09-30,24,all,benchmark,0.6,0.7,26242,0.684031,0.779209,0.0951774
+headline,Test 9,2024-09-30,24,all,stage,0.4,0.5,3617,0.45,0.555156,0.105156
+headline,Test 9,2024-09-30,24,all,stage,0.5,0.6,11693,0.55,0.91465,0.36465
+headline,Test 9,2024-09-30,24,all,stage,0.6,0.7,10932,0.65,0.708471,0.0584705
+headline,Test 9,2024-09-30,24,all,engine,0,0.1,335,0.0154716,0.113433,0.0979612
+headline,Test 9,2024-09-30,24,all,engine,0.1,0.2,170,0.164334,0.347059,0.182725
+headline,Test 9,2024-09-30,24,all,engine,0.2,0.3,567,0.255099,0.345679,0.0905799
+headline,Test 9,2024-09-30,24,all,engine,0.3,0.4,601,0.358822,0.414309,0.055487
+headline,Test 9,2024-09-30,24,all,engine,0.4,0.5,1578,0.44515,0.517744,0.0725935
+headline,Test 9,2024-09-30,24,all,engine,0.5,0.6,2130,0.549595,0.525352,0.0242432
+headline,Test 9,2024-09-30,24,all,engine,0.6,0.7,3150,0.660119,0.664762,0.00464323
+headline,Test 9,2024-09-30,24,all,engine,0.7,0.8,12310,0.777714,0.898781,0.121067
+headline,Test 9,2024-09-30,24,all,engine,0.8,0.9,4635,0.821064,0.900755,0.0796912
+headline,Test 9,2024-09-30,24,all,engine,0.9,1,766,0.950421,0.831593,0.118828
+headline,Test 9,2024-09-30,24,all,type_average,0.5,0.6,3617,0.581129,0.555156,0.0259728
+headline,Test 9,2024-09-30,24,all,type_average,0.6,0.7,11693,0.687405,0.91465,0.227245
+headline,Test 9,2024-09-30,24,all,type_average,0.7,0.8,10932,0.716444,0.708471,0.00797381
+headline,Test 9,2024-09-30,24,all,engine_answered_only,0,0.1,335,0.0154716,0.113433,0.0979612
+headline,Test 9,2024-09-30,24,all,engine_answered_only,0.1,0.2,170,0.164334,0.347059,0.182725
+headline,Test 9,2024-09-30,24,all,engine_answered_only,0.2,0.3,567,0.255099,0.345679,0.0905799
+headline,Test 9,2024-09-30,24,all,engine_answered_only,0.3,0.4,601,0.358822,0.414309,0.055487
+headline,Test 9,2024-09-30,24,all,engine_answered_only,0.4,0.5,1578,0.44515,0.517744,0.0725935
+headline,Test 9,2024-09-30,24,all,engine_answered_only,0.5,0.6,2130,0.549595,0.525352,0.0242432
+headline,Test 9,2024-09-30,24,all,engine_answered_only,0.6,0.7,3095,0.659694,0.670113,0.0104194
+headline,Test 9,2024-09-30,24,all,engine_answered_only,0.7,0.8,12310,0.777714,0.898781,0.121067
+headline,Test 9,2024-09-30,24,all,engine_answered_only,0.8,0.9,4635,0.821064,0.900755,0.0796912
+headline,Test 9,2024-09-30,24,all,engine_answered_only,0.9,1,766,0.950421,0.831593,0.118828
+headline,Test 9,2024-09-30,24,mass_tort,benchmark,0.6,0.7,11693,0.684031,0.91465,0.230618
+headline,Test 9,2024-09-30,24,mass_tort,stage,0.5,0.6,11693,0.55,0.91465,0.36465
+headline,Test 9,2024-09-30,24,mass_tort,engine,0,0.1,335,0.0154716,0.113433,0.0979612
+headline,Test 9,2024-09-30,24,mass_tort,engine,0.1,0.2,117,0.159997,0.410256,0.25026
+headline,Test 9,2024-09-30,24,mass_tort,engine,0.2,0.3,82,0.255994,0.45122,0.195226
+headline,Test 9,2024-09-30,24,mass_tort,engine,0.3,0.4,48,0.335448,0.625,0.289552
+headline,Test 9,2024-09-30,24,mass_tort,engine,0.4,0.5,278,0.422474,0.780576,0.358101
+headline,Test 9,2024-09-30,24,mass_tort,engine,0.5,0.6,320,0.527134,0.415625,0.111509
+headline,Test 9,2024-09-30,24,mass_tort,engine,0.6,0.7,477,0.682799,0.813417,0.130618
+headline,Test 9,2024-09-30,24,mass_tort,engine,0.7,0.8,7425,0.796034,0.990572,0.194539
+headline,Test 9,2024-09-30,24,mass_tort,engine,0.8,0.9,2110,0.807088,0.976303,0.169215
+headline,Test 9,2024-09-30,24,mass_tort,engine,0.9,1,501,0.962124,0.776447,0.185677
+headline,Test 9,2024-09-30,24,mass_tort,type_average,0.6,0.7,11693,0.687405,0.91465,0.227245
+headline,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0,0.1,335,0.0154716,0.113433,0.0979612
+headline,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.1,0.2,117,0.159997,0.410256,0.25026
+headline,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.2,0.3,82,0.255994,0.45122,0.195226
+headline,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.3,0.4,48,0.335448,0.625,0.289552
+headline,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.4,0.5,278,0.422474,0.780576,0.358101
+headline,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.5,0.6,320,0.527134,0.415625,0.111509
+headline,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.6,0.7,422,0.682638,0.872038,0.1894
+headline,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.7,0.8,7425,0.796034,0.990572,0.194539
+headline,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.8,0.9,2110,0.807088,0.976303,0.169215
+headline,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.9,1,501,0.962124,0.776447,0.185677
+headline,Test 9,2024-09-30,24,pi,benchmark,0.6,0.7,10932,0.684031,0.708471,0.0244391
+headline,Test 9,2024-09-30,24,pi,stage,0.6,0.7,10932,0.65,0.708471,0.0584705
+headline,Test 9,2024-09-30,24,pi,engine,0.1,0.2,6,0.1952,0,0.1952
+headline,Test 9,2024-09-30,24,pi,engine,0.2,0.3,114,0.247696,0.298246,0.0505491
+headline,Test 9,2024-09-30,24,pi,engine,0.3,0.4,287,0.367764,0.383275,0.0155115
+headline,Test 9,2024-09-30,24,pi,engine,0.4,0.5,752,0.447836,0.466755,0.0189191
+headline,Test 9,2024-09-30,24,pi,engine,0.5,0.6,970,0.550136,0.557732,0.00759639
+headline,Test 9,2024-09-30,24,pi,engine,0.6,0.7,1938,0.659555,0.660991,0.00143607
+headline,Test 9,2024-09-30,24,pi,engine,0.7,0.8,4528,0.748906,0.760601,0.0116948
+headline,Test 9,2024-09-30,24,pi,engine,0.8,0.9,2083,0.830577,0.837254,0.00667729
+headline,Test 9,2024-09-30,24,pi,engine,0.9,1,254,0.929439,0.944882,0.0154433
+headline,Test 9,2024-09-30,24,pi,type_average,0.7,0.8,10932,0.716444,0.708471,0.00797381
+headline,Test 9,2024-09-30,24,pi,engine_answered_only,0.1,0.2,6,0.1952,0,0.1952
+headline,Test 9,2024-09-30,24,pi,engine_answered_only,0.2,0.3,114,0.247696,0.298246,0.0505491
+headline,Test 9,2024-09-30,24,pi,engine_answered_only,0.3,0.4,287,0.367764,0.383275,0.0155115
+headline,Test 9,2024-09-30,24,pi,engine_answered_only,0.4,0.5,752,0.447836,0.466755,0.0189191
+headline,Test 9,2024-09-30,24,pi,engine_answered_only,0.5,0.6,970,0.550136,0.557732,0.00759639
+headline,Test 9,2024-09-30,24,pi,engine_answered_only,0.6,0.7,1938,0.659555,0.660991,0.00143607
+headline,Test 9,2024-09-30,24,pi,engine_answered_only,0.7,0.8,4528,0.748906,0.760601,0.0116948
+headline,Test 9,2024-09-30,24,pi,engine_answered_only,0.8,0.9,2083,0.830577,0.837254,0.00667729
+headline,Test 9,2024-09-30,24,pi,engine_answered_only,0.9,1,254,0.929439,0.944882,0.0154433
+headline,Test 9,2024-09-30,24,class_action,benchmark,0.6,0.7,3617,0.684031,0.555156,0.128875
+headline,Test 9,2024-09-30,24,class_action,stage,0.4,0.5,3617,0.45,0.555156,0.105156
+headline,Test 9,2024-09-30,24,class_action,engine,0.1,0.2,47,0.171189,0.234043,0.0628532
+headline,Test 9,2024-09-30,24,class_action,engine,0.2,0.3,371,0.257176,0.336927,0.0797512
+headline,Test 9,2024-09-30,24,class_action,engine,0.3,0.4,266,0.353393,0.409774,0.0563812
+headline,Test 9,2024-09-30,24,class_action,engine,0.4,0.5,548,0.452969,0.45438,0.00141095
+headline,Test 9,2024-09-30,24,class_action,engine,0.5,0.6,840,0.557528,0.529762,0.0277662
+headline,Test 9,2024-09-30,24,class_action,engine,0.6,0.7,735,0.646887,0.578231,0.0686556
+headline,Test 9,2024-09-30,24,class_action,engine,0.7,0.8,357,0.76208,0.742297,0.0197829
+headline,Test 9,2024-09-30,24,class_action,engine,0.8,0.9,442,0.842949,0.839367,0.00358213
+headline,Test 9,2024-09-30,24,class_action,engine,0.9,1,11,0.901918,0.727273,0.174645
+headline,Test 9,2024-09-30,24,class_action,type_average,0.5,0.6,3617,0.581129,0.555156,0.0259728
+headline,Test 9,2024-09-30,24,class_action,engine_answered_only,0.1,0.2,47,0.171189,0.234043,0.0628532
+headline,Test 9,2024-09-30,24,class_action,engine_answered_only,0.2,0.3,371,0.257176,0.336927,0.0797512
+headline,Test 9,2024-09-30,24,class_action,engine_answered_only,0.3,0.4,266,0.353393,0.409774,0.0563812
+headline,Test 9,2024-09-30,24,class_action,engine_answered_only,0.4,0.5,548,0.452969,0.45438,0.00141095
+headline,Test 9,2024-09-30,24,class_action,engine_answered_only,0.5,0.6,840,0.557528,0.529762,0.0277662
+headline,Test 9,2024-09-30,24,class_action,engine_answered_only,0.6,0.7,735,0.646887,0.578231,0.0686556
+headline,Test 9,2024-09-30,24,class_action,engine_answered_only,0.7,0.8,357,0.76208,0.742297,0.0197829
+headline,Test 9,2024-09-30,24,class_action,engine_answered_only,0.8,0.9,442,0.842949,0.839367,0.00358213
+headline,Test 9,2024-09-30,24,class_action,engine_answered_only,0.9,1,11,0.901918,0.727273,0.174645
+without the largest MDL,Test 9,2024-09-30,24,all,benchmark,0.6,0.7,16778,0.684031,0.655442,0.0285898
+without the largest MDL,Test 9,2024-09-30,24,all,stage,0.4,0.5,3617,0.45,0.555156,0.105156
+without the largest MDL,Test 9,2024-09-30,24,all,stage,0.5,0.6,2229,0.55,0.558098,0.0080978
+without the largest MDL,Test 9,2024-09-30,24,all,stage,0.6,0.7,10932,0.65,0.708471,0.0584705
+without the largest MDL,Test 9,2024-09-30,24,all,engine,0,0.1,335,0.0154716,0.113433,0.0979612
+without the largest MDL,Test 9,2024-09-30,24,all,engine,0.1,0.2,170,0.164334,0.347059,0.182725
+without the largest MDL,Test 9,2024-09-30,24,all,engine,0.2,0.3,567,0.255099,0.345679,0.0905799
+without the largest MDL,Test 9,2024-09-30,24,all,engine,0.3,0.4,601,0.358822,0.414309,0.055487
+without the largest MDL,Test 9,2024-09-30,24,all,engine,0.4,0.5,1578,0.44515,0.517744,0.0725935
+without the largest MDL,Test 9,2024-09-30,24,all,engine,0.5,0.6,2128,0.549619,0.525846,0.023773
+without the largest MDL,Test 9,2024-09-30,24,all,engine,0.6,0.7,2799,0.656662,0.626652,0.0300092
+without the largest MDL,Test 9,2024-09-30,24,all,engine,0.7,0.8,5093,0.748651,0.75535,0.00669941
+without the largest MDL,Test 9,2024-09-30,24,all,engine,0.8,0.9,2741,0.833494,0.832178,0.00131554
+without the largest MDL,Test 9,2024-09-30,24,all,engine,0.9,1,766,0.950421,0.831593,0.118828
+without the largest MDL,Test 9,2024-09-30,24,all,type_average,0.5,0.6,3617,0.581129,0.555156,0.0259728
+without the largest MDL,Test 9,2024-09-30,24,all,type_average,0.6,0.7,2229,0.687405,0.558098,0.129307
+without the largest MDL,Test 9,2024-09-30,24,all,type_average,0.7,0.8,10932,0.716444,0.708471,0.00797381
+without the largest MDL,Test 9,2024-09-30,24,all,engine_answered_only,0,0.1,335,0.0154716,0.113433,0.0979612
+without the largest MDL,Test 9,2024-09-30,24,all,engine_answered_only,0.1,0.2,170,0.164334,0.347059,0.182725
+without the largest MDL,Test 9,2024-09-30,24,all,engine_answered_only,0.2,0.3,567,0.255099,0.345679,0.0905799
+without the largest MDL,Test 9,2024-09-30,24,all,engine_answered_only,0.3,0.4,601,0.358822,0.414309,0.055487
+without the largest MDL,Test 9,2024-09-30,24,all,engine_answered_only,0.4,0.5,1578,0.44515,0.517744,0.0725935
+without the largest MDL,Test 9,2024-09-30,24,all,engine_answered_only,0.5,0.6,2128,0.549619,0.525846,0.023773
+without the largest MDL,Test 9,2024-09-30,24,all,engine_answered_only,0.6,0.7,2744,0.656113,0.631924,0.0241888
+without the largest MDL,Test 9,2024-09-30,24,all,engine_answered_only,0.7,0.8,5093,0.748651,0.75535,0.00669941
+without the largest MDL,Test 9,2024-09-30,24,all,engine_answered_only,0.8,0.9,2741,0.833494,0.832178,0.00131554
+without the largest MDL,Test 9,2024-09-30,24,all,engine_answered_only,0.9,1,766,0.950421,0.831593,0.118828
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,benchmark,0.6,0.7,2229,0.684031,0.558098,0.125934
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,stage,0.5,0.6,2229,0.55,0.558098,0.0080978
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine,0,0.1,335,0.0154716,0.113433,0.0979612
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine,0.1,0.2,117,0.159997,0.410256,0.25026
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine,0.2,0.3,82,0.255994,0.45122,0.195226
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine,0.3,0.4,48,0.335448,0.625,0.289552
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine,0.4,0.5,278,0.422474,0.780576,0.358101
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine,0.5,0.6,318,0.52715,0.418239,0.108911
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine,0.6,0.7,126,0.669183,0.380952,0.28823
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine,0.7,0.8,208,0.720054,0.663462,0.0565928
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine,0.8,0.9,216,0.842275,0.768519,0.0737565
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine,0.9,1,501,0.962124,0.776447,0.185677
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,type_average,0.6,0.7,2229,0.687405,0.558098,0.129307
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0,0.1,335,0.0154716,0.113433,0.0979612
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.1,0.2,117,0.159997,0.410256,0.25026
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.2,0.3,82,0.255994,0.45122,0.195226
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.3,0.4,48,0.335448,0.625,0.289552
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.4,0.5,278,0.422474,0.780576,0.358101
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.5,0.6,318,0.52715,0.418239,0.108911
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.6,0.7,71,0.65768,0.394366,0.263314
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.7,0.8,208,0.720054,0.663462,0.0565928
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.8,0.9,216,0.842275,0.768519,0.0737565
+without the largest MDL,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.9,1,501,0.962124,0.776447,0.185677
+without the largest MDL,Test 9,2024-09-30,24,pi,benchmark,0.6,0.7,10932,0.684031,0.708471,0.0244391
+without the largest MDL,Test 9,2024-09-30,24,pi,stage,0.6,0.7,10932,0.65,0.708471,0.0584705
+without the largest MDL,Test 9,2024-09-30,24,pi,engine,0.1,0.2,6,0.1952,0,0.1952
+without the largest MDL,Test 9,2024-09-30,24,pi,engine,0.2,0.3,114,0.247696,0.298246,0.0505491
+without the largest MDL,Test 9,2024-09-30,24,pi,engine,0.3,0.4,287,0.367764,0.383275,0.0155115
+without the largest MDL,Test 9,2024-09-30,24,pi,engine,0.4,0.5,752,0.447836,0.466755,0.0189191
+without the largest MDL,Test 9,2024-09-30,24,pi,engine,0.5,0.6,970,0.550136,0.557732,0.00759639
+without the largest MDL,Test 9,2024-09-30,24,pi,engine,0.6,0.7,1938,0.659555,0.660991,0.00143607
+without the largest MDL,Test 9,2024-09-30,24,pi,engine,0.7,0.8,4528,0.748906,0.760601,0.0116948
+without the largest MDL,Test 9,2024-09-30,24,pi,engine,0.8,0.9,2083,0.830577,0.837254,0.00667729
+without the largest MDL,Test 9,2024-09-30,24,pi,engine,0.9,1,254,0.929439,0.944882,0.0154433
+without the largest MDL,Test 9,2024-09-30,24,pi,type_average,0.7,0.8,10932,0.716444,0.708471,0.00797381
+without the largest MDL,Test 9,2024-09-30,24,pi,engine_answered_only,0.1,0.2,6,0.1952,0,0.1952
+without the largest MDL,Test 9,2024-09-30,24,pi,engine_answered_only,0.2,0.3,114,0.247696,0.298246,0.0505491
+without the largest MDL,Test 9,2024-09-30,24,pi,engine_answered_only,0.3,0.4,287,0.367764,0.383275,0.0155115
+without the largest MDL,Test 9,2024-09-30,24,pi,engine_answered_only,0.4,0.5,752,0.447836,0.466755,0.0189191
+without the largest MDL,Test 9,2024-09-30,24,pi,engine_answered_only,0.5,0.6,970,0.550136,0.557732,0.00759639
+without the largest MDL,Test 9,2024-09-30,24,pi,engine_answered_only,0.6,0.7,1938,0.659555,0.660991,0.00143607
+without the largest MDL,Test 9,2024-09-30,24,pi,engine_answered_only,0.7,0.8,4528,0.748906,0.760601,0.0116948
+without the largest MDL,Test 9,2024-09-30,24,pi,engine_answered_only,0.8,0.9,2083,0.830577,0.837254,0.00667729
+without the largest MDL,Test 9,2024-09-30,24,pi,engine_answered_only,0.9,1,254,0.929439,0.944882,0.0154433
+without the largest MDL,Test 9,2024-09-30,24,class_action,benchmark,0.6,0.7,3617,0.684031,0.555156,0.128875
+without the largest MDL,Test 9,2024-09-30,24,class_action,stage,0.4,0.5,3617,0.45,0.555156,0.105156
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine,0.1,0.2,47,0.171189,0.234043,0.0628532
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine,0.2,0.3,371,0.257176,0.336927,0.0797512
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine,0.3,0.4,266,0.353393,0.409774,0.0563812
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine,0.4,0.5,548,0.452969,0.45438,0.00141095
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine,0.5,0.6,840,0.557528,0.529762,0.0277662
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine,0.6,0.7,735,0.646887,0.578231,0.0686556
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine,0.7,0.8,357,0.76208,0.742297,0.0197829
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine,0.8,0.9,442,0.842949,0.839367,0.00358213
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine,0.9,1,11,0.901918,0.727273,0.174645
+without the largest MDL,Test 9,2024-09-30,24,class_action,type_average,0.5,0.6,3617,0.581129,0.555156,0.0259728
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine_answered_only,0.1,0.2,47,0.171189,0.234043,0.0628532
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine_answered_only,0.2,0.3,371,0.257176,0.336927,0.0797512
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine_answered_only,0.3,0.4,266,0.353393,0.409774,0.0563812
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine_answered_only,0.4,0.5,548,0.452969,0.45438,0.00141095
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine_answered_only,0.5,0.6,840,0.557528,0.529762,0.0277662
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine_answered_only,0.6,0.7,735,0.646887,0.578231,0.0686556
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine_answered_only,0.7,0.8,357,0.76208,0.742297,0.0197829
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine_answered_only,0.8,0.9,442,0.842949,0.839367,0.00358213
+without the largest MDL,Test 9,2024-09-30,24,class_action,engine_answered_only,0.9,1,11,0.901918,0.727273,0.174645
+without paper closures,Test 9,2024-09-30,24,all,benchmark,0.6,0.7,25748,0.690322,0.794159,0.103837
+without paper closures,Test 9,2024-09-30,24,all,stage,0.4,0.5,3441,0.45,0.583551,0.133551
+without paper closures,Test 9,2024-09-30,24,all,stage,0.5,0.6,11532,0.55,0.927419,0.377419
+without paper closures,Test 9,2024-09-30,24,all,stage,0.6,0.7,10775,0.65,0.718794,0.0687935
+without paper closures,Test 9,2024-09-30,24,all,engine,0,0.1,290,0.00871034,0.0482759,0.0395655
+without paper closures,Test 9,2024-09-30,24,all,engine,0.1,0.2,71,0.159766,0.394366,0.2346
+without paper closures,Test 9,2024-09-30,24,all,engine,0.2,0.3,362,0.260133,0.337017,0.0768837
+without paper closures,Test 9,2024-09-30,24,all,engine,0.3,0.4,608,0.353513,0.455592,0.102079
+without paper closures,Test 9,2024-09-30,24,all,engine,0.4,0.5,1208,0.44945,0.480132,0.0306823
+without paper closures,Test 9,2024-09-30,24,all,engine,0.5,0.6,1901,0.549387,0.601789,0.0524018
+without paper closures,Test 9,2024-09-30,24,all,engine,0.6,0.7,2972,0.656243,0.666218,0.00997479
+without paper closures,Test 9,2024-09-30,24,all,engine,0.7,0.8,12220,0.777983,0.893208,0.115224
+without paper closures,Test 9,2024-09-30,24,all,engine,0.8,0.9,5262,0.823244,0.888635,0.0653916
+without paper closures,Test 9,2024-09-30,24,all,engine,0.9,1,854,0.949768,0.833724,0.116044
+without paper closures,Test 9,2024-09-30,24,all,type_average,0.6,0.7,14973,0.668042,0.848394,0.180352
+without paper closures,Test 9,2024-09-30,24,all,type_average,0.7,0.8,10775,0.728824,0.718794,0.0100308
+without paper closures,Test 9,2024-09-30,24,all,engine_answered_only,0,0.1,290,0.00871034,0.0482759,0.0395655
+without paper closures,Test 9,2024-09-30,24,all,engine_answered_only,0.1,0.2,71,0.159766,0.394366,0.2346
+without paper closures,Test 9,2024-09-30,24,all,engine_answered_only,0.2,0.3,362,0.260133,0.337017,0.0768837
+without paper closures,Test 9,2024-09-30,24,all,engine_answered_only,0.3,0.4,608,0.353513,0.455592,0.102079
+without paper closures,Test 9,2024-09-30,24,all,engine_answered_only,0.4,0.5,1208,0.44945,0.480132,0.0306823
+without paper closures,Test 9,2024-09-30,24,all,engine_answered_only,0.5,0.6,1901,0.549387,0.601789,0.0524018
+without paper closures,Test 9,2024-09-30,24,all,engine_answered_only,0.6,0.7,2917,0.655601,0.671923,0.0163225
+without paper closures,Test 9,2024-09-30,24,all,engine_answered_only,0.7,0.8,12220,0.777983,0.893208,0.115224
+without paper closures,Test 9,2024-09-30,24,all,engine_answered_only,0.8,0.9,5262,0.823244,0.888635,0.0653916
+without paper closures,Test 9,2024-09-30,24,all,engine_answered_only,0.9,1,854,0.949768,0.833724,0.116044
+without paper closures,Test 9,2024-09-30,24,mass_tort,benchmark,0.6,0.7,11532,0.690322,0.927419,0.237097
+without paper closures,Test 9,2024-09-30,24,mass_tort,stage,0.5,0.6,11532,0.55,0.927419,0.377419
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine,0,0.1,290,0.00871034,0.0482759,0.0395655
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine,0.1,0.2,54,0.150528,0.481481,0.330954
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine,0.2,0.3,25,0.27102,0.32,0.04898
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine,0.3,0.4,74,0.355405,0.864865,0.509459
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine,0.4,0.5,53,0.453291,0.716981,0.263691
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine,0.5,0.6,392,0.534045,0.816327,0.282281
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine,0.6,0.7,453,0.683882,0.852097,0.168215
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine,0.7,0.8,7498,0.795726,0.982662,0.186936
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine,0.8,0.9,2165,0.807829,0.955196,0.147368
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine,0.9,1,528,0.961839,0.763258,0.198581
+without paper closures,Test 9,2024-09-30,24,mass_tort,type_average,0.6,0.7,11532,0.687754,0.927419,0.239665
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0,0.1,290,0.00871034,0.0482759,0.0395655
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.1,0.2,54,0.150528,0.481481,0.330954
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.2,0.3,25,0.27102,0.32,0.04898
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.3,0.4,74,0.355405,0.864865,0.509459
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.4,0.5,53,0.453291,0.716981,0.263691
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.5,0.6,392,0.534045,0.816327,0.282281
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.6,0.7,398,0.682992,0.919598,0.236606
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.7,0.8,7498,0.795726,0.982662,0.186936
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.8,0.9,2165,0.807829,0.955196,0.147368
+without paper closures,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.9,1,528,0.961839,0.763258,0.198581
+without paper closures,Test 9,2024-09-30,24,pi,benchmark,0.6,0.7,10775,0.690322,0.718794,0.0284713
+without paper closures,Test 9,2024-09-30,24,pi,stage,0.6,0.7,10775,0.65,0.718794,0.0687935
+without paper closures,Test 9,2024-09-30,24,pi,engine,0.1,0.2,6,0.1987,0,0.1987
+without paper closures,Test 9,2024-09-30,24,pi,engine,0.2,0.3,107,0.249201,0.299065,0.0498645
+without paper closures,Test 9,2024-09-30,24,pi,engine,0.3,0.4,255,0.366424,0.380392,0.0139682
+without paper closures,Test 9,2024-09-30,24,pi,engine,0.4,0.5,704,0.446998,0.471591,0.0245928
+without paper closures,Test 9,2024-09-30,24,pi,engine,0.5,0.6,828,0.548885,0.538647,0.010238
+without paper closures,Test 9,2024-09-30,24,pi,engine,0.6,0.7,1660,0.655057,0.663855,0.00879855
+without paper closures,Test 9,2024-09-30,24,pi,engine,0.7,0.8,4269,0.74951,0.753807,0.00429677
+without paper closures,Test 9,2024-09-30,24,pi,engine,0.8,0.9,2631,0.831833,0.842645,0.0108125
+without paper closures,Test 9,2024-09-30,24,pi,engine,0.9,1,315,0.931205,0.955556,0.0243505
+without paper closures,Test 9,2024-09-30,24,pi,type_average,0.7,0.8,10775,0.728824,0.718794,0.0100308
+without paper closures,Test 9,2024-09-30,24,pi,engine_answered_only,0.1,0.2,6,0.1987,0,0.1987
+without paper closures,Test 9,2024-09-30,24,pi,engine_answered_only,0.2,0.3,107,0.249201,0.299065,0.0498645
+without paper closures,Test 9,2024-09-30,24,pi,engine_answered_only,0.3,0.4,255,0.366424,0.380392,0.0139682
+without paper closures,Test 9,2024-09-30,24,pi,engine_answered_only,0.4,0.5,704,0.446998,0.471591,0.0245928
+without paper closures,Test 9,2024-09-30,24,pi,engine_answered_only,0.5,0.6,828,0.548885,0.538647,0.010238
+without paper closures,Test 9,2024-09-30,24,pi,engine_answered_only,0.6,0.7,1660,0.655057,0.663855,0.00879855
+without paper closures,Test 9,2024-09-30,24,pi,engine_answered_only,0.7,0.8,4269,0.74951,0.753807,0.00429677
+without paper closures,Test 9,2024-09-30,24,pi,engine_answered_only,0.8,0.9,2631,0.831833,0.842645,0.0108125
+without paper closures,Test 9,2024-09-30,24,pi,engine_answered_only,0.9,1,315,0.931205,0.955556,0.0243505
+without paper closures,Test 9,2024-09-30,24,class_action,benchmark,0.6,0.7,3441,0.690322,0.583551,0.106771
+without paper closures,Test 9,2024-09-30,24,class_action,stage,0.4,0.5,3441,0.45,0.583551,0.133551
+without paper closures,Test 9,2024-09-30,24,class_action,engine,0.1,0.2,11,0.183882,0.181818,0.00206364
+without paper closures,Test 9,2024-09-30,24,class_action,engine,0.2,0.3,230,0.264035,0.356522,0.0924865
+without paper closures,Test 9,2024-09-30,24,class_action,engine,0.3,0.4,279,0.34121,0.415771,0.0745606
+without paper closures,Test 9,2024-09-30,24,class_action,engine,0.4,0.5,451,0.452826,0.465632,0.0128055
+without paper closures,Test 9,2024-09-30,24,class_action,engine,0.5,0.6,681,0.558827,0.555066,0.00376123
+without paper closures,Test 9,2024-09-30,24,class_action,engine,0.6,0.7,859,0.64396,0.572759,0.0712012
+without paper closures,Test 9,2024-09-30,24,class_action,engine,0.7,0.8,453,0.752648,0.726269,0.0263788
+without paper closures,Test 9,2024-09-30,24,class_action,engine,0.8,0.9,466,0.846369,0.839056,0.0073133
+without paper closures,Test 9,2024-09-30,24,class_action,engine,0.9,1,11,0.901918,0.727273,0.174645
+without paper closures,Test 9,2024-09-30,24,class_action,type_average,0.6,0.7,3441,0.601977,0.583551,0.0184261
+without paper closures,Test 9,2024-09-30,24,class_action,engine_answered_only,0.1,0.2,11,0.183882,0.181818,0.00206364
+without paper closures,Test 9,2024-09-30,24,class_action,engine_answered_only,0.2,0.3,230,0.264035,0.356522,0.0924865
+without paper closures,Test 9,2024-09-30,24,class_action,engine_answered_only,0.3,0.4,279,0.34121,0.415771,0.0745606
+without paper closures,Test 9,2024-09-30,24,class_action,engine_answered_only,0.4,0.5,451,0.452826,0.465632,0.0128055
+without paper closures,Test 9,2024-09-30,24,class_action,engine_answered_only,0.5,0.6,681,0.558827,0.555066,0.00376123
+without paper closures,Test 9,2024-09-30,24,class_action,engine_answered_only,0.6,0.7,859,0.64396,0.572759,0.0712012
+without paper closures,Test 9,2024-09-30,24,class_action,engine_answered_only,0.7,0.8,453,0.752648,0.726269,0.0263788
+without paper closures,Test 9,2024-09-30,24,class_action,engine_answered_only,0.8,0.9,466,0.846369,0.839056,0.0073133
+without paper closures,Test 9,2024-09-30,24,class_action,engine_answered_only,0.9,1,11,0.901918,0.727273,0.174645
+ended in a recovery,Test 9,2024-09-30,24,all,benchmark,0.3,0.4,51314,0.351519,0.398488,0.0469689
+ended in a recovery,Test 9,2024-09-30,24,all,stage,0,0.1,37815,0.034542,0.335925,0.301383
+ended in a recovery,Test 9,2024-09-30,24,all,stage,0.3,0.4,13499,0.389155,0.573746,0.184591
+ended in a recovery,Test 9,2024-09-30,24,all,engine,0,0.1,14820,0.00673266,0.0363023,0.0295696
+ended in a recovery,Test 9,2024-09-30,24,all,engine,0.1,0.2,1894,0.161538,0.109293,0.0522458
+ended in a recovery,Test 9,2024-09-30,24,all,engine,0.2,0.3,2717,0.26162,0.121089,0.140531
+ended in a recovery,Test 9,2024-09-30,24,all,engine,0.3,0.4,3453,0.357221,0.293658,0.0635633
+ended in a recovery,Test 9,2024-09-30,24,all,engine,0.4,0.5,5364,0.447468,0.326435,0.121032
+ended in a recovery,Test 9,2024-09-30,24,all,engine,0.5,0.6,12496,0.577527,0.826344,0.248818
+ended in a recovery,Test 9,2024-09-30,24,all,engine,0.6,0.7,5775,0.641978,0.58303,0.0589473
+ended in a recovery,Test 9,2024-09-30,24,all,engine,0.7,0.8,4191,0.733959,0.596755,0.137204
+ended in a recovery,Test 9,2024-09-30,24,all,engine,0.8,0.9,498,0.836957,0.779116,0.0578409
+ended in a recovery,Test 9,2024-09-30,24,all,engine,0.9,1,106,0.926268,0.254717,0.671551
+ended in a recovery,Test 9,2024-09-30,24,all,type_average,0.2,0.3,33070,0.278808,0.323405,0.0445966
+ended in a recovery,Test 9,2024-09-30,24,all,type_average,0.4,0.5,4745,0.454468,0.423182,0.0312856
+ended in a recovery,Test 9,2024-09-30,24,all,type_average,0.6,0.7,13499,0.630387,0.573746,0.0566407
+ended in a recovery,Test 9,2024-09-30,24,all,engine_answered_only,0,0.1,12827,0.00741837,0.0393701,0.0319517
+ended in a recovery,Test 9,2024-09-30,24,all,engine_answered_only,0.1,0.2,1412,0.162503,0.142351,0.0201518
+ended in a recovery,Test 9,2024-09-30,24,all,engine_answered_only,0.2,0.3,985,0.25466,0.255838,0.00117768
+ended in a recovery,Test 9,2024-09-30,24,all,engine_answered_only,0.3,0.4,2253,0.357957,0.382157,0.0242003
+ended in a recovery,Test 9,2024-09-30,24,all,engine_answered_only,0.4,0.5,4571,0.44975,0.315905,0.133846
+ended in a recovery,Test 9,2024-09-30,24,all,engine_answered_only,0.5,0.6,12298,0.578551,0.838998,0.260447
+ended in a recovery,Test 9,2024-09-30,24,all,engine_answered_only,0.6,0.7,5775,0.641978,0.58303,0.0589473
+ended in a recovery,Test 9,2024-09-30,24,all,engine_answered_only,0.7,0.8,4191,0.733959,0.596755,0.137204
+ended in a recovery,Test 9,2024-09-30,24,all,engine_answered_only,0.8,0.9,498,0.836957,0.779116,0.0578409
+ended in a recovery,Test 9,2024-09-30,24,all,engine_answered_only,0.9,1,106,0.926268,0.254717,0.671551
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,benchmark,0.3,0.4,33070,0.351519,0.323405,0.0281139
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,stage,0,0.1,33070,0.03124,0.323405,0.292165
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine,0,0.1,14533,0.00584556,0.0359183,0.0300727
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine,0.1,0.2,1330,0.15933,0.0729323,0.0863981
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine,0.2,0.3,1747,0.265406,0.0314825,0.233923
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine,0.3,0.4,1219,0.359052,0.297785,0.0612669
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine,0.4,0.5,2414,0.443392,0.153687,0.289705
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine,0.5,0.6,9620,0.584307,0.91185,0.327544
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine,0.6,0.7,1142,0.637894,0.312609,0.325285
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine,0.7,0.8,929,0.729072,0.151776,0.577296
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine,0.8,0.9,45,0.853977,0.0888889,0.765089
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine,0.9,1,91,0.927291,0.142857,0.784434
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,type_average,0.2,0.3,33070,0.278808,0.323405,0.0445966
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0,0.1,12540,0.00640597,0.0389952,0.0325892
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.1,0.2,851,0.159612,0.106933,0.0526787
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.2,0.3,125,0.250442,0.264,0.0135585
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.3,0.4,417,0.388007,0.822542,0.434535
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.4,0.5,2053,0.443977,0.176327,0.26765
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.5,0.6,9422,0.585786,0.930163,0.344377
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.6,0.7,1142,0.637894,0.312609,0.325285
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.7,0.8,929,0.729072,0.151776,0.577296
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.8,0.9,45,0.853977,0.0888889,0.765089
+ended in a recovery,Test 9,2024-09-30,24,mass_tort,engine_answered_only,0.9,1,91,0.927291,0.142857,0.784434
+ended in a recovery,Test 9,2024-09-30,24,pi,benchmark,0.3,0.4,13499,0.351519,0.573746,0.222227
+ended in a recovery,Test 9,2024-09-30,24,pi,stage,0.3,0.4,13499,0.389155,0.573746,0.184591
+ended in a recovery,Test 9,2024-09-30,24,pi,engine,0,0.1,207,0.0401273,0.0193237,0.0208036
+ended in a recovery,Test 9,2024-09-30,24,pi,engine,0.1,0.2,78,0.180532,0.192308,0.0117759
+ended in a recovery,Test 9,2024-09-30,24,pi,engine,0.2,0.3,437,0.256836,0.226545,0.0302915
+ended in a recovery,Test 9,2024-09-30,24,pi,engine,0.3,0.4,1410,0.360682,0.253901,0.106781
+ended in a recovery,Test 9,2024-09-30,24,pi,engine,0.4,0.5,1892,0.450426,0.512685,0.0622589
+ended in a recovery,Test 9,2024-09-30,24,pi,engine,0.5,0.6,1866,0.55169,0.548767,0.00292241
+ended in a recovery,Test 9,2024-09-30,24,pi,engine,0.6,0.7,4117,0.644831,0.654117,0.00928596
+ended in a recovery,Test 9,2024-09-30,24,pi,engine,0.7,0.8,3114,0.735441,0.72447,0.0109706
+ended in a recovery,Test 9,2024-09-30,24,pi,engine,0.8,0.9,363,0.828234,0.859504,0.0312698
+ended in a recovery,Test 9,2024-09-30,24,pi,engine,0.9,1,15,0.920059,0.933333,0.0132739
+ended in a recovery,Test 9,2024-09-30,24,pi,type_average,0.6,0.7,13499,0.630387,0.573746,0.0566407
+ended in a recovery,Test 9,2024-09-30,24,pi,engine_answered_only,0,0.1,207,0.0401273,0.0193237,0.0208036
+ended in a recovery,Test 9,2024-09-30,24,pi,engine_answered_only,0.1,0.2,78,0.180532,0.192308,0.0117759
+ended in a recovery,Test 9,2024-09-30,24,pi,engine_answered_only,0.2,0.3,333,0.259086,0.144144,0.114942
+ended in a recovery,Test 9,2024-09-30,24,pi,engine_answered_only,0.3,0.4,1047,0.353193,0.226361,0.126832
+ended in a recovery,Test 9,2024-09-30,24,pi,engine_answered_only,0.4,0.5,1523,0.455363,0.470125,0.0147619
+ended in a recovery,Test 9,2024-09-30,24,pi,engine_answered_only,0.5,0.6,1866,0.55169,0.548767,0.00292241
+ended in a recovery,Test 9,2024-09-30,24,pi,engine_answered_only,0.6,0.7,4117,0.644831,0.654117,0.00928596
+ended in a recovery,Test 9,2024-09-30,24,pi,engine_answered_only,0.7,0.8,3114,0.735441,0.72447,0.0109706
+ended in a recovery,Test 9,2024-09-30,24,pi,engine_answered_only,0.8,0.9,363,0.828234,0.859504,0.0312698
+ended in a recovery,Test 9,2024-09-30,24,pi,engine_answered_only,0.9,1,15,0.920059,0.933333,0.0132739
+ended in a recovery,Test 9,2024-09-30,24,class_action,benchmark,0.3,0.4,4745,0.351519,0.423182,0.0716635
+ended in a recovery,Test 9,2024-09-30,24,class_action,stage,0,0.1,4745,0.057555,0.423182,0.365627
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine,0,0.1,80,0.0814767,0.15,0.0685233
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine,0.1,0.2,486,0.164532,0.195473,0.0309413
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine,0.2,0.3,533,0.253136,0.32833,0.0751943
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine,0.3,0.4,824,0.348591,0.355583,0.00699197
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine,0.4,0.5,1058,0.451477,0.387524,0.0639532
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine,0.5,0.6,1010,0.560681,0.524752,0.0359289
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine,0.6,0.7,516,0.628248,0.614341,0.0139064
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine,0.7,0.8,148,0.733457,0.702703,0.0307547
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine,0.8,0.9,90,0.86363,0.8,0.06363
+ended in a recovery,Test 9,2024-09-30,24,class_action,type_average,0.4,0.5,4745,0.454468,0.423182,0.0312856
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine_answered_only,0,0.1,80,0.0814767,0.15,0.0685233
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine_answered_only,0.1,0.2,483,0.164686,0.196687,0.0320015
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine_answered_only,0.2,0.3,527,0.252863,0.324478,0.0716148
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine_answered_only,0.3,0.4,789,0.348396,0.356147,0.00775084
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine_answered_only,0.4,0.5,995,0.453071,0.367839,0.0852317
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine_answered_only,0.5,0.6,1010,0.560681,0.524752,0.0359289
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine_answered_only,0.6,0.7,516,0.628248,0.614341,0.0139064
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine_answered_only,0.7,0.8,148,0.733457,0.702703,0.0307547
+ended in a recovery,Test 9,2024-09-30,24,class_action,engine_answered_only,0.8,0.9,90,0.86363,0.8,0.06363
+repeat,Test 7,2023-09-30,12,all,benchmark,0.2,0.3,101830,0.234322,0.311971,0.0776488
+repeat,Test 7,2023-09-30,12,all,stage,0,0.1,86469,0.00174069,0.277198,0.275457
+repeat,Test 7,2023-09-30,12,all,stage,0.1,0.2,15361,0.1279,0.507714,0.379814
+repeat,Test 7,2023-09-30,12,all,engine,0,0.1,26949,0.0113773,0.105458,0.0940812
+repeat,Test 7,2023-09-30,12,all,engine,0.1,0.2,46478,0.170862,0.350166,0.179304
+repeat,Test 7,2023-09-30,12,all,engine,0.2,0.3,8475,0.231326,0.249794,0.0184679
+repeat,Test 7,2023-09-30,12,all,engine,0.3,0.4,224,0.375411,0.424107,0.0486964
+repeat,Test 7,2023-09-30,12,all,engine,0.4,0.5,2387,0.462884,0.475492,0.0126087
+repeat,Test 7,2023-09-30,12,all,engine,0.5,0.6,5037,0.546027,0.540798,0.00522916
+repeat,Test 7,2023-09-30,12,all,engine,0.6,0.7,7939,0.646544,0.438594,0.20795
+repeat,Test 7,2023-09-30,12,all,engine,0.7,0.8,2217,0.725972,0.746955,0.0209835
+repeat,Test 7,2023-09-30,12,all,engine,0.8,0.9,1209,0.840622,0.478908,0.361714
+repeat,Test 7,2023-09-30,12,all,engine,0.9,1,915,0.95375,0.943169,0.0105801
+repeat,Test 7,2023-09-30,12,all,type_average,0.1,0.2,81629,0.110861,0.258964,0.148103
+repeat,Test 7,2023-09-30,12,all,type_average,0.5,0.6,4840,0.599873,0.584711,0.0151618
+repeat,Test 7,2023-09-30,12,all,type_average,0.6,0.7,15361,0.623483,0.507714,0.115769
+repeat,Test 7,2023-09-30,12,all,engine_answered_only,0,0.1,26949,0.0113773,0.105458,0.0940812
+repeat,Test 7,2023-09-30,12,all,engine_answered_only,0.1,0.2,46478,0.170862,0.350166,0.179304
+repeat,Test 7,2023-09-30,12,all,engine_answered_only,0.2,0.3,1066,0.210499,0.369606,0.159107
+repeat,Test 7,2023-09-30,12,all,engine_answered_only,0.3,0.4,224,0.375411,0.424107,0.0486964
+repeat,Test 7,2023-09-30,12,all,engine_answered_only,0.4,0.5,2387,0.462884,0.475492,0.0126087
+repeat,Test 7,2023-09-30,12,all,engine_answered_only,0.5,0.6,5037,0.546027,0.540798,0.00522916
+repeat,Test 7,2023-09-30,12,all,engine_answered_only,0.6,0.7,7939,0.646544,0.438594,0.20795
+repeat,Test 7,2023-09-30,12,all,engine_answered_only,0.7,0.8,2217,0.725972,0.746955,0.0209835
+repeat,Test 7,2023-09-30,12,all,engine_answered_only,0.8,0.9,1209,0.840622,0.478908,0.361714
+repeat,Test 7,2023-09-30,12,all,engine_answered_only,0.9,1,915,0.95375,0.943169,0.0105801
+repeat,Test 7,2023-09-30,12,mass_tort,benchmark,0.2,0.3,81629,0.234322,0.258964,0.0246422
+repeat,Test 7,2023-09-30,12,mass_tort,stage,0,0.1,81629,0.0015,0.258964,0.257464
+repeat,Test 7,2023-09-30,12,mass_tort,engine,0,0.1,26949,0.0113773,0.105458,0.0940812
+repeat,Test 7,2023-09-30,12,mass_tort,engine,0.1,0.2,46472,0.170858,0.350211,0.179353
+repeat,Test 7,2023-09-30,12,mass_tort,engine,0.2,0.3,8203,0.231422,0.246495,0.0150736
+repeat,Test 7,2023-09-30,12,mass_tort,engine,0.3,0.4,5,0.3944,0,0.3944
+repeat,Test 7,2023-09-30,12,mass_tort,type_average,0.1,0.2,81629,0.110861,0.258964,0.148103
+repeat,Test 7,2023-09-30,12,mass_tort,engine_answered_only,0,0.1,26949,0.0113773,0.105458,0.0940812
+repeat,Test 7,2023-09-30,12,mass_tort,engine_answered_only,0.1,0.2,46472,0.170858,0.350211,0.179353
+repeat,Test 7,2023-09-30,12,mass_tort,engine_answered_only,0.2,0.3,850,0.20633,0.392941,0.186611
+repeat,Test 7,2023-09-30,12,mass_tort,engine_answered_only,0.3,0.4,5,0.3944,0,0.3944
+repeat,Test 7,2023-09-30,12,pi,benchmark,0.2,0.3,15361,0.234322,0.507714,0.273392
+repeat,Test 7,2023-09-30,12,pi,stage,0.1,0.2,15361,0.1279,0.507714,0.379814
+repeat,Test 7,2023-09-30,12,pi,engine,0.2,0.3,40,0.234322,0.5,0.265678
+repeat,Test 7,2023-09-30,12,pi,engine,0.3,0.4,178,0.372766,0.410112,0.0373466
+repeat,Test 7,2023-09-30,12,pi,engine,0.4,0.5,1442,0.458596,0.480583,0.0219865
+repeat,Test 7,2023-09-30,12,pi,engine,0.5,0.6,3142,0.549729,0.569064,0.0193349
+repeat,Test 7,2023-09-30,12,pi,engine,0.6,0.7,7489,0.647224,0.433569,0.213655
+repeat,Test 7,2023-09-30,12,pi,engine,0.7,0.8,1851,0.721604,0.750945,0.0293415
+repeat,Test 7,2023-09-30,12,pi,engine,0.8,0.9,1184,0.839565,0.470439,0.369126
+repeat,Test 7,2023-09-30,12,pi,engine,0.9,1,35,0.91988,0.885714,0.0341657
+repeat,Test 7,2023-09-30,12,pi,type_average,0.6,0.7,15361,0.623483,0.507714,0.115769
+repeat,Test 7,2023-09-30,12,pi,engine_answered_only,0.3,0.4,178,0.372766,0.410112,0.0373466
+repeat,Test 7,2023-09-30,12,pi,engine_answered_only,0.4,0.5,1442,0.458596,0.480583,0.0219865
+repeat,Test 7,2023-09-30,12,pi,engine_answered_only,0.5,0.6,3142,0.549729,0.569064,0.0193349
+repeat,Test 7,2023-09-30,12,pi,engine_answered_only,0.6,0.7,7489,0.647224,0.433569,0.213655
+repeat,Test 7,2023-09-30,12,pi,engine_answered_only,0.7,0.8,1851,0.721604,0.750945,0.0293415
+repeat,Test 7,2023-09-30,12,pi,engine_answered_only,0.8,0.9,1184,0.839565,0.470439,0.369126
+repeat,Test 7,2023-09-30,12,pi,engine_answered_only,0.9,1,35,0.91988,0.885714,0.0341657
+repeat,Test 7,2023-09-30,12,class_action,benchmark,0.2,0.3,4840,0.234322,0.584711,0.350389
+repeat,Test 7,2023-09-30,12,class_action,stage,0,0.1,4840,0.0058,0.584711,0.578911
+repeat,Test 7,2023-09-30,12,class_action,engine,0.1,0.2,6,0.19725,0,0.19725
+repeat,Test 7,2023-09-30,12,class_action,engine,0.2,0.3,232,0.227414,0.323276,0.0958623
+repeat,Test 7,2023-09-30,12,class_action,engine,0.3,0.4,41,0.384578,0.536585,0.152007
+repeat,Test 7,2023-09-30,12,class_action,engine,0.4,0.5,945,0.469426,0.467725,0.00170106
+repeat,Test 7,2023-09-30,12,class_action,engine,0.5,0.6,1895,0.539889,0.493931,0.0459576
+repeat,Test 7,2023-09-30,12,class_action,engine,0.6,0.7,450,0.635229,0.522222,0.113007
+repeat,Test 7,2023-09-30,12,class_action,engine,0.7,0.8,366,0.748062,0.726776,0.0212858
+repeat,Test 7,2023-09-30,12,class_action,engine,0.8,0.9,25,0.890688,0.88,0.010688
+repeat,Test 7,2023-09-30,12,class_action,engine,0.9,1,880,0.955097,0.945455,0.00964205
+repeat,Test 7,2023-09-30,12,class_action,type_average,0.5,0.6,4840,0.599873,0.584711,0.0151618
+repeat,Test 7,2023-09-30,12,class_action,engine_answered_only,0.1,0.2,6,0.19725,0,0.19725
+repeat,Test 7,2023-09-30,12,class_action,engine_answered_only,0.2,0.3,216,0.226902,0.277778,0.0508759
+repeat,Test 7,2023-09-30,12,class_action,engine_answered_only,0.3,0.4,41,0.384578,0.536585,0.152007
+repeat,Test 7,2023-09-30,12,class_action,engine_answered_only,0.4,0.5,945,0.469426,0.467725,0.00170106
+repeat,Test 7,2023-09-30,12,class_action,engine_answered_only,0.5,0.6,1895,0.539889,0.493931,0.0459576
+repeat,Test 7,2023-09-30,12,class_action,engine_answered_only,0.6,0.7,450,0.635229,0.522222,0.113007
+repeat,Test 7,2023-09-30,12,class_action,engine_answered_only,0.7,0.8,366,0.748062,0.726776,0.0212858
+repeat,Test 7,2023-09-30,12,class_action,engine_answered_only,0.8,0.9,25,0.890688,0.88,0.010688
+repeat,Test 7,2023-09-30,12,class_action,engine_answered_only,0.9,1,880,0.955097,0.945455,0.00964205
+repeat,Test 9,2023-09-30,12,all,benchmark,0.5,0.6,31768,0.561668,0.661735,0.100067
+repeat,Test 9,2023-09-30,12,all,stage,0.4,0.5,2830,0.45,0.565371,0.115371
+repeat,Test 9,2023-09-30,12,all,stage,0.5,0.6,21139,0.55,0.662283,0.112283
+repeat,Test 9,2023-09-30,12,all,stage,0.6,0.7,7799,0.65,0.695217,0.0452173
+repeat,Test 9,2023-09-30,12,all,engine,0,0.1,1511,0.0401946,0.542025,0.501831
+repeat,Test 9,2023-09-30,12,all,engine,0.1,0.2,958,0.172585,0.810021,0.637436
+repeat,Test 9,2023-09-30,12,all,engine,0.2,0.3,13531,0.22819,0.591013,0.362824
+repeat,Test 9,2023-09-30,12,all,engine,0.3,0.4,2492,0.364043,0.714286,0.350243
+repeat,Test 9,2023-09-30,12,all,engine,0.4,0.5,1257,0.450227,0.622116,0.171889
+repeat,Test 9,2023-09-30,12,all,engine,0.5,0.6,1606,0.556467,0.629514,0.0730472
+repeat,Test 9,2023-09-30,12,all,engine,0.6,0.7,4608,0.658186,0.728516,0.0703298
+repeat,Test 9,2023-09-30,12,all,engine,0.7,0.8,3893,0.745228,0.746211,0.000982918
+repeat,Test 9,2023-09-30,12,all,engine,0.8,0.9,1433,0.824789,0.802512,0.0222766
+repeat,Test 9,2023-09-30,12,all,engine,0.9,1,479,0.966586,0.929019,0.0375672
+repeat,Test 9,2023-09-30,12,all,type_average,0.3,0.4,21139,0.391628,0.662283,0.270655
+repeat,Test 9,2023-09-30,12,all,type_average,0.5,0.6,2830,0.555083,0.565371,0.0102878
+repeat,Test 9,2023-09-30,12,all,type_average,0.6,0.7,7799,0.698127,0.695217,0.00290968
+repeat,Test 9,2023-09-30,12,all,engine_answered_only,0,0.1,1511,0.0401946,0.542025,0.501831
+repeat,Test 9,2023-09-30,12,all,engine_answered_only,0.1,0.2,958,0.172585,0.810021,0.637436
+repeat,Test 9,2023-09-30,12,all,engine_answered_only,0.2,0.3,13531,0.22819,0.591013,0.362824
+repeat,Test 9,2023-09-30,12,all,engine_answered_only,0.3,0.4,2492,0.364043,0.714286,0.350243
+repeat,Test 9,2023-09-30,12,all,engine_answered_only,0.4,0.5,1257,0.450227,0.622116,0.171889
+repeat,Test 9,2023-09-30,12,all,engine_answered_only,0.5,0.6,1601,0.556451,0.630231,0.0737803
+repeat,Test 9,2023-09-30,12,all,engine_answered_only,0.6,0.7,4608,0.658186,0.728516,0.0703298
+repeat,Test 9,2023-09-30,12,all,engine_answered_only,0.7,0.8,3893,0.745228,0.746211,0.000982918
+repeat,Test 9,2023-09-30,12,all,engine_answered_only,0.8,0.9,1433,0.824789,0.802512,0.0222766
+repeat,Test 9,2023-09-30,12,all,engine_answered_only,0.9,1,479,0.966586,0.929019,0.0375672
+repeat,Test 9,2023-09-30,12,mass_tort,benchmark,0.5,0.6,21139,0.561668,0.662283,0.100615
+repeat,Test 9,2023-09-30,12,mass_tort,stage,0.5,0.6,21139,0.55,0.662283,0.112283
+repeat,Test 9,2023-09-30,12,mass_tort,engine,0,0.1,1495,0.0397561,0.539799,0.500043
+repeat,Test 9,2023-09-30,12,mass_tort,engine,0.1,0.2,852,0.173061,0.883803,0.710742
+repeat,Test 9,2023-09-30,12,mass_tort,engine,0.2,0.3,13246,0.227762,0.597614,0.369853
+repeat,Test 9,2023-09-30,12,mass_tort,engine,0.3,0.4,2052,0.365065,0.783138,0.418073
+repeat,Test 9,2023-09-30,12,mass_tort,engine,0.4,0.5,502,0.454141,0.850598,0.396456
+repeat,Test 9,2023-09-30,12,mass_tort,engine,0.5,0.6,307,0.551144,0.899023,0.347878
+repeat,Test 9,2023-09-30,12,mass_tort,engine,0.6,0.7,2284,0.66657,0.815236,0.148667
+repeat,Test 9,2023-09-30,12,mass_tort,engine,0.7,0.8,116,0.716583,0.844828,0.128245
+repeat,Test 9,2023-09-30,12,mass_tort,engine,0.8,0.9,24,0.828733,0.0833333,0.7454
+repeat,Test 9,2023-09-30,12,mass_tort,engine,0.9,1,261,0.998649,0.965517,0.0331314
+repeat,Test 9,2023-09-30,12,mass_tort,type_average,0.3,0.4,21139,0.391628,0.662283,0.270655
+repeat,Test 9,2023-09-30,12,mass_tort,engine_answered_only,0,0.1,1495,0.0397561,0.539799,0.500043
+repeat,Test 9,2023-09-30,12,mass_tort,engine_answered_only,0.1,0.2,852,0.173061,0.883803,0.710742
+repeat,Test 9,2023-09-30,12,mass_tort,engine_answered_only,0.2,0.3,13246,0.227762,0.597614,0.369853
+repeat,Test 9,2023-09-30,12,mass_tort,engine_answered_only,0.3,0.4,2052,0.365065,0.783138,0.418073
+repeat,Test 9,2023-09-30,12,mass_tort,engine_answered_only,0.4,0.5,502,0.454141,0.850598,0.396456
+repeat,Test 9,2023-09-30,12,mass_tort,engine_answered_only,0.5,0.6,302,0.55097,0.907285,0.356315
+repeat,Test 9,2023-09-30,12,mass_tort,engine_answered_only,0.6,0.7,2284,0.66657,0.815236,0.148667
+repeat,Test 9,2023-09-30,12,mass_tort,engine_answered_only,0.7,0.8,116,0.716583,0.844828,0.128245
+repeat,Test 9,2023-09-30,12,mass_tort,engine_answered_only,0.8,0.9,24,0.828733,0.0833333,0.7454
+repeat,Test 9,2023-09-30,12,mass_tort,engine_answered_only,0.9,1,261,0.998649,0.965517,0.0331314
+repeat,Test 9,2023-09-30,12,pi,benchmark,0.5,0.6,7799,0.561668,0.695217,0.133549
+repeat,Test 9,2023-09-30,12,pi,stage,0.6,0.7,7799,0.65,0.695217,0.0452173
+repeat,Test 9,2023-09-30,12,pi,engine,0,0.1,16,0.0811688,0.75,0.668831
+repeat,Test 9,2023-09-30,12,pi,engine,0.1,0.2,41,0.17229,0.365854,0.193563
+repeat,Test 9,2023-09-30,12,pi,engine,0.2,0.3,80,0.240095,0.3375,0.097405
+repeat,Test 9,2023-09-30,12,pi,engine,0.3,0.4,193,0.360904,0.388601,0.0276974
+repeat,Test 9,2023-09-30,12,pi,engine,0.4,0.5,409,0.44497,0.442543,0.00242763
+repeat,Test 9,2023-09-30,12,pi,engine,0.5,0.6,700,0.559699,0.6,0.0403014
+repeat,Test 9,2023-09-30,12,pi,engine,0.6,0.7,1559,0.656151,0.663887,0.00773637
+repeat,Test 9,2023-09-30,12,pi,engine,0.7,0.8,3414,0.74398,0.735501,0.00847906
+repeat,Test 9,2023-09-30,12,pi,engine,0.8,0.9,1256,0.821957,0.818471,0.00348615
+repeat,Test 9,2023-09-30,12,pi,engine,0.9,1,131,0.938676,0.900763,0.0379122
+repeat,Test 9,2023-09-30,12,pi,type_average,0.6,0.7,7799,0.698127,0.695217,0.00290968
+repeat,Test 9,2023-09-30,12,pi,engine_answered_only,0,0.1,16,0.0811688,0.75,0.668831
+repeat,Test 9,2023-09-30,12,pi,engine_answered_only,0.1,0.2,41,0.17229,0.365854,0.193563
+repeat,Test 9,2023-09-30,12,pi,engine_answered_only,0.2,0.3,80,0.240095,0.3375,0.097405
+repeat,Test 9,2023-09-30,12,pi,engine_answered_only,0.3,0.4,193,0.360904,0.388601,0.0276974
+repeat,Test 9,2023-09-30,12,pi,engine_answered_only,0.4,0.5,409,0.44497,0.442543,0.00242763
+repeat,Test 9,2023-09-30,12,pi,engine_answered_only,0.5,0.6,700,0.559699,0.6,0.0403014
+repeat,Test 9,2023-09-30,12,pi,engine_answered_only,0.6,0.7,1559,0.656151,0.663887,0.00773637
+repeat,Test 9,2023-09-30,12,pi,engine_answered_only,0.7,0.8,3414,0.74398,0.735501,0.00847906
+repeat,Test 9,2023-09-30,12,pi,engine_answered_only,0.8,0.9,1256,0.821957,0.818471,0.00348615
+repeat,Test 9,2023-09-30,12,pi,engine_answered_only,0.9,1,131,0.938676,0.900763,0.0379122
+repeat,Test 9,2023-09-30,12,class_action,benchmark,0.5,0.6,2830,0.561668,0.565371,0.00370258
+repeat,Test 9,2023-09-30,12,class_action,stage,0.4,0.5,2830,0.45,0.565371,0.115371
+repeat,Test 9,2023-09-30,12,class_action,engine,0.1,0.2,65,0.166537,0.123077,0.04346
+repeat,Test 9,2023-09-30,12,class_action,engine,0.2,0.3,205,0.251185,0.263415,0.0122298
+repeat,Test 9,2023-09-30,12,class_action,engine,0.3,0.4,247,0.358003,0.396761,0.0387583
+repeat,Test 9,2023-09-30,12,class_action,engine,0.4,0.5,346,0.45076,0.50289,0.0521298
+repeat,Test 9,2023-09-30,12,class_action,engine,0.5,0.6,599,0.555419,0.525876,0.0295422
+repeat,Test 9,2023-09-30,12,class_action,engine,0.6,0.7,765,0.637302,0.601307,0.0359949
+repeat,Test 9,2023-09-30,12,class_action,engine,0.7,0.8,363,0.766122,0.815427,0.0493047
+repeat,Test 9,2023-09-30,12,class_action,engine,0.8,0.9,153,0.847412,0.784314,0.0630987
+repeat,Test 9,2023-09-30,12,class_action,engine,0.9,1,87,0.912424,0.862069,0.0503552
+repeat,Test 9,2023-09-30,12,class_action,type_average,0.5,0.6,2830,0.555083,0.565371,0.0102878
+repeat,Test 9,2023-09-30,12,class_action,engine_answered_only,0.1,0.2,65,0.166537,0.123077,0.04346
+repeat,Test 9,2023-09-30,12,class_action,engine_answered_only,0.2,0.3,205,0.251185,0.263415,0.0122298
+repeat,Test 9,2023-09-30,12,class_action,engine_answered_only,0.3,0.4,247,0.358003,0.396761,0.0387583
+repeat,Test 9,2023-09-30,12,class_action,engine_answered_only,0.4,0.5,346,0.45076,0.50289,0.0521298
+repeat,Test 9,2023-09-30,12,class_action,engine_answered_only,0.5,0.6,599,0.555419,0.525876,0.0295422
+repeat,Test 9,2023-09-30,12,class_action,engine_answered_only,0.6,0.7,765,0.637302,0.601307,0.0359949
+repeat,Test 9,2023-09-30,12,class_action,engine_answered_only,0.7,0.8,363,0.766122,0.815427,0.0493047
+repeat,Test 9,2023-09-30,12,class_action,engine_answered_only,0.8,0.9,153,0.847412,0.784314,0.0630987
+repeat,Test 9,2023-09-30,12,class_action,engine_answered_only,0.9,1,87,0.912424,0.862069,0.0503552
+repeat,Test 7,2025-09-30,12,all,benchmark,0.4,0.5,122663,0.483035,0.172619,0.310416
+repeat,Test 7,2025-09-30,12,all,stage,0,0.1,67569,0.00697858,0.112004,0.105025
+repeat,Test 7,2025-09-30,12,all,stage,0.1,0.2,15051,0.1279,0.550794,0.422894
+repeat,Test 7,2025-09-30,12,all,stage,0.2,0.3,28959,0.2874,0.0375704,0.24983
+repeat,Test 7,2025-09-30,12,all,stage,0.4,0.5,5449,0.4544,0.530373,0.0759725
+repeat,Test 7,2025-09-30,12,all,stage,0.5,0.6,1025,0.5987,0.48,0.1187
+repeat,Test 7,2025-09-30,12,all,stage,0.9,1,4610,0.9491,0.183514,0.765586
+repeat,Test 7,2025-09-30,12,all,engine,0,0.1,59434,0.0141092,0.0379581,0.0238488
+repeat,Test 7,2025-09-30,12,all,engine,0.1,0.2,6921,0.172669,0.0923277,0.0803416
+repeat,Test 7,2025-09-30,12,all,engine,0.2,0.3,14756,0.228911,0.0796964,0.149215
+repeat,Test 7,2025-09-30,12,all,engine,0.3,0.4,1320,0.35021,0.258333,0.0918767
+repeat,Test 7,2025-09-30,12,all,engine,0.4,0.5,19497,0.475372,0.217675,0.257698
+repeat,Test 7,2025-09-30,12,all,engine,0.5,0.6,8601,0.546593,0.525753,0.0208403
+repeat,Test 7,2025-09-30,12,all,engine,0.6,0.7,5432,0.65293,0.596281,0.0566492
+repeat,Test 7,2025-09-30,12,all,engine,0.7,0.8,4465,0.741776,0.670549,0.0712268
+repeat,Test 7,2025-09-30,12,all,engine,0.8,0.9,1482,0.846778,0.74224,0.104538
+repeat,Test 7,2025-09-30,12,all,engine,0.9,1,755,0.937536,0.878146,0.0593905
+repeat,Test 7,2025-09-30,12,all,type_average,0.4,0.5,89117,0.472532,0.0525265,0.420006
+repeat,Test 7,2025-09-30,12,all,type_average,0.5,0.6,33546,0.525753,0.491653,0.0340996
+repeat,Test 7,2025-09-30,12,all,engine_answered_only,0,0.1,59434,0.0141092,0.0379581,0.0238488
+repeat,Test 7,2025-09-30,12,all,engine_answered_only,0.1,0.2,6921,0.172669,0.0923277,0.0803416
+repeat,Test 7,2025-09-30,12,all,engine_answered_only,0.2,0.3,14756,0.228911,0.0796964,0.149215
+repeat,Test 7,2025-09-30,12,all,engine_answered_only,0.3,0.4,1320,0.35021,0.258333,0.0918767
+repeat,Test 7,2025-09-30,12,all,engine_answered_only,0.4,0.5,11304,0.469818,0.361553,0.108265
+repeat,Test 7,2025-09-30,12,all,engine_answered_only,0.5,0.6,8601,0.546593,0.525753,0.0208403
+repeat,Test 7,2025-09-30,12,all,engine_answered_only,0.6,0.7,5432,0.65293,0.596281,0.0566492
+repeat,Test 7,2025-09-30,12,all,engine_answered_only,0.7,0.8,4465,0.741776,0.670549,0.0712268
+repeat,Test 7,2025-09-30,12,all,engine_answered_only,0.8,0.9,1482,0.846778,0.74224,0.104538
+repeat,Test 7,2025-09-30,12,all,engine_answered_only,0.9,1,755,0.937536,0.878146,0.0593905
+repeat,Test 7,2025-09-30,12,mass_tort,benchmark,0.4,0.5,89117,0.483035,0.0525265,0.430509
+repeat,Test 7,2025-09-30,12,mass_tort,stage,0,0.1,60158,0.00542315,0.0597261,0.0543029
+repeat,Test 7,2025-09-30,12,mass_tort,stage,0.2,0.3,28959,0.2874,0.0375704,0.24983
+repeat,Test 7,2025-09-30,12,mass_tort,engine,0,0.1,56790,0.0125893,0.0381229,0.0255336
+repeat,Test 7,2025-09-30,12,mass_tort,engine,0.1,0.2,6877,0.17312,0.0884106,0.0847089
+repeat,Test 7,2025-09-30,12,mass_tort,engine,0.2,0.3,14380,0.228497,0.0747566,0.15374
+repeat,Test 7,2025-09-30,12,mass_tort,engine,0.3,0.4,778,0.339705,0.169666,0.170039
+repeat,Test 7,2025-09-30,12,mass_tort,engine,0.4,0.5,8810,0.479619,0.0416572,0.437962
+repeat,Test 7,2025-09-30,12,mass_tort,engine,0.5,0.6,244,0.546022,0.0901639,0.455858
+repeat,Test 7,2025-09-30,12,mass_tort,engine,0.6,0.7,482,0.650018,0.219917,0.430101
+repeat,Test 7,2025-09-30,12,mass_tort,engine,0.7,0.8,359,0.740985,0.147632,0.593352
+repeat,Test 7,2025-09-30,12,mass_tort,engine,0.8,0.9,326,0.847695,0.383436,0.46426
+repeat,Test 7,2025-09-30,12,mass_tort,engine,0.9,1,71,0.907782,0.394366,0.513415
+repeat,Test 7,2025-09-30,12,mass_tort,type_average,0.4,0.5,89117,0.472532,0.0525265,0.420006
+repeat,Test 7,2025-09-30,12,mass_tort,engine_answered_only,0,0.1,56790,0.0125893,0.0381229,0.0255336
+repeat,Test 7,2025-09-30,12,mass_tort,engine_answered_only,0.1,0.2,6877,0.17312,0.0884106,0.0847089
+repeat,Test 7,2025-09-30,12,mass_tort,engine_answered_only,0.2,0.3,14380,0.228497,0.0747566,0.15374
+repeat,Test 7,2025-09-30,12,mass_tort,engine_answered_only,0.3,0.4,778,0.339705,0.169666,0.170039
+repeat,Test 7,2025-09-30,12,mass_tort,engine_answered_only,0.4,0.5,1441,0.462149,0.156142,0.306007
+repeat,Test 7,2025-09-30,12,mass_tort,engine_answered_only,0.5,0.6,244,0.546022,0.0901639,0.455858
+repeat,Test 7,2025-09-30,12,mass_tort,engine_answered_only,0.6,0.7,482,0.650018,0.219917,0.430101
+repeat,Test 7,2025-09-30,12,mass_tort,engine_answered_only,0.7,0.8,359,0.740985,0.147632,0.593352
+repeat,Test 7,2025-09-30,12,mass_tort,engine_answered_only,0.8,0.9,326,0.847695,0.383436,0.46426
+repeat,Test 7,2025-09-30,12,mass_tort,engine_answered_only,0.9,1,71,0.907782,0.394366,0.513415
+repeat,Test 7,2025-09-30,12,pi,benchmark,0.4,0.5,25110,0.483035,0.478933,0.00410235
+repeat,Test 7,2025-09-30,12,pi,stage,0.1,0.2,15051,0.1279,0.550794,0.422894
+repeat,Test 7,2025-09-30,12,pi,stage,0.4,0.5,5449,0.4544,0.530373,0.0759725
+repeat,Test 7,2025-09-30,12,pi,stage,0.9,1,4610,0.9491,0.183514,0.765586
+repeat,Test 7,2025-09-30,12,pi,engine,0,0.1,2644,0.0467565,0.0344175,0.012339
+repeat,Test 7,2025-09-30,12,pi,engine,0.1,0.2,44,0.102291,0.704545,0.602255
+repeat,Test 7,2025-09-30,12,pi,engine,0.2,0.3,66,0.219791,0.166667,0.0531242
+repeat,Test 7,2025-09-30,12,pi,engine,0.3,0.4,167,0.373349,0.413174,0.0398251
+repeat,Test 7,2025-09-30,12,pi,engine,0.4,0.5,6824,0.479283,0.311547,0.167735
+repeat,Test 7,2025-09-30,12,pi,engine,0.5,0.6,5986,0.550312,0.543769,0.00654343
+repeat,Test 7,2025-09-30,12,pi,engine,0.6,0.7,4669,0.653635,0.631827,0.0218077
+repeat,Test 7,2025-09-30,12,pi,engine,0.7,0.8,3395,0.740163,0.701915,0.0382488
+repeat,Test 7,2025-09-30,12,pi,engine,0.8,0.9,966,0.844938,0.826087,0.0188513
+repeat,Test 7,2025-09-30,12,pi,engine,0.9,1,349,0.925809,0.893983,0.0318264
+repeat,Test 7,2025-09-30,12,pi,type_average,0.5,0.6,25110,0.523827,0.478933,0.0448939
+repeat,Test 7,2025-09-30,12,pi,engine_answered_only,0,0.1,2644,0.0467565,0.0344175,0.012339
+repeat,Test 7,2025-09-30,12,pi,engine_answered_only,0.1,0.2,44,0.102291,0.704545,0.602255
+repeat,Test 7,2025-09-30,12,pi,engine_answered_only,0.2,0.3,66,0.219791,0.166667,0.0531242
+repeat,Test 7,2025-09-30,12,pi,engine_answered_only,0.3,0.4,167,0.373349,0.413174,0.0398251
+repeat,Test 7,2025-09-30,12,pi,engine_answered_only,0.4,0.5,6000,0.478767,0.351833,0.126934
+repeat,Test 7,2025-09-30,12,pi,engine_answered_only,0.5,0.6,5986,0.550312,0.543769,0.00654343
+repeat,Test 7,2025-09-30,12,pi,engine_answered_only,0.6,0.7,4669,0.653635,0.631827,0.0218077
+repeat,Test 7,2025-09-30,12,pi,engine_answered_only,0.7,0.8,3395,0.740163,0.701915,0.0382488
+repeat,Test 7,2025-09-30,12,pi,engine_answered_only,0.8,0.9,966,0.844938,0.826087,0.0188513
+repeat,Test 7,2025-09-30,12,pi,engine_answered_only,0.9,1,349,0.925809,0.893983,0.0318264
+repeat,Test 7,2025-09-30,12,class_action,benchmark,0.4,0.5,8436,0.483035,0.529516,0.0464813
+repeat,Test 7,2025-09-30,12,class_action,stage,0,0.1,7411,0.0196046,0.536365,0.51676
+repeat,Test 7,2025-09-30,12,class_action,stage,0.5,0.6,1025,0.5987,0.48,0.1187
+repeat,Test 7,2025-09-30,12,class_action,engine,0.2,0.3,310,0.250059,0.290323,0.0402639
+repeat,Test 7,2025-09-30,12,class_action,engine,0.3,0.4,375,0.361701,0.373333,0.0116328
+repeat,Test 7,2025-09-30,12,class_action,engine,0.4,0.5,3863,0.45878,0.453275,0.00550502
+repeat,Test 7,2025-09-30,12,class_action,engine,0.5,0.6,2371,0.537262,0.525095,0.0121674
+repeat,Test 7,2025-09-30,12,class_action,engine,0.6,0.7,281,0.646225,0.651246,0.005021
+repeat,Test 7,2025-09-30,12,class_action,engine,0.7,0.8,711,0.749873,0.78481,0.0349374
+repeat,Test 7,2025-09-30,12,class_action,engine,0.8,0.9,190,0.854555,0.931579,0.0770237
+repeat,Test 7,2025-09-30,12,class_action,engine,0.9,1,335,0.956059,0.964179,0.0081197
+repeat,Test 7,2025-09-30,12,class_action,type_average,0.5,0.6,8436,0.531486,0.529516,0.00197011
+repeat,Test 7,2025-09-30,12,class_action,engine_answered_only,0.2,0.3,310,0.250059,0.290323,0.0402639
+repeat,Test 7,2025-09-30,12,class_action,engine_answered_only,0.3,0.4,375,0.361701,0.373333,0.0116328
+repeat,Test 7,2025-09-30,12,class_action,engine_answered_only,0.4,0.5,3863,0.45878,0.453275,0.00550502
+repeat,Test 7,2025-09-30,12,class_action,engine_answered_only,0.5,0.6,2371,0.537262,0.525095,0.0121674
+repeat,Test 7,2025-09-30,12,class_action,engine_answered_only,0.6,0.7,281,0.646225,0.651246,0.005021
+repeat,Test 7,2025-09-30,12,class_action,engine_answered_only,0.7,0.8,711,0.749873,0.78481,0.0349374
+repeat,Test 7,2025-09-30,12,class_action,engine_answered_only,0.8,0.9,190,0.854555,0.931579,0.0770237
+repeat,Test 7,2025-09-30,12,class_action,engine_answered_only,0.9,1,335,0.956059,0.964179,0.0081197
+repeat,Test 9,2025-09-30,12,all,benchmark,0.9,1,21174,0.901768,0.611552,0.290216
+repeat,Test 9,2025-09-30,12,all,stage,0.4,0.5,3090,0.45,0.521036,0.0710356
+repeat,Test 9,2025-09-30,12,all,stage,0.5,0.6,2626,0.55,0.350724,0.199276
+repeat,Test 9,2025-09-30,12,all,stage,0.6,0.7,10142,0.645637,0.670183,0.0245464
+repeat,Test 9,2025-09-30,12,all,stage,0.7,0.8,3382,0.75,0.736546,0.0134536
+repeat,Test 9,2025-09-30,12,all,stage,0.8,0.9,1934,0.834995,0.584281,0.250714
+repeat,Test 9,2025-09-30,12,all,engine,0,0.1,664,0.00764066,0.0436747,0.036034
+repeat,Test 9,2025-09-30,12,all,engine,0.1,0.2,129,0.15622,0.131783,0.0244372
+repeat,Test 9,2025-09-30,12,all,engine,0.2,0.3,1109,0.258651,0.133454,0.125197
+repeat,Test 9,2025-09-30,12,all,engine,0.3,0.4,878,0.346187,0.289294,0.0568927
+repeat,Test 9,2025-09-30,12,all,engine,0.4,0.5,1709,0.450394,0.406085,0.0443086
+repeat,Test 9,2025-09-30,12,all,engine,0.5,0.6,1613,0.550954,0.508989,0.0419642
+repeat,Test 9,2025-09-30,12,all,engine,0.6,0.7,3871,0.65979,0.615603,0.0441869
+repeat,Test 9,2025-09-30,12,all,engine,0.7,0.8,5770,0.747856,0.744021,0.00383477
+repeat,Test 9,2025-09-30,12,all,engine,0.8,0.9,3553,0.832812,0.790881,0.0419308
+repeat,Test 9,2025-09-30,12,all,engine,0.9,1,1878,0.956966,0.798722,0.158244
+repeat,Test 9,2025-09-30,12,all,type_average,0.5,0.6,4467,0.585666,0.550481,0.0351847
+repeat,Test 9,2025-09-30,12,all,type_average,0.7,0.8,12026,0.706481,0.701646,0.00483442
+repeat,Test 9,2025-09-30,12,all,type_average,0.9,1,4681,0.96376,0.438368,0.525392
+repeat,Test 9,2025-09-30,12,all,engine_answered_only,0,0.1,664,0.00764066,0.0436747,0.036034
+repeat,Test 9,2025-09-30,12,all,engine_answered_only,0.1,0.2,129,0.15622,0.131783,0.0244372
+repeat,Test 9,2025-09-30,12,all,engine_answered_only,0.2,0.3,1109,0.258651,0.133454,0.125197
+repeat,Test 9,2025-09-30,12,all,engine_answered_only,0.3,0.4,878,0.346187,0.289294,0.0568927
+repeat,Test 9,2025-09-30,12,all,engine_answered_only,0.4,0.5,1709,0.450394,0.406085,0.0443086
+repeat,Test 9,2025-09-30,12,all,engine_answered_only,0.5,0.6,1613,0.550954,0.508989,0.0419642
+repeat,Test 9,2025-09-30,12,all,engine_answered_only,0.6,0.7,3871,0.65979,0.615603,0.0441869
+repeat,Test 9,2025-09-30,12,all,engine_answered_only,0.7,0.8,5770,0.747856,0.744021,0.00383477
+repeat,Test 9,2025-09-30,12,all,engine_answered_only,0.8,0.9,3553,0.832812,0.790881,0.0419308
+repeat,Test 9,2025-09-30,12,all,engine_answered_only,0.9,1,1716,0.962177,0.857809,0.104368
+repeat,Test 9,2025-09-30,12,mass_tort,benchmark,0.9,1,4681,0.901768,0.438368,0.4634
+repeat,Test 9,2025-09-30,12,mass_tort,stage,0.5,0.6,2626,0.55,0.350724,0.199276
+repeat,Test 9,2025-09-30,12,mass_tort,stage,0.6,0.7,967,0.65,0.569804,0.0801965
+repeat,Test 9,2025-09-30,12,mass_tort,stage,0.8,0.9,1088,0.8,0.533088,0.266912
+repeat,Test 9,2025-09-30,12,mass_tort,engine,0,0.1,664,0.00764066,0.0436747,0.036034
+repeat,Test 9,2025-09-30,12,mass_tort,engine,0.1,0.2,120,0.153804,0.141667,0.0121375
+repeat,Test 9,2025-09-30,12,mass_tort,engine,0.2,0.3,611,0.257633,0.0425532,0.21508
+repeat,Test 9,2025-09-30,12,mass_tort,engine,0.3,0.4,193,0.326892,0.19171,0.135182
+repeat,Test 9,2025-09-30,12,mass_tort,engine,0.4,0.5,444,0.442248,0.209459,0.232788
+repeat,Test 9,2025-09-30,12,mass_tort,engine,0.5,0.6,194,0.541888,0.484536,0.0573521
+repeat,Test 9,2025-09-30,12,mass_tort,engine,0.6,0.7,197,0.650696,0.51269,0.138006
+repeat,Test 9,2025-09-30,12,mass_tort,engine,0.7,0.8,348,0.772839,0.813218,0.0403793
+repeat,Test 9,2025-09-30,12,mass_tort,engine,0.8,0.9,382,0.86383,0.515707,0.348123
+repeat,Test 9,2025-09-30,12,mass_tort,engine,0.9,1,1528,0.963027,0.768979,0.194048
+repeat,Test 9,2025-09-30,12,mass_tort,type_average,0.9,1,4681,0.96376,0.438368,0.525392
+repeat,Test 9,2025-09-30,12,mass_tort,engine_answered_only,0,0.1,664,0.00764066,0.0436747,0.036034
+repeat,Test 9,2025-09-30,12,mass_tort,engine_answered_only,0.1,0.2,120,0.153804,0.141667,0.0121375
+repeat,Test 9,2025-09-30,12,mass_tort,engine_answered_only,0.2,0.3,611,0.257633,0.0425532,0.21508
+repeat,Test 9,2025-09-30,12,mass_tort,engine_answered_only,0.3,0.4,193,0.326892,0.19171,0.135182
+repeat,Test 9,2025-09-30,12,mass_tort,engine_answered_only,0.4,0.5,444,0.442248,0.209459,0.232788
+repeat,Test 9,2025-09-30,12,mass_tort,engine_answered_only,0.5,0.6,194,0.541888,0.484536,0.0573521
+repeat,Test 9,2025-09-30,12,mass_tort,engine_answered_only,0.6,0.7,197,0.650696,0.51269,0.138006
+repeat,Test 9,2025-09-30,12,mass_tort,engine_answered_only,0.7,0.8,348,0.772839,0.813218,0.0403793
+repeat,Test 9,2025-09-30,12,mass_tort,engine_answered_only,0.8,0.9,382,0.86383,0.515707,0.348123
+repeat,Test 9,2025-09-30,12,mass_tort,engine_answered_only,0.9,1,1366,0.970292,0.839678,0.130614
+repeat,Test 9,2025-09-30,12,pi,benchmark,0.9,1,12026,0.901768,0.701646,0.200122
+repeat,Test 9,2025-09-30,12,pi,stage,0.6,0.7,8290,0.65,0.688179,0.0381785
+repeat,Test 9,2025-09-30,12,pi,stage,0.7,0.8,2890,0.75,0.755363,0.00536332
+repeat,Test 9,2025-09-30,12,pi,stage,0.8,0.9,846,0.88,0.650118,0.229882
+repeat,Test 9,2025-09-30,12,pi,engine,0.1,0.2,3,0.1973,0,0.1973
+repeat,Test 9,2025-09-30,12,pi,engine,0.2,0.3,123,0.24535,0.219512,0.0258382
+repeat,Test 9,2025-09-30,12,pi,engine,0.3,0.4,268,0.364908,0.38806,0.0231519
+repeat,Test 9,2025-09-30,12,pi,engine,0.4,0.5,725,0.453643,0.504828,0.051185
+repeat,Test 9,2025-09-30,12,pi,engine,0.5,0.6,669,0.547567,0.475336,0.0722302
+repeat,Test 9,2025-09-30,12,pi,engine,0.6,0.7,2413,0.667441,0.639039,0.0284021
+repeat,Test 9,2025-09-30,12,pi,engine,0.7,0.8,4880,0.74489,0.736066,0.00882416
+repeat,Test 9,2025-09-30,12,pi,engine,0.8,0.9,2602,0.827894,0.833974,0.00608005
+repeat,Test 9,2025-09-30,12,pi,engine,0.9,1,343,0.931056,0.930029,0.00102711
+repeat,Test 9,2025-09-30,12,pi,type_average,0.7,0.8,12026,0.706481,0.701646,0.00483442
+repeat,Test 9,2025-09-30,12,pi,engine_answered_only,0.1,0.2,3,0.1973,0,0.1973
+repeat,Test 9,2025-09-30,12,pi,engine_answered_only,0.2,0.3,123,0.24535,0.219512,0.0258382
+repeat,Test 9,2025-09-30,12,pi,engine_answered_only,0.3,0.4,268,0.364908,0.38806,0.0231519
+repeat,Test 9,2025-09-30,12,pi,engine_answered_only,0.4,0.5,725,0.453643,0.504828,0.051185
+repeat,Test 9,2025-09-30,12,pi,engine_answered_only,0.5,0.6,669,0.547567,0.475336,0.0722302
+repeat,Test 9,2025-09-30,12,pi,engine_answered_only,0.6,0.7,2413,0.667441,0.639039,0.0284021
+repeat,Test 9,2025-09-30,12,pi,engine_answered_only,0.7,0.8,4880,0.74489,0.736066,0.00882416
+repeat,Test 9,2025-09-30,12,pi,engine_answered_only,0.8,0.9,2602,0.827894,0.833974,0.00608005
+repeat,Test 9,2025-09-30,12,pi,engine_answered_only,0.9,1,343,0.931056,0.930029,0.00102711
+repeat,Test 9,2025-09-30,12,class_action,benchmark,0.9,1,4467,0.901768,0.550481,0.351287
+repeat,Test 9,2025-09-30,12,class_action,stage,0.4,0.5,3090,0.45,0.521036,0.0710356
+repeat,Test 9,2025-09-30,12,class_action,stage,0.6,0.7,885,0.6,0.611299,0.0112994
+repeat,Test 9,2025-09-30,12,class_action,stage,0.7,0.8,492,0.75,0.626016,0.123984
+repeat,Test 9,2025-09-30,12,class_action,engine,0.1,0.2,6,0.184,0,0.184
+repeat,Test 9,2025-09-30,12,class_action,engine,0.2,0.3,375,0.264671,0.253333,0.0113376
+repeat,Test 9,2025-09-30,12,class_action,engine,0.3,0.4,417,0.343085,0.270983,0.0721017
+repeat,Test 9,2025-09-30,12,class_action,engine,0.4,0.5,540,0.452731,0.435185,0.0175456
+repeat,Test 9,2025-09-30,12,class_action,engine,0.5,0.6,750,0.55632,0.545333,0.0109867
+repeat,Test 9,2025-09-30,12,class_action,engine,0.6,0.7,1261,0.646571,0.586836,0.0597352
+repeat,Test 9,2025-09-30,12,class_action,engine,0.7,0.8,542,0.758518,0.771218,0.0126998
+repeat,Test 9,2025-09-30,12,class_action,engine,0.8,0.9,569,0.834478,0.778559,0.0559186
+repeat,Test 9,2025-09-30,12,class_action,engine,0.9,1,7,0.903514,0.857143,0.0463714
+repeat,Test 9,2025-09-30,12,class_action,type_average,0.5,0.6,4467,0.585666,0.550481,0.0351847
+repeat,Test 9,2025-09-30,12,class_action,engine_answered_only,0.1,0.2,6,0.184,0,0.184
+repeat,Test 9,2025-09-30,12,class_action,engine_answered_only,0.2,0.3,375,0.264671,0.253333,0.0113376
+repeat,Test 9,2025-09-30,12,class_action,engine_answered_only,0.3,0.4,417,0.343085,0.270983,0.0721017
+repeat,Test 9,2025-09-30,12,class_action,engine_answered_only,0.4,0.5,540,0.452731,0.435185,0.0175456
+repeat,Test 9,2025-09-30,12,class_action,engine_answered_only,0.5,0.6,750,0.55632,0.545333,0.0109867
+repeat,Test 9,2025-09-30,12,class_action,engine_answered_only,0.6,0.7,1261,0.646571,0.586836,0.0597352
+repeat,Test 9,2025-09-30,12,class_action,engine_answered_only,0.7,0.8,542,0.758518,0.771218,0.0126998
+repeat,Test 9,2025-09-30,12,class_action,engine_answered_only,0.8,0.9,569,0.834478,0.778559,0.0559186
+repeat,Test 9,2025-09-30,12,class_action,engine_answered_only,0.9,1,7,0.903514,0.857143,0.0463714
