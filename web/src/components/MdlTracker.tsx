@@ -1,9 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { PointerEvent, ReactNode } from "react";
 import { getMdlTracker } from "../api";
 import { formatMoney, formatPercent } from "../format";
+import { fmtDate } from "../pipelineText";
 import type { MdlTracker as Tracker, MdlTrackerRow } from "../types";
 import type { PipelineView } from "../usePipeline";
 import { UpdateNote } from "./UpdateNote";
+
+// The "MDL tracker" page, laid out like a stock ticker: a scrolling tape of the biggest
+// movers, a list of MDLs, and a quote page for the one you pick. Always dark, with a soft
+// neon glow. GET /public/mdl-tracker does every calculation (rules in docs/mdl_tracker_plan.md);
+// this page only arranges it. The firm comes from the picker in the top bar.
 
 const PLAN_URL = "https://github.com/MerrimackZach/CollateralMonitor/blob/main/docs/mdl_tracker_plan.md";
 const LANES = ["Emerging", "Growing", "Mature", "Winding down"] as const;
@@ -13,53 +20,152 @@ const LANE_NOTES: Record<string, string> = {
   Mature: "steady, mostly pending",
   "Winding down": "pending falling or mostly gone",
 };
-const TICKER_SIZE = 10;
+const TAPE_SIZE = 10;
 type SortKey = "pending" | "change" | "firm";
 
-// CSS class for a trend label: the colour says how risk is moving.
-const labelClass = (l: string) => `trk-label ${l.toLowerCase().replace(/ /g, "-")}`;
-const laneClass = (l: string) => `trk-lane ${l.toLowerCase().replace(/ /g, "-")}`;
+// A trend label as a CSS class name: the colour says how risk is moving.
+const tone = (label: string) => label.toLowerCase().replace(/ /g, "-");
+const count = (v: number) => v.toLocaleString("en-US");
 const pct = (v: number | null) => (v === null ? "n/a" : `${v >= 0 ? "+" : ""}${Math.round(v * 100)}%`);
-const count = (v: number) => v.toLocaleString();
-const signed = (v: number | null) => (v === null ? "n/a" : `${v >= 0 ? "+" : ""}${v.toLocaleString()}`);
+const signed = (v: number | null) => (v === null ? "n/a" : `${v >= 0 ? "+" : ""}${count(v)}`);
 const arrow = (v: number | null) => (v === null ? "" : v >= 0.1 ? "▲" : v <= -0.1 ? "▼" : "→");
+const monthYear = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { month: "short", year: "numeric" });
 
-// Pending cases at each report as a small line; gaps where the MDL wasn't listed yet.
-function Sparkline({ series, label }: { series: (number | null)[]; label: string }) {
-  const W = 84;
-  const H = 22;
-  const values = series.filter((v): v is number => v !== null);
-  if (values.length < 2) return <span className="muted">-</span>;
-  const lo = Math.min(...values);
+// ---------- the quote chart ----------
+
+interface ChartProps {
+  dates: string[];
+  series: (number | null)[]; // pending at each report; null before the MDL was listed
+  label: string;
+  name: string;
+}
+
+// Pending cases at every report. Point at the chart to read any report's count.
+function QuoteChart({ dates, series, label, name }: ChartProps) {
+  const [hover, setHover] = useState<number | null>(null);
+  const W = 560;
+  const H = 210;
+  const [left, right, top, bottom] = [8, 64, 14, 28];
+  const known = series.flatMap((v, i) => (v === null ? [] : [{ i, v, t: Date.parse(`${dates[i]}T12:00:00`) }]));
+  if (known.length < 2) return <p className="tkp-muted">Not enough reports to draw a chart yet.</p>;
+
+  const t0 = Date.parse(`${dates[0]}T12:00:00`);
+  const t1 = Date.parse(`${dates[dates.length - 1]}T12:00:00`);
+  const values = known.map((p) => p.v);
   const hi = Math.max(...values);
-  const x = (i: number) => (series.length === 1 ? 0 : (i / (series.length - 1)) * W);
-  const y = (v: number) => (hi === lo ? H / 2 : H - 2 - ((v - lo) / (hi - lo)) * (H - 4));
-  const segments: string[][] = [[]];
+  const lo = Math.min(...values);
+  const pad = (hi - lo) * 0.12 || Math.max(1, hi * 0.05);
+  const x = (t: number) => left + ((t - t0) / Math.max(1, t1 - t0)) * (W - left - right);
+  const y = (v: number) => top + (1 - (v - (lo - pad)) / (hi - lo + 2 * pad)) * (H - top - bottom);
+
+  // One line per unbroken run of reports.
+  const runs: string[][] = [[]];
   series.forEach((v, i) => {
-    if (v === null) segments.push([]);
-    else segments[segments.length - 1].push(`${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+    if (v === null) runs.push([]);
+    else runs[runs.length - 1].push(`${x(Date.parse(`${dates[i]}T12:00:00`)).toFixed(1)},${y(v).toFixed(1)}`);
   });
+  const last = known[known.length - 1];
+  const shown = known.find((p) => p.i === hover) ?? last;
+
+  const pick = (e: PointerEvent<SVGSVGElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    const px = ((e.clientX - box.left) / box.width) * W;
+    const nearest = known.reduce((a, b) => (Math.abs(x(b.t) - px) < Math.abs(x(a.t) - px) ? b : a));
+    setHover(nearest.i);
+  };
+
   return (
-    <svg width={W} height={H} className={`trk-spark ${labelClass(label)}`} aria-hidden="true">
-      {segments
-        .filter((s) => s.length > 1)
-        .map((s, i) => (
-          <polyline key={i} points={s.join(" ")} />
+    <div className={`tkp-chart ${tone(label)}`}>
+      <div className="tkp-chart-read" aria-live="polite">
+        {fmtDate(dates[shown.i])}: <b>{count(shown.v)}</b> pending
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" onPointerMove={pick} onPointerLeave={() => setHover(null)}
+        aria-label={`${name}: pending cases from ${fmtDate(dates[known[0].i])} to ${fmtDate(dates[last.i])}`}>
+        {[hi, lo].map((v) => (
+          <g key={v}>
+            <line x1={left} x2={W - right} y1={y(v)} y2={y(v)} className="tkp-grid" />
+            <text x={W - right + 8} y={y(v) + 4} className="tkp-axis">{count(v)}</text>
+          </g>
         ))}
-    </svg>
+        {runs.filter((r) => r.length > 1).map((r, i) => (
+          <polyline key={i} points={r.join(" ")} className="tkp-line" />
+        ))}
+        {hover !== null && <line x1={x(shown.t)} x2={x(shown.t)} y1={top} y2={H - bottom} className="tkp-cross" />}
+        <circle cx={x(shown.t)} cy={y(shown.v)} r={4.5} className="tkp-dot" />
+        <text x={left} y={H - 8} className="tkp-axis">{monthYear(dates[0])}</text>
+        <text x={W - right} y={H - 8} className="tkp-axis" textAnchor="end">{monthYear(dates[dates.length - 1])}</text>
+      </svg>
+    </div>
   );
 }
 
-// The "MDL tracker" page (MDL tracker step 4): which MDLs are growing or winding down,
-// by the rules in docs/mdl_tracker_plan.md, and how much of a firm's value sits in each.
-// GET /public/mdl-tracker does every calculation; this page only arranges it.
-// The firm comes from the picker in the top bar, shared with the Portfolios view.
+// ---------- one MDL's quote page ----------
+
+function Quote({ row, data }: { row: MdlTrackerRow; data: Tracker }) {
+  const firm = data.firm_name;
+  const since = data.year_ago_report ? fmtDate(data.year_ago_report) : "a year ago";
+  const facts: [string, ReactNode][] = [
+    ["Trend", <span className={`trk-pill ${tone(row.label)}`}>{row.label}</span>],
+    ["Stage", row.lane],
+    ["Still pending", row.share_pending === null ? "n/a" : `${formatPercent(row.share_pending)} of all cases`],
+    [
+      "Recovery so far",
+      row.recovery === null
+        ? "not profiled"
+        : `${Math.round(row.recovery * 100)}%${row.recovery_cases !== null && row.recovery_cases < 30 ? " (few cases)" : ""}`,
+    ],
+  ];
+  return (
+    <div className="tkp-quote">
+      <div className="tkp-quote-id">MDL {row.mdl}{row.court ? ` · ${row.court}` : ""}</div>
+      <h3 className="tkp-quote-name">{row.short_name}</h3>
+      <div className="tkp-quote-full">{row.litigation}</div>
+      <div className="tkp-price">
+        <span className="tkp-big">{count(row.pending)}</span>
+        <span className={`tkp-move ${tone(row.label)}`}>
+          {row.change === null ? "new, no count a year ago" : `${arrow(row.change_pct)} ${signed(row.change)} (${pct(row.change_pct)})`}
+        </span>
+      </div>
+      <div className="tkp-muted">cases pending{row.change === null ? "" : `, change since ${since}`}</div>
+
+      <QuoteChart dates={data.report_dates} series={row.series} label={row.label} name={row.short_name} />
+
+      <div className="tkp-facts">
+        {facts.map(([name, value]) => (
+          <div key={name} className="tkp-fact">
+            <div className="tkp-muted">{name}</div>
+            <div className="tkp-fact-value">{value}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className={`tkp-exposure${row.firm_cases > 0 ? " held" : ""}`}>
+        {data.firm_id === null ? (
+          "Pick a firm in the top bar to see its exposure."
+        ) : row.firm_cases > 0 ? (
+          <>
+            <b>{firm} holds {row.firm_cases} case{row.firm_cases === 1 ? "" : "s"} here</b>, worth{" "}
+            {formatMoney(row.firm_value)}: {formatPercent(row.firm_share)} of its present value.
+          </>
+        ) : (
+          `${firm} holds no cases in this MDL.`
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ---------- the page ----------
+
 export function MdlTracker({ firmId, pipeline }: { firmId: number | null; pipeline: PipelineView }) {
   const [data, setData] = useState<Tracker | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sort, setSort] = useState<SortKey>("pending");
+  const [lane, setLane] = useState<string | null>(null); // null: every lane
   const [onlyFirm, setOnlyFirm] = useState(false);
-  const { notice, running, version } = pipeline; // version goes up after a refresh, to reload the table
+  const [picked, setPicked] = useState<string | null>(null);
+  const { notice, running, version } = pipeline; // version goes up after a refresh, to reload
   const changed = notice?.changes.map((c) => c.mdl) ?? []; // MDLs the latest refresh relabelled
 
   useEffect(() => {
@@ -79,166 +185,121 @@ export function MdlTracker({ firmId, pipeline }: { firmId: number | null; pipeli
     };
   }, [firmId, version]);
 
+  const rows = useMemo(
+    () =>
+      (data?.rows ?? [])
+        .filter((r) => (lane === null || r.lane === lane) && (!onlyFirm || r.firm_cases > 0))
+        .sort((a, b) =>
+          sort === "pending"
+            ? b.pending - a.pending
+            : sort === "change"
+              ? (b.change_pct ?? -Infinity) - (a.change_pct ?? -Infinity)
+              : b.firm_share - a.firm_share || b.pending - a.pending,
+        ),
+    [data, lane, onlyFirm, sort],
+  );
+
   if (error) return <p className="error">Could not load the MDL tracker: {error}</p>;
   if (data === null) return <p>Loading…</p>;
   const loading = data.firm_id !== firmId; // showing the previous firm while the next loads
-
   const firmName = data.firm_name ?? "the firm";
-  const rows = [...data.rows]
-    .filter((r) => !onlyFirm || r.firm_cases > 0)
-    .sort((a, b) =>
-      sort === "pending"
-        ? b.pending - a.pending
-        : sort === "change"
-          ? (b.change_pct ?? -Infinity) - (a.change_pct ?? -Infinity)
-          : b.firm_share - a.firm_share,
-    );
+  const row = rows.find((r) => r.mdl === picked) ?? rows[0] ?? null; // keep the pick while it is still listed
   const movers = [...data.rows]
     .filter((r) => r.change_pct !== null)
     .sort((a, b) => Math.abs(b.change_pct ?? 0) - Math.abs(a.change_pct ?? 0))
-    .slice(0, TICKER_SIZE);
-  const maxShare = Math.max(0.0001, ...data.rows.map((r) => r.firm_share));
+    .slice(0, TAPE_SIZE);
   const holdings = Object.fromEntries(data.rows.filter((r) => r.firm_cases > 0).map((r) => [r.mdl, r.firm_share]));
+  const stats: [string, string][] = [
+    ["MDLs tracked", String(data.mdls_tracked)],
+    ["Cases pending", count(data.pending_total)],
+    [`Change since ${data.year_ago_report ? fmtDate(data.year_ago_report) : "a year ago"}`, signed(data.change_total)],
+    [`${firmName} in MDLs`, data.firm_share_in_mdls === null ? "n/a" : `${formatPercent(data.firm_share_in_mdls)} of value`],
+  ];
 
   return (
-    <section className="trk">
+    <section className={`tkp${loading ? " tkp-loading" : ""}`}>
       {notice && !running && (
         <UpdateNote notice={notice} onDismiss={pipeline.dismiss} holdings={holdings} firmName={data.firm_name} />
       )}
 
+      <div className="tkp-stats">
+        <span className="tkp-muted">{fmtDate(data.latest_report)} JPML report</span>
+        {stats.map(([name, value]) => (
+          <span key={name} className="tkp-stat">
+            <span className="tkp-muted">{name}</span> <b>{value}</b>
+          </span>
+        ))}
+      </div>
+
       {movers.length > 0 && (
-        <div className="trk-ticker" aria-label="Biggest movers">
-          <div className="trk-ticker-track">
+        <div className="tkp-tape" aria-label="Biggest movers in the last year">
+          <div className="tkp-tape-track">
             {[...movers, ...movers].map((r, i) => (
-              <span key={i} className="trk-tick">
-                {r.mdl} {r.short_name}{" "}
-                <b className={labelClass(r.label)}>
-                  {arrow(r.change_pct)} {pct(r.change_pct)}
-                </b>
+              <span key={i} aria-hidden={i >= movers.length}>
+                {r.mdl} {r.short_name} {count(r.pending)}{" "}
+                <b className={`tkp-move ${tone(r.label)}`}>{arrow(r.change_pct)} {pct(r.change_pct)}</b>
               </span>
             ))}
           </div>
         </div>
       )}
 
-      <div className="trk-tiles">
-        <div className="trk-tile blue">
-          <div className="trk-tile-label">MDLs tracked</div>
-          <div className="trk-tile-value">{data.mdls_tracked}</div>
-          <div className="trk-tile-note">500+ pending, or held by a demo firm</div>
+      <div className="tkp-controls">
+        <div className="tkp-lanes" role="group" aria-label="Stage lane">
+          {[null, ...LANES].map((l) => (
+            <button key={l ?? "all"} aria-pressed={lane === l} onClick={() => setLane(l)}
+              title={l ? LANE_NOTES[l] : "Every stage"}>
+              {l ?? "All"} <span className="tkp-muted">{data.rows.filter((r) => l === null || r.lane === l).length}</span>
+            </button>
+          ))}
         </div>
-        <div className="trk-tile violet">
-          <div className="trk-tile-label">Cases pending</div>
-          <div className="trk-tile-value">{count(data.pending_total)}</div>
-          <div className="trk-tile-note">in the tracked MDLs</div>
-        </div>
-        <div className="trk-tile orange">
-          <div className="trk-tile-label">Change since {data.year_ago_report ?? "a year ago"}</div>
-          <div className="trk-tile-value">{signed(data.change_total)}</div>
-          <div className="trk-tile-note">net: new cases minus cases that left</div>
-        </div>
-        <div className="trk-tile aqua">
-          <div className="trk-tile-label">{firmName} in MDLs</div>
-          <div className="trk-tile-value">
-            {data.firm_share_in_mdls === null ? "n/a" : formatPercent(data.firm_share_in_mdls)}
-          </div>
-          <div className="trk-tile-note">of its present value</div>
-        </div>
-      </div>
-
-      <div className="trk-head">
-        <h3>Docket tracker</h3>
-        <div className="trk-controls">
+        <div className="tkp-controls-right">
           <label>
-            Sort by{" "}
+            Sort{" "}
             <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
               <option value="pending">Cases pending</option>
               <option value="change">Change</option>
               <option value="firm">{firmName}'s share</option>
             </select>
           </label>
-          <label className="cmp-check">
-            <input type="checkbox" checked={onlyFirm} onChange={(e) => setOnlyFirm(e.target.checked)} />
-            Only MDLs {firmName} holds
+          <label>
+            <input type="checkbox" checked={onlyFirm} onChange={(e) => setOnlyFirm(e.target.checked)} /> Only{" "}
+            {firmName}'s MDLs
           </label>
         </div>
       </div>
-      <table className={`table trk-table${loading ? " trk-loading" : ""}`}>
-        <thead>
-          <tr>
-            <th>MDL</th>
-            <th className="num">Pending</th>
-            <th className="num">Change</th>
-            <th>
-            {data.report_dates[0]?.slice(0, 4)} to {data.latest_report.slice(0, 4)}
-          </th>
-            <th>Trend</th>
-            <th>{firmName}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r: MdlTrackerRow) => (
-            <tr key={r.mdl}>
-              <td>
-                <div>
-                  {changed.includes(r.mdl) && (
-                    <span className="trk-changed" title="Label or lane changed in the latest refresh" />
-                  )}
-                  {r.mdl} {r.short_name}
-                </div>
-                <div className="trk-sub">
-                  {r.court ?? "court not profiled"} · recovery so far{" "}
-                  {r.recovery === null ? "not profiled" : `${Math.round(r.recovery * 100)}%`}
-                  {r.recovery !== null && r.recovery_cases !== null && r.recovery_cases < 30 ? " (few cases)" : ""}
-                </div>
-              </td>
-              <td className="num">{count(r.pending)}</td>
-              <td className={`num ${labelClass(r.label)}`}>
-                {signed(r.change)}
-                <div className="trk-sub">{pct(r.change_pct)}</div>
-              </td>
-              <td>
-                <Sparkline series={r.series} label={r.label} />
-              </td>
-              <td>
-                <span className={`trk-pill ${labelClass(r.label)}`}>{r.label}</span>
-              </td>
-              <td>
-                {r.firm_cases === 0 ? (
-                  <span className="muted">none</span>
-                ) : (
-                  <div className="trk-share" title={`${r.firm_cases} cases, ${formatMoney(r.firm_value)}`}>
-                    <div className="trk-share-bar" style={{ width: `${(r.firm_share / maxShare) * 100}%` }} />
-                    <span>{formatPercent(r.firm_share)}</span>
-                  </div>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {lane && <p className="tkp-muted tkp-lane-note">{lane}: {LANE_NOTES[lane]}</p>}
 
-      <h3>Stage lanes</h3>
-      <div className="trk-lanes">
-        {LANES.map((lane) => (
-          <div key={lane} className={laneClass(lane)}>
-            <div className="trk-lane-name">{lane}</div>
-            <div className="trk-lane-note">{LANE_NOTES[lane]}</div>
-            {data.rows
-              .filter((r) => r.lane === lane)
-              .map((r) => (
-                <span key={r.mdl} className={`trk-chip${r.firm_cases > 0 ? " held" : ""}`} title={r.litigation}>
-                  {r.mdl} {r.short_name}
+      {row === null ? (
+        <p className="tkp-empty">No MDLs match. Try another stage, or show every firm's MDLs.</p>
+      ) : (
+        <div className="tkp-body">
+          <div className="tkp-list">
+            {rows.map((r) => (
+              <button key={r.mdl} className="tkp-row" aria-pressed={r.mdl === row.mdl} onClick={() => setPicked(r.mdl)}>
+                <span className="tkp-row-name">
+                  {changed.includes(r.mdl) && <span className="trk-changed" title="Label or lane changed in the latest refresh" />}
+                  {r.short_name}
                 </span>
-              ))}
+                <span className="tkp-row-num">{count(r.pending)}</span>
+                <span className="tkp-muted">
+                  MDL {r.mdl}
+                  {r.firm_cases > 0 && <span className="tkp-held"> · {formatPercent(r.firm_share)}</span>}
+                </span>
+                <span className={`tkp-move ${tone(r.label)}`}>{arrow(r.change_pct)} {pct(r.change_pct)}</span>
+              </button>
+            ))}
           </div>
-        ))}
-      </div>
-      <p className="muted">
-        Outlined chips are MDLs {firmName} holds cases in. Labels and lanes follow rules written before the
-        code (<a href={PLAN_URL}>the plan</a>) and describe JPML pending counts only: a falling count can mean
-        settlements, dismissals or cases sent back to their home courts. Recovery comes from federal court
-        data, for MDLs with 500 or more cases there.
+          <Quote row={row} data={data} />
+        </div>
+      )}
+
+      <p className="tkp-muted tkp-foot">
+        Violet percentages show {firmName}'s share of value in an MDL. Colors follow the trend label: red and orange
+        mean pending is growing, green means it is falling. Labels and lanes follow rules written before the code
+        (<a href={PLAN_URL}>the plan</a>) and describe JPML pending counts only: a falling count can mean settlements,
+        dismissals or cases sent back to their home courts. Recovery comes from federal court data, for MDLs with 500
+        or more cases there.
       </p>
     </section>
   );
