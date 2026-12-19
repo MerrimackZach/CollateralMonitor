@@ -209,3 +209,14 @@ Each firm's page shows the safe, middle and aggressive borrowing bases side by s
 - The slider has no probability attached: "25" is a quarter of the way from safe to aggressive, not a 25% chance.
 
 Built with the safe, middle and aggressive cases in steps 5 and 6.
+
+## Addendum 3, 2026-12-18: details for step 3 (written before any step 3 code)
+
+No recalibration result has been seen. These settle points the plan left open:
+
+1. **Evidence for recovery.** A cell's *n* for recovery is the effective number of groups among its cases that ended with a known outcome, since only those say anything about recovery. Timing keeps the cell's effective groups over all its cases.
+2. **Near-ties.** "Within 1% of the best score" means no more than 1.01 times the best average Brier score. "Never" counts as the largest *k*.
+3. **The blend at 12 and 24 months** is Z × the public curve's share ending by then + (1 − Z) × today's stage model's figure, so at Z = 0 it equals today's model exactly.
+4. **What is scored.** Test 10 leaves out cases that moved to another court within the window, as the backtest did. Test 11 scores cases that ended within the window.
+5. **The comparable-cases engine** is reported only. Where it has no answer, today's stage model's figure is used.
+6. **The rehearsal** runs on entirely invented cases, with invented dates as well as endings, so it shows nothing about the real file. The backtest's rehearsal kept real dates, which leaked some real information (see the backtest plan's addendum).

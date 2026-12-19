@@ -87,6 +87,7 @@ class Cell:
     ended: int
     groups: int
     effective_groups: float
+    recovery_groups: float = 0.0  # effective groups among the cases that ended with a known outcome
 
 
 def measure(cases: pd.DataFrame, case_type: str, stage: str) -> Cell:
@@ -97,12 +98,14 @@ def measure(cases: pd.DataFrame, case_type: str, stage: str) -> Cell:
     month_ends = np.floor(np.arange(MONTHS + 1) * MONTH_DAYS)
     month_ends = month_ends[month_ends <= days.max()]
     recovered = cases.loc[ended, "recovered"].dropna()
+    judged = cases.loc[recovered.index, "group"]
     return Cell(
         case_type=case_type, stage=stage,
         observed=tuple(share_open_at(times, share, d) for d in month_ends),
         recovery=float(recovered.mean()) if len(recovered) else None,
         cases=len(cases), ended=int(ended.sum()), groups=int(cases["group"].nunique()),
         effective_groups=effective_groups(cases["group"]),
+        recovery_groups=effective_groups(judged),
     )
 
 
