@@ -39,6 +39,39 @@ class Curve:
         """Chance of ending in the next `months`."""
         return 1 - self.share_open[months]
 
+    def mean_years(self) -> float:
+        """Average time until a case ends: the area under the curve, month by month."""
+        s = np.asarray(self.share_open)
+        return float(((s[:-1] + s[1:]) / 2).sum() / 12)
+
+    def discount_factor(self, annual_rate: float) -> float:
+        """The present value of $1 paid when the case ends, averaged over every month it might end.
+
+        A case ending in month m is discounted for m/12 years. Whatever is still open after
+        30 years is treated as ending then.
+        """
+        s = np.asarray(self.share_open)
+        months = np.arange(1, MONTHS + 1)
+        ends = s[:-1] - s[1:]  # share ending in each month
+        later = (1 + annual_rate) ** (-months / 12)
+        return float((ends * later).sum() + s[-1] * later[-1])
+
+    def years_at(self, quantiles: np.ndarray) -> np.ndarray:
+        """The time by which each given share of cases has ended (the curve read backwards).
+
+        A quantile of 0.3 gives the moment 30% have ended, between months by straight line.
+        Past 30 years, the answer is 30 years.
+        """
+        ended = 1 - np.asarray(self.share_open)
+        q = np.asarray(quantiles, dtype=float)
+        after = np.searchsorted(ended, q, side="left")  # first month by which this share has ended
+        before = np.clip(after - 1, 0, MONTHS)
+        inside = np.clip(after, 0, MONTHS)
+        step = ended[inside] - ended[before]
+        part = np.divide(q - ended[before], step, out=np.ones_like(q), where=step > 0)
+        months = np.where(after == 0, 0.0, before + np.clip(part, 0, 1))
+        return np.where(after > MONTHS, MONTHS, months) / 12
+
     def median_months(self) -> int | None:
         """The first month by which half the cases have ended; None if that takes over 30 years."""
         reached = np.flatnonzero(np.asarray(self.share_open) <= 0.5)

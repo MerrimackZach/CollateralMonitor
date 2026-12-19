@@ -28,11 +28,17 @@ def value_case(
 ) -> CaseValuation:
     """expected fee = probability x projected fee
     present value = expected fee / (1 + discount rate) ^ years remaining
+
+    With a timing curve (a recalibrated version), the discount is averaged over every
+    month the case might end instead of taken at one expected time.
     """
     outlook = model.outlook(case)
     expected_fee = case.projected_fee * outlook.probability
-    discount_factor = (Decimal(1) + discount_rate) ** outlook.years_remaining
-    present_value = expected_fee / discount_factor
+    if outlook.curve is None:
+        discount_factor = (Decimal(1) + discount_rate) ** outlook.years_remaining
+        present_value = expected_fee / discount_factor
+    else:
+        present_value = expected_fee * Decimal(repr(outlook.curve.discount_factor(float(discount_rate))))
     return CaseValuation(
         expected_fee=expected_fee.quantize(CENTS),
         present_value=present_value.quantize(CENTS),

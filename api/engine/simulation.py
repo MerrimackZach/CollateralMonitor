@@ -4,7 +4,9 @@ from dataclasses import dataclass
 from statistics import NormalDist
 
 import numpy as np
+from scipy.special import ndtr  # standard normal CDF, for whole arrays at once
 
+from engine.curves import Curve
 from engine.inputs import CaseInput
 from engine.scenario_caps import Bucket, CapRules, cap_one_case, counted_from_buckets
 from engine.transition import TransitionModel
@@ -24,6 +26,7 @@ class SimCase:
     # Only the exact covenant test reads these two (see engine/scenario_caps.py).
     case_type: str = ""
     jurisdiction: str = ""
+    curve: Curve | None = None  # a recalibrated version's timing; None means today's lognormal
 
 
 DURATION_SIGMA = 0.5  # how spread out resolution times are
@@ -60,9 +63,14 @@ def simulate_case(
         luck = math.sqrt(correlation) * shock + math.sqrt(1.0 - correlation) * own_luck
     won = luck < _win_cutoff(case.win_prob)
 
-    # Resolution time: lognormal, centered so the average equals mean_years
-    mu = np.log(case.mean_years) - DURATION_SIGMA**2 / 2
-    years = rng.lognormal(mu, DURATION_SIGMA, n_scenarios)
+    if case.curve is None:
+        # Resolution time: lognormal, centered so the average equals mean_years
+        mu = np.log(case.mean_years) - DURATION_SIGMA**2 / 2
+        years = rng.lognormal(mu, DURATION_SIGMA, n_scenarios)
+    else:
+        # Read off the curve, using the same random draws a lognormal would have used, so a
+        # change of assumptions changes the timing and not the luck.
+        years = case.curve.years_at(ndtr(rng.standard_normal(n_scenarios)))
 
     if case.fee_low == case.fee_high:
         fees = np.full(n_scenarios, case.fee_mode)
@@ -238,6 +246,7 @@ def build_sim_cases(cases: list[CaseInput], model: TransitionModel) -> list[SimC
                 group=case.case_type,  # mass torts shocked together, etc.
                 case_type=case.case_type,
                 jurisdiction=case.jurisdiction,
+                curve=outlook.curve,
             )
         )
     return sim_cases

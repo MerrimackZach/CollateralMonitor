@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import Protocol
 
+from engine.curves import Curve
 from engine.inputs import CaseInput
 
 
@@ -9,6 +10,9 @@ from engine.inputs import CaseInput
 class StageOutlook:
     probability: Decimal  # chance of a recovery (win or settlement)
     years_remaining: Decimal  # expected time until resolution
+    # When set, timing follows this curve (a recalibrated version) instead of a lognormal
+    # around years_remaining, and present value averages the discount over the curve.
+    curve: Curve | None = None
 
 
 class TransitionModel(Protocol):
@@ -48,3 +52,26 @@ class LookupTransitionModel:
             raise ValueError(
                 f"No assumptions for {case.case_type!r} at stage {case.stage!r}"
             ) from None
+
+
+class CurveTransitionModel:
+    """A recalibrated version: a timing curve and a recovery chance per case type and stage.
+
+    Built from an approved assumption version (docs/recalibration_plan.md). Cells it does not
+    hold fall back to the baseline model, so a version can change some cells and not others.
+    """
+
+    def __init__(self, cells: dict[tuple[str, str], tuple[Curve, Decimal]], fallback: TransitionModel | None = None):
+        self.cells = cells
+        self.fallback = fallback or LookupTransitionModel()
+
+    def outlook(self, case: CaseInput) -> StageOutlook:
+        cell = self.cells.get((case.case_type, case.stage))
+        if cell is None:
+            return self.fallback.outlook(case)
+        curve, probability = cell
+        return StageOutlook(
+            probability=probability,
+            years_remaining=Decimal(str(round(curve.mean_years(), 4))),
+            curve=curve,
+        )
