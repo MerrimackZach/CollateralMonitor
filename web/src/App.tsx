@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { listFirms } from "./api";
+import { DataRing } from "./components/DataRing";
 import { FirmPanel } from "./components/FirmPanel";
 import { MdlTracker } from "./components/MdlTracker";
 import { PublicData } from "./components/PublicData";
 import type { CaseSeed, Firm } from "./types";
+import { usePipeline } from "./usePipeline";
 import "./App.css";
 
 type View = "portfolios" | "public" | "tracker";
@@ -18,6 +20,7 @@ function App() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<View>("portfolios");
+  const pipeline = usePipeline(); // data freshness and Refresh, shared by every tab
   // A portfolio case sent to the Compare form; key changes on every click so the form starts fresh.
   const [seed, setSeed] = useState<{ case: CaseSeed; key: number } | null>(null);
 
@@ -39,9 +42,12 @@ function App() {
 
   return (
     <main className="app">
-      <header>
-        <h1>Litigation Portfolio Collateral Monitor</h1>
-        <p className="subtitle">Synthetic data only</p>
+      <header className="page-head">
+        <div>
+          <h1>Litigation Portfolio Collateral Monitor</h1>
+          <p className="subtitle">Synthetic data only</p>
+        </div>
+        <DataRing view={pipeline} />
       </header>
 
       {/* Tabs on the left; the firm picker on the right, shared by every view that shows a firm. */}
@@ -78,7 +84,7 @@ function App() {
 
       {error && <p className="error">Could not load data: {error}</p>}
       {view === "public" && <PublicData seed={seed} />}
-      {view === "tracker" && <MdlTracker firmId={selectedId} />}
+      {view === "tracker" && <MdlTracker firmId={selectedId} pipeline={pipeline} />}
       {view === "portfolios" && selectedId !== null && (
         <FirmPanel firmId={selectedId} onCompare={compareCase} />
       )}

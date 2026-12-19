@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { getMdlTracker } from "../api";
 import { formatMoney, formatPercent } from "../format";
 import type { MdlTracker as Tracker, MdlTrackerRow } from "../types";
-import { DataPipeline } from "./DataPipeline";
+import type { PipelineView } from "../usePipeline";
+import { UpdateNote } from "./UpdateNote";
 
 const PLAN_URL = "https://github.com/MerrimackZach/CollateralMonitor/blob/main/docs/mdl_tracker_plan.md";
 const LANES = ["Emerging", "Growing", "Mature", "Winding down"] as const;
@@ -53,14 +54,13 @@ function Sparkline({ series, label }: { series: (number | null)[]; label: string
 // by the rules in docs/mdl_tracker_plan.md, and how much of a firm's value sits in each.
 // GET /public/mdl-tracker does every calculation; this page only arranges it.
 // The firm comes from the picker in the top bar, shared with the Portfolios view.
-export function MdlTracker({ firmId }: { firmId: number | null }) {
+export function MdlTracker({ firmId, pipeline }: { firmId: number | null; pipeline: PipelineView }) {
   const [data, setData] = useState<Tracker | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sort, setSort] = useState<SortKey>("pending");
   const [onlyFirm, setOnlyFirm] = useState(false);
-  const [version, setVersion] = useState(0); // goes up after a refresh, to reload the table
-  const reload = useCallback(() => setVersion((v) => v + 1), []);
-  const [changed, setChanged] = useState<string[]>([]); // MDLs the latest refresh relabelled
+  const { notice, running, version } = pipeline; // version goes up after a refresh, to reload the table
+  const changed = notice?.changes.map((c) => c.mdl) ?? []; // MDLs the latest refresh relabelled
 
   useEffect(() => {
     let cancelled = false;
@@ -102,7 +102,9 @@ export function MdlTracker({ firmId }: { firmId: number | null }) {
 
   return (
     <section className="trk">
-      <DataPipeline onRefreshed={reload} onChanges={setChanged} holdings={holdings} firmName={data.firm_name} />
+      {notice && !running && (
+        <UpdateNote notice={notice} onDismiss={pipeline.dismiss} holdings={holdings} firmName={data.firm_name} />
+      )}
 
       {movers.length > 0 && (
         <div className="trk-ticker" aria-label="Biggest movers">
