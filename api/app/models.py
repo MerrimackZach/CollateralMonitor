@@ -1,7 +1,16 @@
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 
-from sqlalchemy import Date, ForeignKey, Numeric, String, UniqueConstraint
+from sqlalchemy import (
+    JSON,
+    Date,
+    DateTime,
+    ForeignKey,
+    Numeric,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -89,3 +98,28 @@ class Valuation(Base):
     run_date: Mapped[date] = mapped_column(Date)
     expected_fee: Mapped[Decimal] = mapped_column(Numeric(14, 2))
     present_value: Mapped[Decimal] = mapped_column(Numeric(14, 2))
+
+
+class AssumptionVersion(Base):
+    """A dated set of assumptions: recovery chance and timing per case type and stage.
+
+    Version 1 is docs/assumptions.md. A recalibration adds a proposed version; a person
+    approves or rejects it, and the most recently approved version is the one in force.
+    A decided version never changes (docs/recalibration_plan.md).
+    """
+
+    __tablename__ = "assumption_versions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)  # the version number
+    status: Mapped[str] = mapped_column(String(10))  # proposed, approved or rejected
+    description: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    based_on: Mapped[int | None] = mapped_column(ForeignKey("assumption_versions.id"))  # in force when proposed
+    data_end: Mapped[date | None] = mapped_column(Date)  # last day of court data used
+    source_sha256: Mapped[str | None] = mapped_column(String(64))  # fingerprint of that data file
+    k_timing: Mapped[str | None] = mapped_column(String(10))
+    k_recovery: Mapped[str | None] = mapped_column(String(10))
+    cells: Mapped[list] = mapped_column(JSON)  # engine.assumptions.cells_to_json, plus how each was reached
+    decided_by: Mapped[str | None] = mapped_column(String(100))  # typed in: the app has no sign-in yet
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    reason: Mapped[str | None] = mapped_column(Text)

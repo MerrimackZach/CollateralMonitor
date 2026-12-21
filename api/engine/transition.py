@@ -40,13 +40,25 @@ _YEARS = {
 
 
 class LookupTransitionModel:
-    """Baseline model: probability and duration looked up by case type and stage."""
+    """Baseline model: probability and duration looked up by case type and stage.
+
+    With no tables it uses the values above (assumption version 1). An assumption version
+    passes its own tables, as text, so the figures stay exact decimals.
+    """
+
+    def __init__(
+        self,
+        probability: dict[str, dict[str, str]] | None = None,
+        years: dict[str, dict[str, str]] | None = None,
+    ):
+        self.probability = probability or _PROBABILITY
+        self.years = years or _YEARS
 
     def outlook(self, case: CaseInput) -> StageOutlook:
         try:
             return StageOutlook(
-                probability=Decimal(_PROBABILITY[case.case_type][case.stage]),
-                years_remaining=Decimal(_YEARS[case.case_type][case.stage]),
+                probability=Decimal(self.probability[case.case_type][case.stage]),
+                years_remaining=Decimal(self.years[case.case_type][case.stage]),
             )
         except KeyError:
             raise ValueError(
@@ -61,7 +73,11 @@ class CurveTransitionModel:
     hold fall back to the baseline model, so a version can change some cells and not others.
     """
 
-    def __init__(self, cells: dict[tuple[str, str], tuple[Curve, Decimal]], fallback: TransitionModel | None = None):
+    def __init__(
+        self,
+        cells: dict[tuple[str, str], tuple[Curve, Decimal]],
+        fallback: TransitionModel | None = None,
+    ):
         self.cells = cells
         self.fallback = fallback or LookupTransitionModel()
 
