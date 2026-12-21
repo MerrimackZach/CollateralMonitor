@@ -10,6 +10,7 @@ from app.cases import router as cases_router
 from app.compare_routes import router as compare_router
 from app.concentration import router as concentration_router
 from app.deps import SessionDep, get_firm_or_404
+from app.lending_range import router as lending_range_router
 from app.mdl_tracker_routes import router as mdl_tracker_router
 from app.models import Case, Facility, Firm
 from app.pipeline_routes import router as pipeline_router
@@ -45,6 +46,7 @@ app.include_router(compare_router)
 app.include_router(mdl_tracker_router)
 app.include_router(pipeline_router)
 app.include_router(assumption_router)
+app.include_router(lending_range_router)
 
 
 @app.get("/health")

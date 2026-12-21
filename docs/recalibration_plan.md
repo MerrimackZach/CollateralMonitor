@@ -238,3 +238,15 @@ No recalibration result has been seen. These settle points the plan left open:
 5. **Firms.** Every firm with a facility is reviewed, not only the three demo firms.
 6. **Approving.** A name is always required. A written reason is required when any firm's borrowing base rises, by even one cent. The review is worked out again at the moment of approval, from the firms in the database then, so a rise that appeared after the proposal was made still needs a reason. Rejecting needs a name; a reason is optional but stored if given.
 7. **Still to come (step 5c):** the safe, middle and aggressive range and the slider positions, as set out in addenda 1 and 2.
+
+## Addendum 5, 2026-12-20: details for step 5c
+
+**When this was written.** After the public data's ends were computed and one trial run of the range on the synthetic demo firms. That run showed Alpha's loan ($1.5M) above its safe borrowing base. Nothing here changes the plan's definitions in addenda 1 and 2. These points settle how they are computed and shown.
+
+1. **The ends.** In each cell, whole groups are redrawn 1,000 times with seed 42, separately for each cell. Each redraw's curve is continued past the data with the same assumed tail as the proposal's curves. Then the 10th and 90th percentiles are taken month by month: the 10th of the share still open is the fast end, and the 90th is the slow end. The redraws reuse each group's endings counted by day. A test checks that drawing every group once gives exactly the cell's own Kaplan–Meier curve and recovery rate. The ends are stored in `validation/output/public_ranges.json`, which the app reads.
+2. **Safe and aggressive always use curves.** Where the middle has none (version 1), safe and aggressive are still discounted over the months. Step 5b's "discounting" line shows how small that difference is.
+3. **Slider.** Position 50 is the middle version itself, unchanged, so the official figure is never recomputed in a different way. Other positions mix recovery chances (rounded to 4 decimal places) and curves, month by month, between the neighboring ends.
+4. **Covenant status at slider positions** leaves out the simulated breach check, so all 21 positions stay quick. The three fixed figures (safe, middle and aggressive) include it, as the dashboard does.
+5. **The review** now shows each firm's safe borrowing base with the proposal as the middle, and whether the loan would be above it ("watch").
+6. **Until step 6**, the rest of the dashboard still uses version 1 directly, so the range's middle matches it only while version 1 is in force.
+7. **What the ends show.** Mass torts have the widest ranges (recovery from about 49% to 97% at settlement talks), because a few large MDLs hold most of their cases. That is the "where we know least, the range is widest" case the plan expected.

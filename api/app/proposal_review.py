@@ -13,6 +13,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.analytics import ALERT_CORRELATIONS, ALERT_SCENARIOS, ALERT_SEED
+from app.lending_range import ranges_for
 from app.models import AssumptionVersion, Facility, Firm
 from app.services import load_case_inputs, load_facility_terms
 from engine import review as rv
@@ -39,6 +40,8 @@ class FirmReview:
     after: rv.FirmFigures
     steps: list[StepEffect]  # add up exactly to after - before
     half_tail_borrowing_base: Decimal  # the proposal with every assumed tail at half speed
+    safe_borrowing_base: Decimal  # the safe case with this version as the middle (addendum 1)
+    watch: bool  # the loan would be above the safe borrowing base
     borrowing_base_rises: bool
     covenant_changes: bool
 
@@ -74,6 +77,7 @@ def review_version(session: Session, version: AssumptionVersion, in_force_id: in
     after = cells_from_json(version.cells)
     stages = rv.attribution_cells(before, after)
     half = rv.half_tail_cells(version.cells)
+    safe, _ = ranges_for(after)
     sim = {"correlations": ALERT_CORRELATIONS, "n_scenarios": ALERT_SCENARIOS, "seed": ALERT_SEED}
 
     warnings = []
@@ -100,6 +104,7 @@ def review_version(session: Session, version: AssumptionVersion, in_force_id: in
             for step, a, b in zip(rv.STEPS, bases, bases[1:])
         ]
         rises = new.borrowing_base > old.borrowing_base
+        safe_base = rv.borrowing_base(cases, safe, terms)[0].borrowing_base
         changes = new.covenant_level != old.covenant_level
         if rises:
             warnings.append(ReviewWarning("borrowing_base_rises", f"{firm.name}: borrowing base rises from "
@@ -110,6 +115,7 @@ def review_version(session: Session, version: AssumptionVersion, in_force_id: in
         firms.append(FirmReview(
             firm_id=firm.id, name=firm.name, outstanding=terms.outstanding, before=old, after=new,
             steps=steps, half_tail_borrowing_base=rv.borrowing_base(cases, half, terms)[0].borrowing_base,
+            safe_borrowing_base=safe_base, watch=terms.outstanding > safe_base,
             borrowing_base_rises=rises, covenant_changes=changes,
         ))
 
@@ -143,6 +149,8 @@ def review_text(r: ProposalReview) -> str:
         for s in f.steps:
             lines.append(f"    from {s.step:12} present value {s.present_value:+14,.0f}   borrowing base {s.borrowing_base:+12,.0f}")
         lines.append(f"  borrowing base with every assumed tail at half speed: {_money(f.half_tail_borrowing_base)}")
+        watch = "  (the loan is above it: watch)" if f.watch else ""
+        lines.append(f"  safe borrowing base under this version: {_money(f.safe_borrowing_base)}{watch}")
     lines += ["", "Warnings:" if r.warnings else "No warnings."]
     lines += [f"  - {w.message}" for w in r.warnings]
     if r.reason_required:
