@@ -43,6 +43,8 @@ def test_blend_by_hand(invented):
     row = by_key(rp.build(invented, end, 0, 10, decisions))[("pi", "filed")]
     # k = 0 for timing: the curve is the data's, rounded to 6 decimals
     assert row["curve"] == pytest.approx(curve_from_data(cell.observed).share_open, abs=5e-7)
+    half = curve_from_data(cell.observed, tail_speed=0.5).share_open
+    assert row["detail"]["curve_half_tail"] == pytest.approx(half, abs=5e-7)
     z = credibility(cell.recovery_groups, 10)
     assert float(row["probability"]) == pytest.approx(z * cell.recovery + (1 - z) * 0.65, abs=1e-4)
     assert float(row["years"]) == pytest.approx(cells_from_json([row])[0].curve.mean_years(), abs=1e-4)

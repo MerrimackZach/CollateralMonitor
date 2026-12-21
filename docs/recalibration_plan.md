@@ -220,3 +220,21 @@ No recalibration result has been seen. These settle points the plan left open:
 4. **What is scored.** Test 10 leaves out cases that moved to another court within the window, as the backtest did. Test 11 scores cases that ended within the window.
 5. **The comparable-cases engine** is reported only. Where it has no answer, today's stage model's figure is used.
 6. **The rehearsal** runs on entirely invented cases, with invented dates as well as endings, so it shows nothing about the real file. The backtest's rehearsal kept real dates, which leaked some real information (see the backtest plan's addendum).
+
+## Addendum 4, 2026-12-20: details for step 5b
+
+**When this was written.** After step 5a's proposal figures were seen (including each cell's share still open where the data ends), and after one trial run of the review on the synthetic demo firms. That run showed Alpha's borrowing base rising by about $32,000 and Bravo's and Charlie's falling. None of these points changes which assumptions the proposal holds. They settle how the review shows them and how a version is approved.
+
+1. **Version numbers.** A version is numbered one after the highest stored so far, not by the database's counter. Postgres never reuses a counter value, so rolled-back test inserts left a gap (the first real proposal was stored as version 8). A proposal nobody has decided can be **withdrawn** (deleted), which frees its number. A decided version is never deleted or changed.
+2. **What caused the change.** Four sets of assumptions are valued in order:
+   - before;
+   - discounting: where a cell gains a curve, its old timing written as a monthly curve, so the timing is the same but the discount is averaged over the months;
+   - timing: the new curve with the old recovery chance;
+   - after.
+
+   Each step's effect is the difference from the one before, so the three always add up to the total change. If the order changed, the split would change too. This order is fixed here.
+3. **Tail warning.** A changed curve is flagged when **25% or more** of its cases are still open where the court data ends. This threshold was chosen after seeing the shares: on the current proposal it flags class action and personal injury settlement talks (31.8% and 39.2%), and any threshold above 19.8%, up to 31.8%, would flag the same two. So for every firm the review also shows the borrowing base with every assumed tail at half speed, with no threshold, so the reader can judge how much leans on the tail.
+4. **Covenant status** means the dashboard's level (ok, watch or breach), using the same simulation as the dashboard: 10,000 scenarios, the moderate correlations and seed 42. Before and after use the same draws.
+5. **Firms.** Every firm with a facility is reviewed, not only the three demo firms.
+6. **Approving.** A name is always required. A written reason is required when any firm's borrowing base rises, by even one cent. The review is worked out again at the moment of approval, from the firms in the database then, so a rise that appeared after the proposal was made still needs a reason. Rejecting needs a name; a reason is optional but stored if given.
+7. **Still to come (step 5c):** the safe, middle and aggressive range and the slider positions, as set out in addenda 1 and 2.

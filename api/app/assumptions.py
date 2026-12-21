@@ -3,30 +3,49 @@
 Rules:
 - The version in force is the most recently approved one. Version 1 is today's assumptions.
 - A new version starts as "proposed" and records the version in force at the time (based_on).
+- Versions are numbered one after the highest so far, so the history has no gaps.
 - One proposal waits at a time: decide it before making another.
-- A decided version never changes.
-
-Approving and rejecting come with the before-and-after view (step 5b).
+- Approving needs a name, and a written reason if any firm's borrowing base would rise.
+  Names are typed in, not verified: the app has no sign-in yet.
+- A proposal compared with a version no longer in force cannot be approved.
+- A decided version never changes. A proposal nobody has decided can be withdrawn (deleted).
 
 From the repository root, with the containers running:
 
     docker compose exec api python -m app.assumptions list
     docker compose exec api python -m app.assumptions propose /validation/output/recalibration_proposal.json
+    docker compose exec api python -m app.assumptions review 2
+    docker compose exec api python -m app.assumptions approve 2 --by "Your Name" --reason "Why"
+    docker compose exec api python -m app.assumptions reject 2 --by "Your Name" --reason "Why"
+    docker compose exec api python -m app.assumptions withdraw 2
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.database import SessionLocal
 from app.models import AssumptionVersion
 from engine.assumptions import cells_from_json, model_from_cells
 from engine.transition import TransitionModel
+
+
+class VersionNotFound(LookupError):
+    pass
+
+
+class VersionConflict(ValueError):
+    """The version is in the wrong state for this: already decided, out of date, or another is waiting."""
+
+
+class ReasonRequired(ValueError):
+    """A name, or a written reason, is missing."""
 
 
 def in_force(session: Session) -> AssumptionVersion:
@@ -50,13 +69,30 @@ def pending(session: Session) -> AssumptionVersion | None:
     return session.scalar(select(AssumptionVersion).where(AssumptionVersion.status == "proposed"))
 
 
+def get_version(session: Session, version_id: int) -> AssumptionVersion:
+    version = session.get(AssumptionVersion, version_id)
+    if version is None:
+        raise VersionNotFound(f"No assumption version {version_id}")
+    return version
+
+
+def next_number(session: Session) -> int:
+    """One more than the highest version so far.
+
+    Postgres's own counter never goes back, so a rolled-back insert (every database test
+    does one) would leave a gap. Numbering from the highest stored version does not.
+    """
+    return (session.scalar(select(func.max(AssumptionVersion.id))) or 0) + 1
+
+
 def propose(session: Session, proposal: dict) -> AssumptionVersion:
     """Store a proposal (validation/recalibration_proposal.py's output) as a new proposed version."""
     waiting = pending(session)
     if waiting is not None:
-        raise ValueError(f"Version {waiting.id} is still waiting for a decision. Approve or reject it first.")
+        raise VersionConflict(f"Version {waiting.id} is still waiting for a decision. Approve or reject it first.")
     cells_from_json(proposal["cells"])  # refuse a malformed proposal before storing anything
     version = AssumptionVersion(
+        id=next_number(session),
         status="proposed",
         description=proposal["description"],
         created_at=datetime.now(UTC),
@@ -68,25 +104,107 @@ def propose(session: Session, proposal: dict) -> AssumptionVersion:
         cells=proposal["cells"],
     )
     session.add(version)
-    session.flush()  # assigns the version number
+    session.flush()
     return version
+
+
+def _waiting(session: Session, version_id: int) -> AssumptionVersion:
+    version = get_version(session, version_id)
+    if version.status != "proposed":
+        raise VersionConflict(f"Version {version_id} is already {version.status}; a decided version never changes.")
+    return version
+
+
+def _name(decided_by: str) -> str:
+    name = (decided_by or "").strip()
+    if not name:
+        raise ReasonRequired("Type the name of the person deciding.")
+    if len(name) > 100:
+        raise ReasonRequired("The name can be at most 100 characters.")
+    return name
+
+
+def approve(session: Session, version_id: int, decided_by: str, reason: str = ""):
+    """Put a proposal in force. Returns (version, review): the review the decision was checked against."""
+    # Imported here, not at the top: proposal_review imports the app's routers.
+    from app.proposal_review import review_version
+
+    version = _waiting(session, version_id)
+    name = _name(decided_by)
+    current = in_force(session).id
+    if version.based_on != current:
+        raise VersionConflict(f"Version {version_id} was compared with version {version.based_on}, but version "
+                              f"{current} is now in force. Withdraw it and make the proposal again.")
+    review = review_version(session, version, current)  # worked out now, from today's firms
+    if review.reason_required and not (reason or "").strip():
+        raise ReasonRequired("A firm's borrowing base rises under this version, so approving it needs a written reason.")
+    _decide(version, "approved", name, reason)
+    return version, review
+
+
+def reject(session: Session, version_id: int, decided_by: str, reason: str = "") -> AssumptionVersion:
+    version = _waiting(session, version_id)
+    _decide(version, "rejected", _name(decided_by), reason)
+    return version
+
+
+def _decide(version: AssumptionVersion, status: str, name: str, reason: str) -> None:
+    version.status = status
+    version.decided_by = name
+    version.decided_at = datetime.now(UTC)
+    version.reason = (reason or "").strip() or None
+
+
+def withdraw(session: Session, version_id: int) -> None:
+    """Delete a proposal nobody has decided. Decided versions stay forever."""
+    session.delete(_waiting(session, version_id))
+    session.flush()
 
 
 def describe(version: AssumptionVersion, current_id: int) -> str:
     when = (version.decided_at or version.created_at).strftime("%Y-%m-%d %H:%M UTC")
     marker = "  <- in force" if version.id == current_id else ""
-    return f"version {version.id}  {version.status:9} {when}  {version.description}{marker}"
+    who = f"  (by {version.decided_by})" if version.decided_by else ""
+    return f"version {version.id}  {version.status:9} {when}  {version.description}{who}{marker}"
 
 
 def main(argv: list[str]) -> int:
-    if not argv or argv[0] not in ("list", "propose") or (argv[0] == "propose" and len(argv) != 2):
-        print("usage: python -m app.assumptions list | propose PROPOSAL.json")
-        return 2
+    parser = argparse.ArgumentParser(prog="python -m app.assumptions")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("list")
+    commands.add_parser("propose").add_argument("path")
+    commands.add_parser("review").add_argument("version", type=int)
+    commands.add_parser("withdraw").add_argument("version", type=int)
+    for name in ("approve", "reject"):
+        p = commands.add_parser(name)
+        p.add_argument("version", type=int)
+        p.add_argument("--by", required=True, help="who is deciding (typed in, not verified)")
+        p.add_argument("--reason", default="")
+    args = parser.parse_args(argv)
+
+    from app.proposal_review import review_text, review_version
+
     with SessionLocal() as session:
-        if argv[0] == "propose":
-            version = propose(session, json.loads(Path(argv[1]).read_text()))
-            session.commit()
-            print(f"Stored version {version.id} as proposed, compared with version {version.based_on}.")
+        try:
+            if args.command == "propose":
+                version = propose(session, json.loads(Path(args.path).read_text()))
+                print(f"Stored version {version.id} as proposed, compared with version {version.based_on}.")
+            elif args.command == "review":
+                print(review_text(review_version(session, get_version(session, args.version), in_force(session).id)))
+                return 0
+            elif args.command == "approve":
+                approve(session, args.version, args.by, args.reason)
+                print(f"Version {args.version} approved and in force.")
+            elif args.command == "reject":
+                reject(session, args.version, args.by, args.reason)
+                print(f"Version {args.version} rejected.")
+            elif args.command == "withdraw":
+                withdraw(session, args.version)
+                print(f"Version {args.version} withdrawn.")
+        except (LookupError, ValueError) as exc:
+            print(exc)
+            return 1
+        session.commit()
         current = in_force(session).id
         for version in session.scalars(select(AssumptionVersion).order_by(AssumptionVersion.id)):
             print(describe(version, current))

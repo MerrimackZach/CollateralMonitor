@@ -5,6 +5,7 @@ from sqlalchemy import func, select
 
 from app.aging import router as aging_router
 from app.analytics import router as analytics_router
+from app.assumption_routes import router as assumption_router
 from app.cases import router as cases_router
 from app.compare_routes import router as compare_router
 from app.concentration import router as concentration_router
@@ -43,6 +44,7 @@ app.include_router(public_data_router)
 app.include_router(compare_router)
 app.include_router(mdl_tracker_router)
 app.include_router(pipeline_router)
+app.include_router(assumption_router)
 
 
 @app.get("/health")

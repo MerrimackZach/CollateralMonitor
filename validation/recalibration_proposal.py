@@ -27,12 +27,22 @@ import public_curves as pc
 import recalibration_backtest as rb
 
 from engine.assumptions import CellAssumption, baseline_cells, cells_to_json
-from engine.curves import blend_curves, credibility, curve_from_data, lognormal_curve
+from engine.curves import (
+    Curve,
+    blend_curves,
+    credibility,
+    curve_from_data,
+    lognormal_curve,
+)
 from engine.simulation import DURATION_SIGMA
 
 OUTPUT = Path(__file__).resolve().parent / "output"
 PROPOSAL = OUTPUT / "recalibration_proposal.json"
 DIGITS = 6  # curve points are rounded to this many decimals: rounding keeps a curve from ever rising
+
+
+def rounded(curve: Curve) -> Curve:
+    return Curve(tuple(round(v, DIGITS) for v in curve.share_open))
 
 
 def step3_choices(output: Path = OUTPUT) -> tuple[float, float, dict[str, dict[str, str]]]:
@@ -66,10 +76,12 @@ def build(public: pd.DataFrame, data_end: pd.Timestamp, k_timing: float, k_recov
             }
             if verdicts.get("timing") == "pass" and public_curve is not None:
                 z = credibility(cell.effective_groups, k_timing)
-                blended = blend_curves(public_curve, lognormal_curve(float(base.years), DURATION_SIGMA), z)
-                curve = type(blended)(tuple(round(v, DIGITS) for v in blended.share_open))
+                original = lognormal_curve(float(base.years), DURATION_SIGMA)
+                curve = rounded(blend_curves(public_curve, original, z))
                 years = Decimal(str(round(curve.mean_years(), 4)))
-                detail |= {"timing_changed": True, "z_timing": round(z, 4)}
+                # The same blend with the data's assumed tail at half speed (addendum 4)
+                half = rounded(blend_curves(curve_from_data(cell.observed, tail_speed=0.5), original, z))
+                detail |= {"timing_changed": True, "z_timing": round(z, 4), "curve_half_tail": list(half.share_open)}
             if verdicts.get("recovery") == "pass" and cell.recovery is not None:
                 z = credibility(cell.recovery_groups, k_recovery)
                 probability = Decimal(str(round(z * cell.recovery + (1 - z) * float(base.probability), 4)))
