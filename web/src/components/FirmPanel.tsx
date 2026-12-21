@@ -6,6 +6,7 @@ import { Aging } from "./Aging";
 import { Concentration } from "./Concentration";
 import { CovenantAlerts } from "./CovenantAlerts";
 import { KeyFigures } from "./KeyFigures";
+import { LendingRange } from "./LendingRange";
 import { Overview } from "./Overview";
 import { Simulation } from "./Simulation";
 import { SubTabs } from "./SubTabs";
@@ -21,7 +22,15 @@ const FIRM_VIEWS: { id: FirmView; label: string }[] = [
 
 // One firm: a header with its covenant status, the key figures, then one sub-tab at a time.
 // The chosen sub-tab stays chosen when you switch firms.
-export function FirmPanel({ firmId, onCompare }: { firmId: number; onCompare: (seed: CaseSeed) => void }) {
+export function FirmPanel({
+  firmId,
+  onCompare,
+  version,
+}: {
+  firmId: number;
+  onCompare: (seed: CaseSeed) => void;
+  version: number | null; // the assumption version in force, shown in the header
+}) {
   const [view, setView] = useState<FirmView>("summary");
   const firm = useFirmData(getFirm, firmId);
   // Loaded once here and shared: the header badge, the key figures and the Summary checks all use it.
@@ -57,7 +66,10 @@ export function FirmPanel({ firmId, onCompare }: { firmId: number; onCompare: (s
               </span>
             )}
           </h2>
-          <p className="subtitle">{data.case_count} cases</p>
+          <p className="subtitle">
+            {data.case_count} cases
+            {version !== null && <span className="version-chip">Assumptions v{version}</span>}
+          </p>
         </div>
         {/* The report needs a credit facility, so only offer it when there is one. */}
         {facility !== null && (
@@ -79,6 +91,7 @@ export function FirmPanel({ firmId, onCompare }: { firmId: number; onCompare: (s
 
       <SubTabs label="Firm views" tabs={FIRM_VIEWS} value={view} onChange={setView} />
 
+      {view === "summary" && facility !== null && <LendingRange firmId={firmId} />}
       {view === "summary" && status.data && <CovenantAlerts data={status.data} />}
       {view === "risk" && (
         <>

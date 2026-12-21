@@ -1,18 +1,20 @@
 import { useEffect, useState } from "react";
-import { listFirms } from "./api";
+import { listAssumptionVersions, listFirms } from "./api";
+import { AssumptionsPage } from "./components/AssumptionsPage";
 import { DataRing } from "./components/DataRing";
 import { FirmPanel } from "./components/FirmPanel";
 import { MdlTracker } from "./components/MdlTracker";
 import { PublicData } from "./components/PublicData";
-import type { CaseSeed, Firm } from "./types";
+import type { AssumptionVersion, CaseSeed, Firm } from "./types";
 import { usePipeline } from "./usePipeline";
 import "./App.css";
 
-type View = "portfolios" | "public" | "tracker";
+type View = "portfolios" | "public" | "tracker" | "assumptions";
 const VIEWS: { id: View; label: string }[] = [
   { id: "portfolios", label: "Portfolios" },
   { id: "public", label: "Public data" },
   { id: "tracker", label: "MDL tracker" },
+  { id: "assumptions", label: "Assumptions" },
 ];
 
 function App() {
@@ -20,6 +22,9 @@ function App() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<View>("portfolios");
+  // Every assumption version; loaded once, and again after someone approves or rejects one.
+  const [versions, setVersions] = useState<AssumptionVersion[]>([]);
+  const [versionsLoaded, setVersionsLoaded] = useState(0); // bump to load again
   const pipeline = usePipeline(); // data freshness and Refresh, shared by every tab
   // A portfolio case sent to the Compare form; key changes on every click so the form starts fresh.
   const [seed, setSeed] = useState<{ case: CaseSeed; key: number } | null>(null);
@@ -39,6 +44,13 @@ function App() {
       })
       .catch((e: Error) => setError(e.message));
   }, []);
+
+  useEffect(() => {
+    listAssumptionVersions()
+      .then(setVersions)
+      .catch((e: Error) => setError(e.message));
+  }, [versionsLoaded]);
+  const inForce = versions.find((v) => v.in_force)?.id ?? null;
 
   return (
     <main className="app">
@@ -68,7 +80,7 @@ function App() {
             </button>
           ))}
         </div>
-        {view !== "public" && (
+        {(view === "portfolios" || view === "tracker") && (
           <label className="firm-picker">
             <span>Firm</span>
             <select value={selectedId ?? ""} onChange={(e) => setSelectedId(Number(e.target.value))}>
@@ -84,9 +96,12 @@ function App() {
 
       {error && <p className="error">Could not load data: {error}</p>}
       {view === "public" && <PublicData seed={seed} />}
+      {view === "assumptions" && (
+        <AssumptionsPage versions={versions} onDecided={() => setVersionsLoaded((n) => n + 1)} />
+      )}
       {view === "tracker" && <MdlTracker firmId={selectedId} pipeline={pipeline} />}
       {view === "portfolios" && selectedId !== null && (
-        <FirmPanel firmId={selectedId} onCompare={compareCase} />
+        <FirmPanel firmId={selectedId} onCompare={compareCase} version={inForce} />
       )}
     </main>
   );

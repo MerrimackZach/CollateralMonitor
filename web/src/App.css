@@ -1186,3 +1186,259 @@ select {
   outline: 2px solid #3b82f6;
   outline-offset: 2px;
 }
+
+/* ---------- Lending range (Summary sub-tab) ---------- */
+
+.version-chip {
+  margin-left: 10px;
+  padding: 1px 8px;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+/* The bar: a band from safe to aggressive, a tick for each figure, and a dashed line for the loan. */
+.lr-bar {
+  position: relative;
+  height: 64px;
+  margin: 28px 8px 12px;
+}
+
+.lr-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 26px;
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(127, 127, 127, 0.12);
+}
+
+.lr-band {
+  position: absolute;
+  top: 26px;
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(29, 155, 240, 0.25);
+}
+
+.lr-mark,
+.lr-loan,
+.lr-slider-mark {
+  position: absolute;
+  top: 18px;
+  height: 28px;
+  width: 0;
+  border-left: 2px solid #64748b;
+}
+
+.lr-mark span,
+.lr-loan span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.lr-mark span {
+  top: -18px;
+}
+
+.lr-mark.official {
+  border-left: 3px solid #1d9bf0;
+}
+
+.lr-mark.official span {
+  color: #1d9bf0;
+  font-weight: 600;
+}
+
+.lr-loan {
+  top: 14px;
+  height: 36px;
+  border-left: 2px dashed #475569;
+}
+
+.lr-loan span {
+  top: 38px;
+}
+
+.lr-loan.above {
+  border-left-color: #b45309;
+}
+
+.lr-loan.above span {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.lr-slider-mark {
+  border-left: 3px solid #7c3aed;
+}
+
+.lr-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.lr-col {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.lr-col.official {
+  border: 2px solid #1d9bf0;
+}
+
+.lr-col-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.lr-level {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.lr-level.ok { color: #166534; }
+.lr-level.watch { color: #92400e; }
+.lr-level.breach { color: #991b1b; }
+
+.lr-slider {
+  margin-top: 16px;
+}
+
+.lr-slider label {
+  font-weight: 600;
+}
+
+.lr-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+}
+
+.lr-slider-row input {
+  flex: 1;
+  accent-color: #7c3aed;
+}
+
+.lr-readout {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(127, 127, 127, 0.08);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A small tag: "what-if only", "in force", "tail", ... */
+.lr-whatif {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #ede9fe;
+  color: #5b21b6;
+  font-size: 0.72rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+@media (max-width: 700px) {
+  .lr-cols { grid-template-columns: 1fr; }
+}
+
+/* ---------- Assumptions tab ---------- */
+
+.review-warnings {
+  margin: 8px 0 16px;
+  padding: 10px 14px 10px 30px;
+  border-radius: 8px;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.review-firms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.review-firm .table {
+  margin: 6px 0;
+}
+
+.review-firm .muted {
+  font-size: 0.82rem;
+  margin-top: 4px;
+}
+
+.review-firm-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+}
+
+.decision {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  max-width: 560px;
+}
+
+.decision h4 {
+  margin-top: 0;
+}
+
+.decision-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.decision-field input,
+.decision-field textarea {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.decision-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.decision-buttons button {
+  font: inherit;
+  padding: 6px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.decision-buttons .decision-approve {
+  background: #1d9bf0;
+  border-color: #1d9bf0;
+  color: #fff;
+}
+
+.decision-buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

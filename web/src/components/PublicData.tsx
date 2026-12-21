@@ -104,6 +104,10 @@ export function PublicData({ seed }: { seed: { case: CaseSeed; key: number } | n
       {view === "model" && (
         <section>
           <h3>Model vs court data</h3>
+          <p className="muted">
+            "Model" here is version 1, the original assumptions: this page is the analysis that led to the
+            recalibration. The figures elsewhere use the version in force (see the Assumptions tab).
+          </p>
           <div className="legend">
             <span className="legend-item">
               <span className="swatch pd-swatch-model" /> Model

@@ -1,5 +1,8 @@
 import type {
   AgingReport,
+  AssumptionVersion,
+  LendingRange,
+  ProposalReview,
   BorrowingBase,
   CompareRequest,
   CompareResult,
@@ -105,3 +108,12 @@ export const getMdlTracker = (firmId: number | null) =>
 // Data pipeline: the sources panel, and the real Refresh (runs in the background; poll getPipeline).
 export const getPipeline = () => get<Pipeline>("/public/pipeline");
 export const startRefresh = () => post<RefreshState>("/public/pipeline/refresh", {});
+
+// Assumption versions (recalibration step 6b): the history, a proposal's review, and the decision.
+export const listAssumptionVersions = () => get<AssumptionVersion[]>("/assumptions");
+export const getProposalReview = (id: number) => get<ProposalReview>(`/assumptions/${id}/review`);
+export const decideVersion = (id: number, decision: "approve" | "reject", decided_by: string, reason: string) =>
+  post<AssumptionVersion>(`/assumptions/${id}/${decision}`, { decided_by, reason });
+
+// A firm's safe, middle and aggressive borrowing base, and the 21 slider positions.
+export const getLendingRange = (id: number) => get<LendingRange>(`/firms/${id}/lending-range`);

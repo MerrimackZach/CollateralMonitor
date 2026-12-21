@@ -429,3 +429,122 @@ export interface Pipeline {
   sources: PipelineSource[];
   refresh: RefreshState;
 }
+
+// ---------- assumption versions and the lending range (recalibration, step 6b) ----------
+
+export interface AssumptionVersion {
+  id: number;
+  status: "approved" | "proposed" | "rejected";
+  description: string;
+  created_at: string;
+  based_on: number | null;
+  data_end: string | null;
+  k_timing: string | null;
+  k_recovery: string | null;
+  decided_by: string | null;
+  decided_at: string | null;
+  reason: string | null;
+  in_force: boolean;
+}
+
+// One firm under one set of assumptions (engine/review.py FirmFigures).
+export interface FirmFigures {
+  present_value: string;
+  borrowing_base: string;
+  available_credit: string;
+  coverage_ratio: string | null;
+  covenant_level: Level;
+  breach_probability: number | null;
+}
+
+export interface CellChange {
+  case_type: string;
+  stage: string;
+  recovery_before: string;
+  recovery_after: string;
+  median_years_before: number;
+  median_years_after: number;
+  ended_12_before: number;
+  ended_12_after: number;
+  ended_24_before: number;
+  ended_24_after: number;
+  timing_changed: boolean;
+  recovery_changed: boolean;
+  public_recovery: number | null;
+  public_ended_12: number | null;
+  public_ended_24: number | null;
+  n_timing: number | null;
+  n_recovery: number | null;
+  z_timing: number | null;
+  z_recovery: number | null;
+  data_months: number | null;
+  open_at_data_end: number | null;
+  tail_warning: boolean;
+}
+
+export interface StepEffect {
+  step: "discounting" | "timing" | "recovery";
+  present_value: string;
+  borrowing_base: string;
+}
+
+export interface FirmReview {
+  firm_id: number;
+  name: string;
+  outstanding: string;
+  before: FirmFigures;
+  after: FirmFigures;
+  steps: StepEffect[];
+  half_tail_borrowing_base: string;
+  safe_borrowing_base: string;
+  watch: boolean;
+  borrowing_base_rises: boolean;
+  covenant_changes: boolean;
+}
+
+export interface ProposalReview {
+  version_id: number;
+  status: string;
+  based_on: number;
+  in_force: number;
+  out_of_date: boolean;
+  reason_required: boolean;
+  cells: CellChange[];
+  firms: FirmReview[];
+  warnings: { kind: string; message: string }[];
+  names_note: string;
+}
+
+export interface CellRange {
+  case_type: string;
+  stage: string;
+  public_data: boolean;
+  recovery: [string, string, string]; // safe, middle, aggressive
+  ended_12: [number, number, number];
+}
+
+export interface RangePosition {
+  position: number; // 0 safe, 50 middle, 100 aggressive
+  borrowing_base: string;
+  available_credit: string;
+  shortfall: string;
+  coverage_ratio: string | null;
+  covenant_level: Level; // without the simulated breach check
+  official: boolean;
+}
+
+export interface LendingRange {
+  firm_id: number;
+  version: number;
+  outstanding: string;
+  safe: FirmFigures;
+  middle: FirmFigures;
+  aggressive: FirmFigures;
+  watch: boolean;
+  in_order: boolean;
+  cells: CellRange[];
+  positions: RangePosition[];
+  aggressive_note: string;
+  slider_note: string;
+  position_status_note: string;
+}
