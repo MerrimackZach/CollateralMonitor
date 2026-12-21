@@ -1339,6 +1339,8 @@ select {
 
 /* A small tag: "what-if only", "in force", "tail", ... */
 .lr-whatif {
+  display: inline-block;
+  white-space: nowrap; /* a tag never splits across two lines */
   margin-left: 8px;
   padding: 1px 8px;
   border-radius: 999px;
@@ -1441,4 +1443,24 @@ select {
 .decision-buttons button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* The History table's Version column: the number and its "in force" tag stay on one line. */
+.version-cell {
+  white-space: nowrap;
+}
+
+/* Fixed widths, so a long reason can't squeeze the other columns; the Reason column takes the rest. */
+.history-table {
+  table-layout: fixed;
+}
+
+.history-version { width: 120px; }
+.history-status { width: 95px; }
+.history-description { width: 210px; }
+.history-decided { width: 150px; }
+
+.history-table td {
+  vertical-align: top;
+  overflow-wrap: anywhere;
 }

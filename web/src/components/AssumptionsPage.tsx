@@ -230,7 +230,14 @@ export function AssumptionsPage({ versions, onDecided }: { versions: AssumptionV
 
       <section>
         <h3>History</h3>
-        <table className="table">
+        <table className="table history-table">
+          <colgroup>
+            <col className="history-version" />
+            <col className="history-status" />
+            <col className="history-description" />
+            <col className="history-decided" />
+            <col />
+          </colgroup>
           <thead>
             <tr>
               <th>Version</th>
@@ -243,7 +250,7 @@ export function AssumptionsPage({ versions, onDecided }: { versions: AssumptionV
           <tbody>
             {[...versions].reverse().map((v) => (
               <tr key={v.id}>
-                <td>
+                <td className="version-cell">
                   {v.id}
                   {v.in_force && <span className="lr-whatif">in force</span>}
                 </td>
