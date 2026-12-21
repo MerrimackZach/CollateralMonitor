@@ -10,6 +10,7 @@ from datetime import date
 from fastapi import APIRouter, Response
 from sqlalchemy.orm import Session
 
+from app import assumptions
 from app.analytics import (
     ALERT_CORRELATIONS,
     ALERT_SCENARIOS,
@@ -51,6 +52,7 @@ class ReportData:
     firm_name: str
     firm_state: str
     as_of: date
+    assumptions: str  # which assumption version the figures use, printed in the footer
     covenant: CovenantStatusOut
     borrowing: BorrowingBaseOut
     valuation: ValuationOut
@@ -88,6 +90,7 @@ def gather_report(
         firm_name=firm.name,
         firm_state=firm.state,
         as_of=as_of or date.today(),
+        assumptions=assumptions.version_line(assumptions.in_force(session)),
         covenant=covenant,
         borrowing=get_borrowing_base(firm_id, session),
         valuation=get_valuation(firm_id, session),

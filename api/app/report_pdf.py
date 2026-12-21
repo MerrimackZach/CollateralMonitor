@@ -14,6 +14,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
+from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.platypus import (
     Paragraph,
     SimpleDocTemplate,
@@ -435,16 +436,25 @@ def _notes() -> list:
     ]
 
 
-def _footer(canvas, doc) -> None:
-    canvas.saveState()
-    canvas.setFont("Helvetica", 7)
-    canvas.setFillColor(colors.grey)
-    canvas.drawString(
-        doc.leftMargin,
-        0.4 * inch,
-        "CollateralMonitor: litigation portfolio collateral monitor. Synthetic data.",
-    )
-    canvas.restoreState()
+def _footer(assumptions: str):
+    """Draws the footer on each page: the app on the left, the assumption version on the right.
+
+    It sits in the bottom margin, so the version never pushes the summary onto a second page.
+    """
+
+    def draw(canvas, doc) -> None:
+        canvas.saveState()
+        canvas.setFont("Helvetica", 7)
+        canvas.setFillColor(colors.grey)
+        left = "CollateralMonitor: litigation portfolio collateral monitor. Synthetic data."
+        canvas.drawString(doc.leftMargin, 0.4 * inch, left)
+        # Beside it if both fit (with a gap), otherwise one line higher: a long name never overlaps.
+        room = doc.width - stringWidth(left, "Helvetica", 7) - 0.3 * inch
+        y = 0.4 * inch if stringWidth(assumptions, "Helvetica", 7) <= room else 0.4 * inch + 9
+        canvas.drawRightString(doc.pagesize[0] - doc.rightMargin, y, assumptions)
+        canvas.restoreState()
+
+    return draw
 
 
 def render_pdf(report: ReportData) -> bytes:
@@ -468,5 +478,6 @@ def render_pdf(report: ReportData) -> bytes:
         *_risk(report),
         *_notes(),
     ]
-    doc.build(story, onFirstPage=_footer, onLaterPages=_footer)
+    footer = _footer(report.assumptions)
+    doc.build(story, onFirstPage=footer, onLaterPages=footer)
     return buffer.getvalue()

@@ -6,15 +6,14 @@ from typing import get_args
 from fastapi import APIRouter
 from pydantic import BaseModel
 
+from app.assumptions import current_model
 from app.deps import SessionDep, get_firm_or_404
 from app.services import load_case_inputs
 from app.write_schemas import Stage
-from engine.transition import LookupTransitionModel
 from engine.valuation import value_portfolio
 
 router = APIRouter(prefix="/firms/{firm_id}", tags=["analytics"])
 
-MODEL = LookupTransitionModel()
 STAGES = get_args(Stage)  # filed, discovery, settlement_talks
 OLDEST_N = 5
 DAYS_PER_YEAR = 365.25
@@ -74,7 +73,7 @@ def get_aging(firm_id: int, session: SessionDep, as_of: date | None = None):
     firm = get_firm_or_404(session, firm_id)
     as_of = as_of or date.today()
     cases = load_case_inputs(session, firm.name)
-    result = value_portfolio(cases, MODEL)
+    result = value_portfolio(cases, current_model(session))  # the version in force
 
     rows = [
         (case, valuation, _age_days(case.filed_date, as_of))

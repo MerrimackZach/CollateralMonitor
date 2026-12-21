@@ -4,6 +4,7 @@ from decimal import Decimal
 from fastapi import APIRouter, HTTPException, Query
 from sqlalchemy.orm import Session
 
+from app.assumptions import current_model
 from app.deps import SessionDep, get_firm_or_404
 from app.schemas import (
     AlertSimulationOut,
@@ -31,13 +32,12 @@ from engine.monitoring import (
 )
 from engine.scenario_caps import CapRules
 from engine.simulation import build_sim_cases, simulate_portfolio
-from engine.transition import LookupTransitionModel
+from engine.transition import TransitionModel
 from engine.uncertainty import estimate, wilson_interval
 from engine.valuation import DEFAULT_DISCOUNT_RATE, value_portfolio
 
 router = APIRouter(prefix="/firms/{firm_id}", tags=["analytics"])
 
-MODEL = LookupTransitionModel()
 ZERO = Decimal("0")
 
 # The simulation behind the covenant alerts: the "moderate" setting the
@@ -72,10 +72,10 @@ def _cap_rules(terms: FacilityTerms) -> CapRules:
 
 
 def _base_and_covenants(
-    cases: list[CaseInput], terms: FacilityTerms
+    cases: list[CaseInput], terms: FacilityTerms, model: TransitionModel
 ) -> tuple[BorrowingBaseResult, CovenantResult]:
     """Value the cases, then run the borrowing base and the covenant checks."""
-    valuation = value_portfolio(cases, MODEL)
+    valuation = value_portfolio(cases, model)
     base = compute_borrowing_base(
         cases,
         valuation.case_valuations,
@@ -96,7 +96,7 @@ def _base_and_covenants(
 def get_valuation(firm_id: int, session: SessionDep):
     firm = get_firm_or_404(session, firm_id)
     cases = load_case_inputs(session, firm.name)
-    result = value_portfolio(cases, MODEL)
+    result = value_portfolio(cases, current_model(session))
 
     totals: dict[str, dict] = {}
     for case, val in zip(cases, result.case_valuations):
@@ -134,7 +134,7 @@ def get_borrowing_base(firm_id: int, session: SessionDep):
     firm = get_firm_or_404(session, firm_id)
     cases = load_case_inputs(session, firm.name)
     terms = _facility_terms(session, firm.name)
-    base, cov = _base_and_covenants(cases, terms)
+    base, cov = _base_and_covenants(cases, terms, current_model(session))
 
     return BorrowingBaseOut(
         firm_id=firm.id,
@@ -166,14 +166,15 @@ def get_covenant_status(firm_id: int, session: SessionDep):
     firm = get_firm_or_404(session, firm_id)
     cases = load_case_inputs(session, firm.name)
     terms = _facility_terms(session, firm.name)
-    base, cov = _base_and_covenants(cases, terms)
+    model = current_model(session)  # the version in force, used for every figure below
+    base, cov = _base_and_covenants(cases, terms, model)
 
     # Only simulate when there is a loan: with nothing outstanding there is no
     # covenant line to fall below.
     sim = None
     if terms.outstanding > ZERO:
         sim = simulate_portfolio(
-            build_sim_cases(cases, MODEL),
+            build_sim_cases(cases, model),
             ALERT_SCENARIOS,
             ALERT_SEED,
             float(DEFAULT_DISCOUNT_RATE),
@@ -259,6 +260,7 @@ def run_simulation(
     firm = get_firm_or_404(session, firm_id)
     cases = load_case_inputs(session, firm.name)
     terms = _facility_terms(session, firm.name)
+    model = current_model(session)
 
     correlations = {
         "mass_tort": mass_tort_correlation,
@@ -267,7 +269,7 @@ def run_simulation(
     }
     min_ratio = float(terms.min_coverage_ratio)
     result = simulate_portfolio(
-        build_sim_cases(cases, MODEL),
+        build_sim_cases(cases, model),
         scenarios,
         seed,
         float(DEFAULT_DISCOUNT_RATE),
@@ -285,7 +287,7 @@ def run_simulation(
 
     return SimulationOut(
         firm_id=firm.id,
-        phase2_present_value=value_portfolio(cases, MODEL).total_present_value,
+        phase2_present_value=value_portfolio(cases, model).total_present_value,
         n_scenarios=result.n_scenarios,
         seed=result.seed,
         correlations=correlations,

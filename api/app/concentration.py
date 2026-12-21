@@ -7,15 +7,14 @@ from fastapi import APIRouter
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
+from app.assumptions import current_model
 from app.deps import SessionDep, get_firm_or_404
 from app.services import load_case_inputs, load_facility_terms
 from engine.borrowing_base import PER_JURISDICTION, SINGLE_CASE
-from engine.transition import LookupTransitionModel
 from engine.valuation import value_portfolio
 
 router = APIRouter(prefix="/firms/{firm_id}", tags=["analytics"])
 
-MODEL = LookupTransitionModel()
 ZERO = Decimal("0")
 TOP_N = 5
 
@@ -107,7 +106,7 @@ def _group(
 def get_concentration(firm_id: int, session: SessionDep):
     firm = get_firm_or_404(session, firm_id)
     cases = load_case_inputs(session, firm.name)
-    result = value_portfolio(cases, MODEL)
+    result = value_portfolio(cases, current_model(session))  # the version in force
     total = result.total_present_value
     rows = list(zip(cases, result.case_valuations))
 

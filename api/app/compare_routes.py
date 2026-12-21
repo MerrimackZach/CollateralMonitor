@@ -14,11 +14,14 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+import numpy as np
 import pandas as pd
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from app import public_data_pdf
+from app.assumptions import current_model
+from app.deps import SessionDep
 from engine.comparables import (
     HORIZONS,
     MIN_RELIABLE,
@@ -30,12 +33,10 @@ from engine.comparables import (
     project,
 )
 from engine.inputs import CaseInput
-from engine.transition import LookupTransitionModel
 from engine.valuation import DEFAULT_DISCOUNT_RATE, value_case
 
 router = APIRouter(prefix="/public", tags=["public data"])
 MONTH_DAYS = 365.25 / 12
-MODEL = LookupTransitionModel()
 CaseType = Literal["pi", "class_action", "mass_tort"]
 Stage = Literal["filed", "discovery", "settlement_talks"]
 # Names for the natures of suit these groups use most (civil cover sheet, form JS 44),
@@ -158,8 +159,16 @@ class CompareOut(BaseModel):
     comparables: Valuation | None  # None when no comparable ended after this age
 
 
+def model_curve(outlook, months: list[float]) -> list[float]:
+    """The model's share still open at each month: its own curve when the version has one."""
+    if outlook.curve is None:
+        return [lognormal_open(outlook.years_remaining, m) for m in months]
+    share = outlook.curve.share_open
+    return [float(np.interp(m, np.arange(len(share)), share)) for m in months]
+
+
 @router.post("/compare", response_model=CompareOut)
-def compare(body: CompareIn) -> CompareOut:
+def compare(body: CompareIn, session: SessionDep) -> CompareOut:
     as_of = body.as_of or date.today()
     if body.filed_date > as_of:
         raise HTTPException(status_code=422, detail="filed_date is after the comparison date")
@@ -171,8 +180,9 @@ def compare(body: CompareIn) -> CompareOut:
 
     case = CaseInput(case_type=body.case_type, stage=body.stage, filed_date=body.filed_date,
                      projected_fee=body.projected_fee, jurisdiction="")
-    model_outlook = MODEL.outlook(case)
-    model_value = value_case(case, MODEL, DEFAULT_DISCOUNT_RATE)
+    model = current_model(session)  # the assumption version in force
+    model_outlook = model.outlook(case)
+    model_value = value_case(case, model, DEFAULT_DISCOUNT_RATE)
     comps = comparable_outlook(p)
     comps_valuation = None
     if comps is not None:
@@ -197,7 +207,7 @@ def compare(body: CompareIn) -> CompareOut:
         age_percentile=p.age_percentile,
         curve_months=months,
         comparables_curve=[s for _, s in p.curve],
-        model_curve=[lognormal_open(model_outlook.years_remaining, m) for m in months],
+        model_curve=model_curve(model_outlook, months),
         model=Valuation(probability=float(model_outlook.probability), years=float(model_outlook.years_remaining),
                         present_value=model_value.present_value),
         comparables=comps_valuation,

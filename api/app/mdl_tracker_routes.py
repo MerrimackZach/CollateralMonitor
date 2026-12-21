@@ -23,10 +23,10 @@ from pydantic import BaseModel
 
 import app.pipeline as pipeline
 import app.public_data_pdf as public_data_pdf
+from app.assumptions import current_model
 from app.deps import SessionDep, get_firm_or_404
 from app.public_data_content import map_label
 from app.services import load_case_inputs
-from engine.transition import LookupTransitionModel
 from engine.valuation import value_portfolio
 
 router = APIRouter(prefix="/public", tags=["public data"])
@@ -35,7 +35,6 @@ ROWS_FILE = "mdl_momentum.csv"
 SERIES_FILE = "mdl_momentum_series.csv"
 PROFILES_FILE = "mdl_profiles.csv"
 PLAN = "docs/mdl_tracker_plan.md"  # the page links to the rules
-MODEL = LookupTransitionModel()
 
 
 class TrackerRow(BaseModel):
@@ -133,7 +132,7 @@ def _float(x: str) -> float | None:
 def firm_exposure(session, firm) -> tuple[Decimal, dict[str, tuple[int, Decimal]]]:
     """The firm's total present value, and (case count, present value) per MDL docket."""
     cases = load_case_inputs(session, firm.name)
-    result = value_portfolio(cases, MODEL)
+    result = value_portfolio(cases, current_model(session))  # the version in force
     by_mdl: dict[str, tuple[int, Decimal]] = {}
     for case, valuation in zip(cases, result.case_valuations):
         if case.mdl_docket:

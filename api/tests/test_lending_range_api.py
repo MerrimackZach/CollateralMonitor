@@ -38,9 +38,7 @@ def test_middle_is_the_version_in_force(session, client):
         assert body["middle"]["covenant_level"] == figures.covenant_level
 
 
-def test_middle_matches_the_dashboard_while_version_1_is_in_force(session, client):
-    if assumptions.in_force(session).id != 1:
-        pytest.skip("the dashboard switches to the version in force in step 6")
+def test_middle_matches_the_dashboard(session, client):
     for firm in firms_with_loans(session):
         body = client.get(f"/firms/{firm.id}/lending-range").json()
         today = client.get(f"/firms/{firm.id}/covenant-status").json()

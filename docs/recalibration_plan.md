@@ -250,3 +250,11 @@ No recalibration result has been seen. These settle points the plan left open:
 5. **The review** now shows each firm's safe borrowing base with the proposal as the middle, and whether the loan would be above it ("watch").
 6. **Until step 6**, the rest of the dashboard still uses version 1 directly, so the range's middle matches it only while version 1 is in force.
 7. **What the ends show.** Mass torts have the widest ranges (recovery from about 49% to 97% at settlement talks), because a few large MDLs hold most of their cases. That is the "where we know least, the range is widest" case the plan expected.
+
+## Addendum 6, 2026-12-21: what uses the version in force (step 6a)
+
+- **The version in force:** every firm page (valuation, borrowing base, covenant status, simulation, concentration, aging), the MDL tracker's firm exposure, the firm PDF, the lending range's middle, and the Compare form's model figures. The PDF prints the version in its footer, on the right. When a version has a curve for a stage, the Compare form draws that curve instead of the lognormal.
+- **Version 1 on purpose:**
+  - The command-line reports that regenerate committed documents (`borrowing_report`, `value_report`, `simulation_report`, `convergence_report`, `exact_covenant_report`), so those documents stay reproducible.
+  - The Public data analysis, which compares the original assumptions with the court data. Step 6b labels it as version 1.
+- While version 1 is in force, every figure is unchanged to the cent; a test checks this for every firm.

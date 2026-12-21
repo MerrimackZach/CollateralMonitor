@@ -3,8 +3,8 @@
 docs/recalibration_plan.md, addenda 1, 2 and 5. The middle is the version in force and
 sets the official limit. Safe and aggressive guide the decision and never set a limit.
 
-The dashboard (step 6) will show this. Until then, the other pages still use version 1
-directly, so the middle here matches them only while version 1 is in force.
+Since step 6a every firm page uses the version in force too, so the middle here is always
+the figure the rest of the dashboard shows.
 """
 from __future__ import annotations
 

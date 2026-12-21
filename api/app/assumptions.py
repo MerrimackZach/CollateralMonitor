@@ -65,6 +65,18 @@ def model_for(version: AssumptionVersion) -> TransitionModel:
     return model_from_cells(cells_from_json(version.cells))
 
 
+def current_model(session: Session) -> TransitionModel:
+    """The model every firm page, the firm PDF and the Compare form use: the version in force."""
+    return model_for(in_force(session))
+
+
+def version_line(version: AssumptionVersion) -> str:
+    """One sentence naming the version, for the PDF: "Assumptions: version 2, approved December 21, 2026 by ..."."""
+    when = version.decided_at
+    approved = f", approved {when:%B} {when.day}, {when.year} by {version.decided_by}" if when else ""
+    return f"Assumptions: version {version.id}{approved}."
+
+
 def pending(session: Session) -> AssumptionVersion | None:
     return session.scalar(select(AssumptionVersion).where(AssumptionVersion.status == "proposed"))
 
