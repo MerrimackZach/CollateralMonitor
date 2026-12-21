@@ -1,17 +1,37 @@
-import { getFirm, reportUrl } from "../api";
+import { useState } from "react";
+import { getCovenantStatus, getFirm, reportUrl } from "../api";
+import { HEADLINE, SYMBOL } from "../covenantWords";
 import { useFirmData } from "../useFirmData";
 import { Aging } from "./Aging";
 import { Concentration } from "./Concentration";
 import { CovenantAlerts } from "./CovenantAlerts";
+import { KeyFigures } from "./KeyFigures";
 import { Overview } from "./Overview";
 import { Simulation } from "./Simulation";
+import { SubTabs } from "./SubTabs";
 import type { CaseSeed, CompareHandler } from "../types";
 
-export function FirmPanel({ firmId, onCompare }: { firmId: number; onCompare: (seed: CaseSeed) => void }) {
-  const { data, error, loading } = useFirmData(getFirm, firmId);
+type FirmView = "summary" | "risk" | "concentration" | "aging";
+const FIRM_VIEWS: { id: FirmView; label: string }[] = [
+  { id: "summary", label: "Summary" },
+  { id: "risk", label: "Risk" },
+  { id: "concentration", label: "Concentration" },
+  { id: "aging", label: "Aging" },
+];
 
-  if (error) return <p className="error">Could not load firm: {error}</p>;
-  if (loading || data === null) return <p>Loading…</p>;
+// One firm: a header with its covenant status, the key figures, then one sub-tab at a time.
+// The chosen sub-tab stays chosen when you switch firms.
+export function FirmPanel({ firmId, onCompare }: { firmId: number; onCompare: (seed: CaseSeed) => void }) {
+  const [view, setView] = useState<FirmView>("summary");
+  const firm = useFirmData(getFirm, firmId);
+  // Loaded once here and shared: the header badge, the key figures and the Summary checks all use it.
+  // A firm without a credit facility has nothing to test, so this call fails for it; that's expected.
+  const status = useFirmData(getCovenantStatus, firmId);
+
+  if (firm.error) return <p className="error">Could not load firm: {firm.error}</p>;
+  if (firm.loading || firm.data === null) return <p>Loading…</p>;
+  const data = firm.data;
+  const facility = data.facility;
 
   // A row from either case table, plus where it came from, goes to the Compare a case form.
   const compare: CompareHandler = (c, which) =>
@@ -27,23 +47,47 @@ export function FirmPanel({ firmId, onCompare }: { firmId: number; onCompare: (s
 
   return (
     <>
-      <h2>
-        {data.name} ({data.state})
-      </h2>
-      <p className="subtitle">
-        {data.case_count} cases
+      <div className="firm-head">
+        <div>
+          <h2>
+            {data.name} ({data.state})
+            {status.data && (
+              <span className={`level-badge ${status.data.level}`} role="status">
+                {SYMBOL[status.data.level]} {HEADLINE[status.data.level]}
+              </span>
+            )}
+          </h2>
+          <p className="subtitle">{data.case_count} cases</p>
+        </div>
         {/* The report needs a credit facility, so only offer it when there is one. */}
-        {data.facility !== null && (
+        {facility !== null && (
           <a className="export-btn" href={reportUrl(firmId)}>
             Export PDF summary
           </a>
         )}
-      </p>
-      <CovenantAlerts firmId={firmId} />
-      <Overview firmId={firmId} />
-      <Simulation firmId={firmId} />
-      <Concentration firmId={firmId} onCompare={compare} />
-      <Aging firmId={firmId} onCompare={compare} />
+      </div>
+
+      {facility === null ? (
+        <p className="muted">This firm has no credit facility, so there are no lending figures or covenants to show.</p>
+      ) : status.error ? (
+        <p className="error">Could not load covenant status: {status.error}</p>
+      ) : status.data === null ? (
+        <p>Loading…</p>
+      ) : (
+        <KeyFigures status={status.data} commitment={facility.commitment_amount} />
+      )}
+
+      <SubTabs label="Firm views" tabs={FIRM_VIEWS} value={view} onChange={setView} />
+
+      {view === "summary" && status.data && <CovenantAlerts data={status.data} />}
+      {view === "risk" && (
+        <>
+          <Overview firmId={firmId} />
+          <Simulation firmId={firmId} />
+        </>
+      )}
+      {view === "concentration" && <Concentration firmId={firmId} onCompare={compare} />}
+      {view === "aging" && <Aging firmId={firmId} onCompare={compare} />}
     </>
   );
 }

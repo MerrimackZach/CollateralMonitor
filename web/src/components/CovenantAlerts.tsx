@@ -1,4 +1,4 @@
-import { getCovenantStatus } from "../api";
+import { SYMBOL } from "../covenantWords";
 import {
   formatCompact,
   formatMoney,
@@ -6,18 +6,11 @@ import {
   formatRange,
   formatRatio,
 } from "../format";
-import type { Check, CheckKey, CovenantStatus, Level } from "../types";
-import { useFirmData } from "../useFirmData";
+import type { Check, CheckKey, CovenantStatus } from "../types";
 
-// Every number and every level comes from the API's /covenant-status reply.
-// This component only chooses the words and symbols.
+// Every number and every level comes from the API's /covenant-status reply, which FirmPanel
+// loads once and shares with the header badge and the key figures. This only chooses the words.
 
-const SYMBOL: Record<Level, string> = { ok: "✓", watch: "!", breach: "✕" };
-const HEADLINE: Record<Level, string> = {
-  ok: "All covenants are met",
-  watch: "Covenants are met, with warning signs",
-  breach: "Action needed: a lending test is failing",
-};
 const NAME: Record<CheckKey, string> = {
   coverage: "Coverage covenant",
   cushion: "Cushion before a breach",
@@ -71,27 +64,10 @@ function describe(check: Check, s: CovenantStatus): string {
   }
 }
 
-export function CovenantAlerts({ firmId }: { firmId: number }) {
-  const { data, error, loading } = useFirmData(getCovenantStatus, firmId);
-
-  if (error) {
-    return <p className="error">Could not load covenant status: {error}</p>;
-  }
-  if (loading || data === null) return <p>Loading…</p>;
-
-  const flagged = data.checks
-    .filter((c) => c.level !== "ok")
-    .map((c) => NAME[c.key]);
-
+export function CovenantAlerts({ data }: { data: CovenantStatus }) {
   return (
     <section>
-      <h3>Covenant status</h3>
-      <div className={`alert-banner ${data.level}`} role="status">
-        <strong>
-          {SYMBOL[data.level]} {HEADLINE[data.level]}
-        </strong>
-        {flagged.length > 0 && <span> ({flagged.join(", ")})</span>}
-      </div>
+      <h3>Covenant checks</h3>
       <ul className="alert-list">
         {data.checks.map((c) => (
           <li key={c.key} className={`alert-row ${c.level}`}>

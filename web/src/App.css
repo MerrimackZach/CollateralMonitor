@@ -1088,3 +1088,101 @@ select {
   box-shadow: 0 0 8px #2effb4;
   vertical-align: middle;
 }
+
+/* ---------- Firm page: header badge, key figures, sub-tabs ---------- */
+
+.firm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.firm-head h2 {
+  margin-bottom: 4px;
+}
+
+.firm-head .export-btn {
+  margin: 6px 0 0;
+  white-space: nowrap;
+}
+
+/* The covenant level beside the firm's name: same colors as the old banner. */
+.level-badge {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.level-badge.ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.level-badge.watch {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.level-badge.breach {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Five figures in one row; they wrap on a narrow window. */
+.key-figures {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 8px 0 20px;
+}
+
+.key-figures .card-value {
+  font-size: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .key-figures {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+/* Sub-tabs: underlined, quieter than the pill tabs at the top. */
+.subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+  margin: 0 0 16px;
+}
+
+.subtab {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.subtab:hover {
+  opacity: 1;
+}
+
+.subtab.active {
+  opacity: 1;
+  font-weight: 600;
+  color: #1d9bf0;
+  border-bottom-color: #1d9bf0;
+}
+
+.subtab:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
