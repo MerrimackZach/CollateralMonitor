@@ -69,8 +69,8 @@ pip install -r requirements.txt
 python -m pytest --cov=app --cov=engine --cov-report=term-missing
 ```
 
-- **261 tests; 98% line coverage** across `app` and `engine` (last measured on Day 9, at 180 tests). Every engine module and every API endpoint module is at 100%; the uncovered lines are command-line entry points and two defensive fallbacks.
-- The tests need the seeded database from the quick start. API tests run inside a transaction that is rolled back, so the demo data never changes.
+- **606 tests; 98% line coverage** across `app` and `engine` (last measured on Day 9, at 180 tests). Every engine module and every API endpoint module is at 100%; the uncovered lines are command-line entry points and two defensive fallbacks.
+- The tests build their own database: each run drops and recreates `monitor_test` on the same Postgres server, runs the migrations and seeds the demo firms. The app's own database is never touched, so whatever you approve or add in the dashboard can't change a test result. Each test also runs inside a transaction that is rolled back. Postgres must be running (`docker compose up -d`).
 - **GitHub Actions** runs ruff, the migrations, the seed and the full test suite against a fresh Postgres, plus ESLint and the dashboard build, on every push.
 
 ## Project layout

@@ -17,6 +17,7 @@ from app.pipeline_routes import router as pipeline_router
 from app.public_data_routes import router as public_data_router
 from app.report import router as report_router
 from app.schemas import CaseOut, FacilityOut, FirmDetail, FirmOut
+from app.stress_routes import router as stress_router
 from app.writes import router as writes_router
 
 app = FastAPI(
@@ -47,6 +48,7 @@ app.include_router(mdl_tracker_router)
 app.include_router(pipeline_router)
 app.include_router(assumption_router)
 app.include_router(lending_range_router)
+app.include_router(stress_router)
 
 
 @app.get("/health")
