@@ -91,6 +91,8 @@ docs/            assumptions.md (every rule and number the code relies on), samp
 - [How to read the dashboard](#how-to-read-the-dashboard): one case worked by hand, and Bravo's borrowing base step by step.
 - [`docs/convergence.md`](docs/convergence.md): how much the simulation's results move with the number of scenarios (see Day 10 below).
 - [`docs/exact_covenant.md`](docs/exact_covenant.md): covenant breach risk before and after the concentration caps, for every firm and correlation setting (see Day 11, part 2).
+- [`docs/backtest.md`](docs/backtest.md): the model and the comparable cases scored against a simple benchmark on cases whose outcomes are known.
+- [`docs/recalibration_plan.md`](docs/recalibration_plan.md) and [`docs/recalibration.md`](docs/recalibration.md): how the assumptions are updated from court data, and the results.
 - The build log below records each day's work, results and the decisions behind them.
 
 ## Build Log
@@ -639,3 +641,82 @@ Track A (verification) is complete. Next is Track B: public court data sources a
 **Next**
 1. Comparable public cases: for any case, find the public cases most like it and project its time left and recovery from its current age.
 2. Then the rest of Track B: the backtest, hundreds of synthetic firms, stress tests and assumption ranges.
+
+### Track D: Comparable public cases
+
+**Goal:** For any case, entered by hand or picked from a firm's portfolio, show the public cases most like it, and what they suggest about its time left and its chance of recovery.
+
+**The idea in plain words.** The model gives every case of a type and stage the same outlook. Real cases differ by litigation and court. So the app finds the closest public cases and asks how they turned out from the same age.
+
+**Done**
+- **A committed file of public cases** (`validation/export_public_cases.py` → `validation/output/public_cases.csv.gz`): 417,678 cases in 1.4 MB, loaded into memory by the API instead of a Postgres table.
+- **Matching** (`api/engine/comparables.py`): the same MDL docket first, then nature of suit and court, then nature of suit, then case type. It loosens until 200 cases are still open at the case's current age, and projects time left and recovery with Kaplan-Meier.
+- **Endpoints and screen:** `GET /public/options` and `POST /public/compare`, with the model's value beside the comparables' value and any figure resting on fewer than 30 cases flagged. The Compare a case form sits on the Public data page, and every row of a firm's Largest and Oldest cases tables has a Compare button.
+
+**Testing:** 394 passing tests.
+
+### Track D: MDL tracker
+
+**Goal:** Show the momentum of the large MDLs (multidistrict litigations, where thousands of similar federal cases are grouped before one judge), and each demo firm's exposure to them.
+
+**Done**
+- **Real dockets for the demo mass torts** (migration `4c2f8e1a9b3d`): each assigned to one of 7 real MDLs, with a fingerprint test proving no existing figure changed.
+- **Momentum** (`validation/mdl_momentum.py`): trend labels and stage lanes from the JPML's pending-MDL reports, by rules committed in [docs/mdl_tracker_plan.md](docs/mdl_tracker_plan.md) before the code. `GET /public/mdl-tracker` adds a firm's exposure per MDL.
+- **A real refresh** (`api/app/pipeline.py`, `GET /public/pipeline`, `POST /public/pipeline/refresh`): downloads new JPML reports into `validation/live/`, which Git ignores. The first refresh added the September to December 2026 reports, 24 in all.
+- **Screen:** the MDL tracker tab is a dark stock-ticker page (stats strip, scrolling tape, lane chips, sorting, firm filter and a quote view per MDL). A chord-diagram refresh ring in the corner of every tab shows when the data was last checked.
+
+**Testing:** 436 passing tests.
+
+### Track B: Backtest against a simple benchmark
+
+**Goal:** Find out whether the model's predictions beat a one-average-for-every-case benchmark, on cases whose outcomes are already known.
+
+**The idea in plain words.** Freeze the court data at an earlier date, predict what will happen to the cases open then, and score the predictions against what actually happened. The plan, the tests and the pass marks were committed before any backtest code ([plan](docs/backtest_plan.md), commit `6b2ec68`). An early rehearsal accidentally saw real benchmark averages; an addendum records that, and later rehearsals used invented data.
+
+**Done**
+- **Scoring** (`validation/backtest_scoring.py`): the Brier score, log loss and a 10-bin calibration check, with a cluster bootstrap over MDLs and courts (2,000 draws, seed 42). A model passes only if the whole 95% range of its difference from the benchmark is below zero.
+- **Freezing and predicting** (`validation/backtest_predictors.py`): freeze dates of 2024-09-30 (the headline), 2023 and 2025, with a leak test that scrambles the future and checks nothing changes.
+- **One real run** (commit `41e8396`), results in [docs/backtest.md](docs/backtest.md).
+
+**Results**
+- **Comparable cases beat the benchmark** on all three tests: ending within 12 months, ending within 24 months, and recovery.
+- **The stage model tied the benchmark on all three and was badly miscalibrated.** It predicted 5.0% of open cases would end within 12 months; 46.9% did. Every open 3M earplugs case (39,462) ended in that window.
+
+**Testing:** 493 passing tests.
+
+### Track B: Recalibration and dated assumption versions
+
+**Goal:** Use the court data to improve the assumptions, without letting the data overrule judgment: show every change and its effect before anything applies, and apply only on a person's approval, as a dated version.
+
+**The idea in plain words.** Credibility weighting blends the data with the current assumption: Z = n / (n + k), where n counts the independent groups behind a figure and k says how much evidence it takes to move it. The backtest picks k. A case type's timing or recovery changes only if the blend beat the current assumption in the backtest. Every rule was written in [docs/recalibration_plan.md](docs/recalibration_plan.md) before the code, and every later choice went into a dated addendum.
+
+**Done**
+- **Step 2:** timing curves measured from the public data, a credibility blend, and effective group counts, so one giant MDL doesn't count as thousands of independent cases.
+- **Step 3:** k chosen by backtest (timing 0, recovery 10), and the blend tested. Results in [docs/recalibration.md](docs/recalibration.md).
+- **Step 4:** valuation and simulation read whole timing curves; with version 1, every firm's figures are unchanged (identical fingerprint).
+- **Step 5:** assumption versions stored in Postgres (proposed, approved or rejected; never changed once decided), a before-and-after review for every firm, a three-step split of each change (discounting, timing, recovery), warnings, and a safe / middle / aggressive lending range with a 21-step slider.
+- **Step 6:** every firm page, the firm PDF (its footer names the version) and the Compare form use the version in force; the Assumptions tab shows the review and takes the decision.
+
+**Results**
+- **What the blend passed:** personal injury timing and recovery, and class action timing. Class actions ending within 12 months: blend 53.4%, actual 53.0%, version 1 9.0%. Mass torts stayed as they were.
+- **Version 2 approved Dec 21**, with a written reason, because Alpha's borrowing base rises.
+
+| Firm | Borrowing base, version 1 → 2 | Safe borrowing base | Loan |
+|---|---:|---:|---:|
+| Alpha | $1,724,874 → $1,757,050 | $1,451,839 | $1,500,000 (above safe: watch) |
+| Bravo | $2,861,249 → $2,832,377 | $2,000,894 | $3,000,000 |
+| Charlie | $11,495,204 → $11,453,615 | $9,506,114 | $8,000,000 |
+
+- **Late-stage cases end slower than assumed.** Personal injury settlement-talks recovery fell from 88% to 71.4%. 32% to 39% of late-stage cases are still open where the data ends, so the review also shows every borrowing base with the assumed tail at half speed.
+
+**Testing:** 597 passing tests.
+
+### Dashboard cleanup
+
+**Goal:** A less crowded dashboard that is easier to read.
+
+**Done:** layout sketches agreed first. Each firm page now has a header with a covenant badge, a strip of five key figures (borrowing base, outstanding, available credit, coverage, breach chance) and sub-tabs (Summary, Risk, Concentration, Aging). The Summary holds the lending range and the covenant checks. Public data has sub-tabs too, with Compare a case first.
+
+**Next**
+1. Scenario analysis and stress tests: what if the largest case, or the three largest, or every mass tort loses?
+2. What-if screening: a prospective case's effect on the borrowing base, concentration and covenants, without saving it.
