@@ -548,3 +548,53 @@ export interface LendingRange {
   slider_note: string;
   position_status_note: string;
 }
+
+// ---------- stress tests and sensitivity (docs/stress_tests.md) ----------
+
+export interface StressResult {
+  key: string;
+  name: string;
+  description: string;
+  cases_affected: number;
+  present_value: string;
+  borrowing_base: string;
+  available_credit: string;
+  shortfall: string; // how far the loan is above the borrowing base
+  coverage_ratio: string | null;
+  covenant_level: Level; // without the simulated breach chance
+  borrowing_base_change: string;
+}
+
+export interface StressReport {
+  firm_id: number;
+  version: number;
+  outstanding: string;
+  today: StressResult;
+  scenarios: StressResult[];
+  note: string;
+}
+
+export interface SensitivityFigures {
+  borrowing_base: string;
+  breach_probability: number | null;
+}
+
+export interface SensitivitySwing {
+  key: string;
+  name: string;
+  worse_label: string;
+  better_label: string;
+  worse: SensitivityFigures;
+  better: SensitivityFigures;
+  borrowing_base_swing: string;
+  breach_swing: number | null;
+}
+
+export interface SensitivityReport {
+  firm_id: number;
+  version: number;
+  outstanding: string;
+  today: SensitivityFigures;
+  swings: SensitivitySwing[]; // widest borrowing-base swing first
+  note: string;
+}

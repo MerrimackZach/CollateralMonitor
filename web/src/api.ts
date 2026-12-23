@@ -3,6 +3,8 @@ import type {
   AssumptionVersion,
   LendingRange,
   ProposalReview,
+  SensitivityReport,
+  StressReport,
   BorrowingBase,
   CompareRequest,
   CompareResult,
@@ -117,3 +119,7 @@ export const decideVersion = (id: number, decision: "approve" | "reject", decide
 
 // A firm's safe, middle and aggressive borrowing base, and the 21 slider positions.
 export const getLendingRange = (id: number) => get<LendingRange>(`/firms/${id}/lending-range`);
+
+// Stress tests and one-at-a-time sensitivity for a firm (docs/stress_tests.md).
+export const getStressTests = (id: number) => get<StressReport>(`/firms/${id}/stress-tests`);
+export const getSensitivity = (id: number) => get<SensitivityReport>(`/firms/${id}/sensitivity`);
