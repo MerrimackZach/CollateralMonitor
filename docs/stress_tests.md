@@ -25,3 +25,18 @@ Each firm gets every scenario that touches at least one of its cases, in this or
 | Severe | The three largest lose, and every other case pays two years later. | A bad year: concentration and delay together. |
 
 Ties are broken the same way every time: between cases of equal value, the one listed first; between MDLs of equal value, the lower docket name.
+
+## Sensitivity
+
+A sensitivity test moves one input at a time, one notch worse and one notch better, with every other input at today's value. It then works out the borrowing base and the simulated breach chance again (10,000 scenarios, seed 42, as on the dashboard). The input whose results swing furthest is the one that most needs to be right. Drawn as bars sorted widest first, the result is a "tornado" chart. The code is `api/engine/sensitivity.py`, and `GET /firms/{id}/sensitivity` returns the results.
+
+| Input | Worse | Better | What it can move |
+|---|---|---|---|
+| Discount rate | 16% instead of 12% | 8% | Present value, so the borrowing base and the breach chance. |
+| Win chances | Every recovery chance 10% lower | 10% higher, at most 100% | Both. |
+| Correlation | High (mass torts 0.6, class actions 0.4) | Independent (0) | The breach chance only: it changes how cases move together, not what each is worth. |
+| Advance rates | Each 5 points lower | Each 5 points higher | The borrowing base only. The coverage covenant is measured on counted value, before advance rates. |
+
+The advance rates are the lender's own setting, not an uncertain estimate. They are included to show how much of the borrowing base rests on that choice.
+
+The steps are fixed sizes, not equally likely errors, so compare the bars as "what this notch is worth", not as a ranking of risks. The results are sorted by borrowing base swing; each also reports its breach swing, because the two measures rank the inputs differently.
