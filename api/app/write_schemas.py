@@ -15,6 +15,8 @@ from pydantic import (
 Money = Annotated[Decimal, Field(ge=0, max_digits=14, decimal_places=2)]
 PositiveMoney = Annotated[Decimal, Field(gt=0, max_digits=14, decimal_places=2)]
 CoverageRatio = Annotated[Decimal, Field(ge=1, le=10, max_digits=5, decimal_places=2)]
+# The firm's share of a case's fee after referral or co-counsel splits: more than 0, at most 1.
+FeeShare = Annotated[Decimal, Field(gt=0, le=1, max_digits=5, decimal_places=4)]
 
 # Keep these in step with engine/transition.py (a test will check this).
 CaseType = Literal["mass_tort", "class_action", "pi"]
@@ -73,6 +75,7 @@ class CaseCreate(BaseModel):
     projected_fee: PositiveMoney
     jurisdiction: Jurisdiction
     mdl_docket: MdlDocket | None = None
+    fee_share: FeeShare = Decimal(1)  # the firm's share of the fee; 1 when it keeps it all
 
     @model_validator(mode="after")
     def mdl_only_for_mass_torts(self):
@@ -94,6 +97,7 @@ class CaseUpdate(BaseModel):
     stage: Stage | None = None
     projected_fee: PositiveMoney | None = None
     jurisdiction: Jurisdiction | None = None
+    fee_share: FeeShare | None = None
 
     @model_validator(mode="after")
     def check_fields(self):

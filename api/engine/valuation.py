@@ -26,14 +26,14 @@ def value_case(
     model: TransitionModel,
     discount_rate: Decimal = DEFAULT_DISCOUNT_RATE,
 ) -> CaseValuation:
-    """expected fee = probability x projected fee
+    """expected fee = probability x net fee (the projected fee less any split or MDL assessment)
     present value = expected fee / (1 + discount rate) ^ years remaining
 
     With a timing curve (a recalibrated version), the discount is averaged over every
     month the case might end instead of taken at one expected time.
     """
     outlook = model.outlook(case)
-    expected_fee = case.projected_fee * outlook.probability
+    expected_fee = case.net_fee * outlook.probability  # what the firm keeps, times the chance it wins
     if outlook.curve is None:
         discount_factor = (Decimal(1) + discount_rate) ** outlook.years_remaining
         present_value = expected_fee / discount_factor

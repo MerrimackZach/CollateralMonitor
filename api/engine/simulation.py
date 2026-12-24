@@ -234,7 +234,7 @@ def build_sim_cases(cases: list[CaseInput], model: TransitionModel) -> list[SimC
     sim_cases = []
     for i, case in enumerate(cases):
         outlook = model.outlook(case)
-        fee = float(case.projected_fee)  # Decimal -> float, once, at the boundary
+        fee = float(case.net_fee)  # what the firm keeps; Decimal -> float, once, at the boundary
         sim_cases.append(
             SimCase(
                 case_id=str(i),

@@ -46,6 +46,7 @@ class CaseOut(BaseModel):
     projected_fee: Decimal
     jurisdiction: str
     mdl_docket: str | None = None
+    fee_share: Decimal  # the firm's share of the fee after any referral or co-counsel split
 
 
 class TypeValuationOut(BaseModel):

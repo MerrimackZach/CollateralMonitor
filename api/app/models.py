@@ -60,8 +60,24 @@ class Case(Base):
     projected_fee: Mapped[Decimal] = mapped_column(Numeric(14, 2))
     jurisdiction: Mapped[str] = mapped_column(String(50))
     mdl_docket: Mapped[str | None] = mapped_column(String(10))  # mass torts only, like 2738
+    # The firm's share of the fee after referral or co-counsel splits (1 = keeps it all)
+    fee_share: Mapped[Decimal] = mapped_column(Numeric(5, 4), default=Decimal(1), server_default="1")
 
     firm: Mapped["Firm"] = relationship(back_populates="cases")
+
+
+class MdlAssessment(Base):
+    """An MDL's common-benefit assessment, where its court order is known.
+
+    Stored as the share of the private attorney's fee it takes. An MDL with no row here gets
+    the plan's default (app/services.py, COMMON_BENEFIT_DEFAULT).
+    """
+
+    __tablename__ = "mdl_assessments"
+
+    docket: Mapped[str] = mapped_column(String(10), primary_key=True)  # like 2738
+    common_benefit_share: Mapped[Decimal] = mapped_column(Numeric(5, 4))
+    source: Mapped[str | None] = mapped_column(String(300))  # link to the court's order
 
 
 class AdvanceRate(Base):

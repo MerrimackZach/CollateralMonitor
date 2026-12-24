@@ -5,7 +5,7 @@ from decimal import Decimal
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import AdvanceRate, ConcentrationLimit, Facility, Firm
+from app.models import AdvanceRate, ConcentrationLimit, Facility, Firm, MdlAssessment
 from engine.inputs import CaseInput
 
 
@@ -25,9 +25,15 @@ def _get_firm(session: Session, firm_name: str) -> Firm:
     return firm
 
 
+# The common-benefit share for an MDL case whose MDL has no row in mdl_assessments, as a share
+# of the fee (docs/borrowing_base_plan.md, rule 1). 0 until step 2b switches net fees on.
+COMMON_BENEFIT_DEFAULT = Decimal("0")
+
+
 def load_case_inputs(session: Session, firm_name: str) -> list[CaseInput]:
     """Load a firm's cases as engine inputs. The engine never sees database objects."""
     firm = _get_firm(session, firm_name)
+    assessed = {a.docket: a.common_benefit_share for a in session.scalars(select(MdlAssessment))}
     return [
         CaseInput(
             case_type=c.case_type,
@@ -36,6 +42,9 @@ def load_case_inputs(session: Session, firm_name: str) -> list[CaseInput]:
             projected_fee=c.projected_fee,
             jurisdiction=c.jurisdiction,
             mdl_docket=c.mdl_docket,
+            fee_share=c.fee_share,
+            common_benefit_share=(assessed.get(c.mdl_docket, COMMON_BENEFIT_DEFAULT)
+                                  if c.mdl_docket else Decimal(0)),
         )
         for c in sorted(firm.cases, key=lambda c: c.id)
     ]
