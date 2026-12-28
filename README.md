@@ -750,3 +750,17 @@ Track A (verification) is complete. Next is Track B: public court data sources a
 **Testing:** 633 passing tests.
 
 **Next:** what-if screening, which shows a prospective case's effect on the borrowing base, concentration and covenants without saving it.
+
+### Track D: What-if screening
+
+**Goal:** Answer a lender's everyday question: if we fund this case, what happens to the loan?
+
+**Done** ([docs/screening.md](docs/screening.md))
+- `POST /firms/{id}/screen` takes a prospective case (type, stage, filing date, state, projected fee, fee share, MDL) and an optional amount to lend against it. The firm's rules run twice, once without the case and once with it, and nothing is saved.
+- **Back come:** the case's own value and its range ($0 if it loses, or its value if it recovers); the loan before and after (borrowing base, available credit, coverage, cushion, covenant status, simulated breach chance); the concentration shares it touches against their caps; and plain-sentence flags.
+- **Common random numbers:** the new case is simulated after every existing case, so the cases already held see exactly the same 10,000 futures in both runs, and any change in breach chance comes from the new case alone.
+- **A What if sub-tab** on each firm page with the form and the results.
+
+**Results:** a case can add more counted value than it is worth, because the caps are shares of the total and a bigger total loosens them (a $124k case adds $168k to Alpha), or much less, when it is too big for the single-case cap (a $592k class action adds $207k). For Bravo, a strong new case lowers the breach chance from 83% to 78% but leaves the loan $840k over its base: one case can't fix a maturity mismatch.
+
+**Testing:** 653 passing tests.

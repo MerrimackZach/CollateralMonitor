@@ -598,3 +598,63 @@ export interface SensitivityReport {
   swings: SensitivitySwing[]; // widest borrowing-base swing first
   note: string;
 }
+
+// What-if screening (docs/screening.md): POST /firms/{id}/screen.
+export interface ScreenRequest {
+  case_type: "pi" | "class_action" | "mass_tort";
+  stage: "filed" | "discovery" | "settlement_talks";
+  filed_date: string;
+  projected_fee: string;
+  jurisdiction: string; // two capital letters, like NY
+  mdl_docket: string | null; // mass torts only
+  fee_share: string; // 0 to 1
+  advance: string; // lent against the case, added to the loan balance
+}
+
+export interface ScreenCaseView {
+  win_probability: string;
+  years_remaining: string;
+  net_fee: string;
+  expected_fee: string;
+  present_value: string;
+  value_if_recovers: string;
+  eligible: boolean;
+}
+
+export interface LoanFigures {
+  present_value: string;
+  counted_value: string;
+  borrowing_base: string;
+  outstanding: string;
+  available_credit: string;
+  shortfall: string; // how far the loan is above the borrowing base
+  coverage_ratio: string | null;
+  cushion: string | null;
+  covenant_level: Level;
+  breach_probability: number | null;
+}
+
+export interface ShareChange {
+  key: "single_case" | "case_type" | "jurisdiction" | "mdl";
+  label: string;
+  before: number;
+  after: number;
+  limit: number | null;
+  over_before: boolean;
+  over_after: boolean;
+}
+
+export interface ScreenReport {
+  firm_id: number;
+  version: number;
+  case: ScreenCaseView;
+  advance: string;
+  before: LoanFigures;
+  after: LoanFigures;
+  added_counted_value: string;
+  added_borrowing_base: string;
+  shares: ShareChange[];
+  flags: string[];
+  n_scenarios: number;
+  note: string;
+}

@@ -2,7 +2,7 @@
 
 A lender deciding whether to fund a new case asks one question: **if we fund this, what happens to the loan?** Screening answers it without saving anything. You enter a prospective case and, optionally, how much would be lent against it. The app runs the same rules as every firm page twice: once on the portfolio as it stands, and once with the case added.
 
-`POST /firms/{id}/screen` (engine: `api/engine/screening.py`).
+`POST /firms/{id}/screen` (engine: `api/engine/screening.py`). On the dashboard: the **What if** sub-tab on each firm page (`web/src/components/ScreenTab.tsx`).
 
 > **Decision support, not a prediction, and not legal advice.** The figures apply this project's illustrative assumptions (the assumption version in force) to the case as entered.
 

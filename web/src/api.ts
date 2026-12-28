@@ -3,6 +3,8 @@ import type {
   AssumptionVersion,
   LendingRange,
   ProposalReview,
+  ScreenReport,
+  ScreenRequest,
   SensitivityReport,
   StressReport,
   BorrowingBase,
@@ -123,3 +125,6 @@ export const getLendingRange = (id: number) => get<LendingRange>(`/firms/${id}/l
 // Stress tests and one-at-a-time sensitivity for a firm (docs/stress_tests.md).
 export const getStressTests = (id: number) => get<StressReport>(`/firms/${id}/stress-tests`);
 export const getSensitivity = (id: number) => get<SensitivityReport>(`/firms/${id}/sensitivity`);
+
+// What-if screening: a prospective case's effect on the loan, without saving it (docs/screening.md).
+export const screenCase = (id: number, body: ScreenRequest) => post<ScreenReport>(`/firms/${id}/screen`, body);

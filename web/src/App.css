@@ -562,7 +562,8 @@ select {
 }
 
 .cmp-form input[type="date"],
-.cmp-form input[type="number"] {
+.cmp-form input[type="number"],
+.cmp-form input[type="text"] {
   font: inherit;
   padding: 4px 8px;
 }
@@ -1498,4 +1499,27 @@ select {
   stroke: #64748b;
   stroke-width: 2;
   stroke-dasharray: 4 3;
+}
+
+/* What if sub-tab (docs/screening.md) */
+.screen-flags {
+  margin: 12px 0;
+  padding: 10px 14px 10px 30px;
+  border-left: 4px solid #d97706;
+  background: rgba(217, 119, 6, 0.08);
+  border-radius: 4px;
+}
+
+.screen-flags li + li {
+  margin-top: 4px;
+}
+
+.screen-table td.lr-level {
+  margin-top: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .lr-level.ok { color: #4ade80; }
+  .lr-level.watch { color: #fbbf24; }
+  .lr-level.breach { color: #f87171; }
 }

@@ -9,15 +9,17 @@ import { KeyFigures } from "./KeyFigures";
 import { LendingRange } from "./LendingRange";
 import { Overview } from "./Overview";
 import { Simulation } from "./Simulation";
+import { ScreenTab } from "./ScreenTab";
 import { StressTab } from "./StressTab";
 import { SubTabs } from "./SubTabs";
 import type { CaseSeed, CompareHandler } from "../types";
 
-type FirmView = "summary" | "risk" | "stress" | "concentration" | "aging";
+type FirmView = "summary" | "risk" | "stress" | "whatif" | "concentration" | "aging";
 const FIRM_VIEWS: { id: FirmView; label: string }[] = [
   { id: "summary", label: "Summary" },
   { id: "risk", label: "Risk" },
   { id: "stress", label: "Stress" },
+  { id: "whatif", label: "What if" },
   { id: "concentration", label: "Concentration" },
   { id: "aging", label: "Aging" },
 ];
@@ -106,6 +108,12 @@ export function FirmPanel({
           <StressTab firmId={firmId} />
         ) : (
           <p className="muted">Stress tests need a loan to test, and this firm has no credit facility.</p>
+        ))}
+      {view === "whatif" &&
+        (facility !== null ? (
+          <ScreenTab key={firmId} firmId={firmId} />
+        ) : (
+          <p className="muted">Screening needs a loan to screen against, and this firm has no credit facility.</p>
         ))}
       {view === "concentration" && <Concentration firmId={firmId} onCompare={compare} />}
       {view === "aging" && <Aging firmId={firmId} onCompare={compare} />}
