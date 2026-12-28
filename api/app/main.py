@@ -12,6 +12,7 @@ from app.concentration import router as concentration_router
 from app.deps import SessionDep, get_firm_or_404
 from app.lending_range import router as lending_range_router
 from app.mdl_tracker_routes import router as mdl_tracker_router
+from app.model_study_routes import router as model_study_router
 from app.models import Case, Facility, Firm
 from app.pipeline_routes import router as pipeline_router
 from app.public_data_routes import router as public_data_router
@@ -53,6 +54,7 @@ app.include_router(lending_range_router)
 app.include_router(stress_router)
 app.include_router(sensitivity_router)
 app.include_router(screening_router)
+app.include_router(model_study_router)
 
 
 @app.get("/health")

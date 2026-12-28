@@ -20,9 +20,11 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://monitor:monitor@db:5432/monitor
       PUBLIC_DATA_DIR: /validation/output  # mounted below
+      FIRM_STUDY_DIR: /docs/firm_study  # mounted below: the firm study's saved results
     volumes:
       - ./validation:/validation:ro  # read-only: results, public cases and court names
       - ./validation/live:/validation/live  # writable: the Refresh button's new reports (ignored by Git)
+      - ./docs/firm_study:/docs/firm_study:ro  # read-only: the firm study (python -m app.firm_study)
     ports:
       - "8000:8000"
     depends_on:

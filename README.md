@@ -764,3 +764,19 @@ Track A (verification) is complete. Next is Track B: public court data sources a
 **Results:** a case can add more counted value than it is worth, because the caps are shares of the total and a bigger total loosens them (a $124k case adds $168k to Alpha), or much less, when it is too big for the single-case cap (a $592k class action adds $207k). For Bravo, a strong new case lowers the breach chance from 83% to 78% but leaves the loan $840k over its base: one case can't fix a maturity mismatch.
 
 **Testing:** 653 passing tests.
+
+### Track B: Assumption ranges, the synthetic firm study and the model study report
+
+**Goal:** Find out how much risk comes from the assumptions themselves being wrong, and which features of a portfolio drive its risk across many firms, not just the three demo firms.
+
+**Done** ([docs/assumption_ranges.md](docs/assumption_ranges.md), [docs/firm_study.md](docs/firm_study.md), each with a plan committed first)
+- **Assumption ranges:** each simulated future draws its own win chance per case type and stage (a Beta distribution, κ = 10 from the recalibration backtest) and a duration multiplier (σ = 0.5), shared by every case in the cell. They come from a separate random stream, so each case's luck is unchanged. `GET /firms/{id}/simulation?ranges=true`, a Risk-tab toggle, and a with-ranges breach chance on every screening result.
+- **300 synthetic firms** varying in size, case mix, state concentration, maturity and utilization, each with a loan sized on its borrowing base (`python -m app.firm_study`, 88 seconds). Every feature is compared with every result using Spearman correlations and a standardized regression, with 2,000-resample bootstrap ranges. Results are committed in `docs/firm_study/`, and a test rebuilds firms from the code to prove the committed file matches.
+- **Model study PDF** (`cd api && python -m app.model_study_pdf`, or **Export model study PDF** on the Assumptions tab, `GET /model-study/report.pdf`): four question cards, the demo firms under assumption ranges, the 300-firm drivers with a scatter and a coefficient chart, the plan's expectations checked, and a glossary.
+
+**Results**
+- **Lumpiness is the risk:** 84% of firms whose largest case is 20% or more of value would get a warning, against none under 10%. Class actions matter because they are the biggest single fees; holding the largest case and size fixed, class-action share adds nothing clear. Slow portfolios are riskier.
+- **The lending rules absorb some risks:** with loans sized on the borrowing base, maturity has no clear effect and state concentration lowers breach risk, because both shrink the loan instead.
+- **Assumption ranges widen outcomes,** but only errors shared across many cases matter. They pull likely breaches toward 50% (Bravo 83% → 57%; all 7 firms above 50% fall) and push unlikely ones up (16 of 300 firms cross the 5% warning line).
+
+**Testing:** 697 passing tests.

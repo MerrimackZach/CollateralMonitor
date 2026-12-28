@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { decideVersion, getProposalReview } from "../api";
+import { decideVersion, getProposalReview, modelStudyReportUrl } from "../api";
 import { formatMoney, formatPercent, label } from "../format";
 import type { AssumptionVersion, CellChange, FirmReview, ProposalReview } from "../types";
 
@@ -164,6 +164,13 @@ export function AssumptionsPage({ versions, onDecided }: { versions: AssumptionV
       <p className="subtitle">
         The recovery chances and timing behind every figure. Each version is dated and kept; a new one applies
         only once a person approves it.
+      </p>
+      <p className="muted">
+        What if these values are wrong, and what drives a portfolio's risk? The model study answers both, with
+        assumption ranges on the demo firms and a study of 300 synthetic firms (docs/firm_study.md).{" "}
+        <a className="export-btn" href={modelStudyReportUrl()}>
+          Export model study PDF
+        </a>
       </p>
 
       {waiting === null ? (

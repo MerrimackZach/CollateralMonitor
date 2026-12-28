@@ -128,3 +128,6 @@ export const getSensitivity = (id: number) => get<SensitivityReport>(`/firms/${i
 
 // What-if screening: a prospective case's effect on the loan, without saving it (docs/screening.md).
 export const screenCase = (id: number, body: ScreenRequest) => post<ScreenReport>(`/firms/${id}/screen`, body);
+
+// The model study PDF (assumption ranges and the synthetic firm study): a download, like the other reports.
+export const modelStudyReportUrl = () => `${BASE_URL}/model-study/report.pdf`;
