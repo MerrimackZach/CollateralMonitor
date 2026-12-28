@@ -1,4 +1,5 @@
 """Tests for the PDF summary. Each PDF is read back with pypdf."""
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from io import BytesIO
@@ -8,6 +9,7 @@ from pypdf import PdfReader
 
 from app.report import gather_report
 from app.report_pdf import (
+    _check_detail,
     label,
     millions,
     money,
@@ -75,9 +77,9 @@ def test_bravo_shows_the_api_numbers(client, session):
     assert "Demo Firm Bravo" in text
     assert "December 3, 2026" in text
     assert "BREACH" in text
-    # Bravo's borrowing base and deficiency from the handoff doc.
-    assert "$2,861,249" in text
-    assert "$138,751" in text
+    # Bravo's borrowing base and deficiency with net fees (docs/borrowing_base.md).
+    assert "$1,993,346" in text
+    assert "$96,654" in text
     # The high-correlation P10, formatted the way the table shows it.
     assert millions(report.simulations[2].run.p10) in text
 
@@ -111,12 +113,17 @@ def test_bravo_pdf_shows_the_api_ranges(client, session):
     assert "Before caps" in text
 
 
-def test_bravo_pdf_explains_a_warning_raised_by_the_range(client, session):
-    # Bravo's moderate figure (4.89%) is under 5%, but its range reaches 5%.
+def test_pdf_explains_a_warning_raised_by_the_range(client, session):
+    # No demo firm now sits just under 5% with a range reaching it, so this uses Bravo's report
+    # with the figures it had before net fees: 4.89%, range 4.48% to 5.33%.
     report = gather_report(session, firm_id_named(client, "Demo Firm Bravo"))
-    words = " ".join(text_of(render_pdf(report)).split())  # undo line breaks
+    sim = report.covenant.simulation.model_copy(
+        update={"exact_breach_probability": 0.0489, "exact_breach_interval": interval(0.0448, 0.0533)})
+    near = replace(report, covenant=report.covenant.model_copy(update={"simulation": sim}))
+    words = _check_detail("simulated_breach", "watch", near)
     assert "so that risk can't be ruled out" in words
-    assert "A floor" not in words
+    clear = _check_detail("simulated_breach", "ok", report)  # Bravo's own range stays under 5%
+    assert "so that risk can't be ruled out" not in clear
 
 
 def test_pdf_title_names_the_firm(client, session):

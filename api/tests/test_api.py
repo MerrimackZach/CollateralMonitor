@@ -57,7 +57,7 @@ def test_firm_detail(client):
     body = client.get(f"/firms/{alpha}").json()
     assert body["case_count"] == 73
     assert body["facility"]["commitment_amount"] == "3000000.00"
-    assert body["facility"]["outstanding_balance"] == "1500000.00"
+    assert body["facility"]["outstanding_balance"] == "1074000.00"  # resized for net fees
     assert body["facility"]["min_coverage_ratio"] == "1.50"
 
 
@@ -93,24 +93,26 @@ def test_case_paging_is_validated(client, params):
 def test_valuation_matches_report(client):
     alpha = firm_id_named(client, "Demo Firm Alpha")
     body = client.get(f"/firms/{alpha}/valuation").json()
-    assert float(body["total_present_value"]) == pytest.approx(7_397_850, abs=1)
-    assert float(body["total_expected_fee"]) == pytest.approx(9_388_888, abs=1)
-    assert float(body["total_projected_fee"]) == pytest.approx(14_567_423, abs=1)
+    # Net fees (docs/borrowing_base.md); before them: $7,397,850, $9,388,888 and $5,005,778.
+    assert float(body["total_present_value"]) == pytest.approx(4_140_991, abs=1)
+    assert float(body["total_expected_fee"]) == pytest.approx(5_177_946, abs=1)
+    assert float(body["total_projected_fee"]) == pytest.approx(14_567_423, abs=1)  # the whole fee, unchanged
     by_type = {t["case_type"]: t for t in body["by_type"]}
     assert float(by_type["class_action"]["present_value"]) == pytest.approx(
-        5_005_778, abs=1
+        2_002_311, abs=1
     )
 
 
 def test_borrowing_base_matches_report(client):
     bravo = firm_id_named(client, "Demo Firm Bravo")
     body = client.get(f"/firms/{bravo}/borrowing-base").json()
-    assert body["total_present_value"] == "10382334.07"
-    assert body["borrowing_base"] == "2861249.48"
+    # Net fees and the resized $2.09M loan; before: $10,382,334.07, $2,861,249.48, 2.67, $138,750.52
+    assert body["total_present_value"] == "6088066.76"
+    assert body["borrowing_base"] == "1993346.29"
     assert body["available_credit"] == "0.00"
-    assert body["coverage_ratio"] == "2.67"
+    assert body["coverage_ratio"] == "2.59"
     assert body["coverage_breached"] is False
-    assert body["borrowing_base_deficiency"] == "138750.52"
+    assert body["borrowing_base_deficiency"] == "96653.71"
 
 
 def test_simulation_matches_report(client):
@@ -118,11 +120,12 @@ def test_simulation_matches_report(client):
     params = {"mass_tort_correlation": 0.3, "class_action_correlation": 0.2}
     body = client.get(f"/firms/{bravo}/simulation", params=params).json()
     assert body["n_scenarios"] == 10_000
-    assert body["mean"] == pytest.approx(10_501_175, abs=1)
-    assert body["p10"] == pytest.approx(5_719_728, abs=1)
-    assert body["p50"] == pytest.approx(10_829_479, abs=1)
-    assert body["p90"] == pytest.approx(15_049_668, abs=1)
-    assert body["shortfall_probability"] == pytest.approx(0.0022)
+    # Net fees; before: mean $10,501,175, P10 $5,719,728, P50 $10,829,479, P90 $15,049,668, 0.22%
+    assert body["mean"] == pytest.approx(6_157_194, abs=1)
+    assert body["p10"] == pytest.approx(4_107_111, abs=1)
+    assert body["p50"] == pytest.approx(6_246_948, abs=1)
+    assert body["p90"] == pytest.approx(8_129_448, abs=1)
+    assert body["shortfall_probability"] == pytest.approx(0.0006)
 
 
 @pytest.mark.parametrize(

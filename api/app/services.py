@@ -26,8 +26,8 @@ def _get_firm(session: Session, firm_name: str) -> Firm:
 
 
 # The common-benefit share for an MDL case whose MDL has no row in mdl_assessments, as a share
-# of the fee (docs/borrowing_base_plan.md, rule 1). 0 until step 2b switches net fees on.
-COMMON_BENEFIT_DEFAULT = Decimal("0")
+# of the fee (docs/borrowing_base_plan.md, rule 1): an 8% assessment on a 40% contingency fee.
+COMMON_BENEFIT_DEFAULT = Decimal("0.20")
 
 
 def load_case_inputs(session: Session, firm_name: str) -> list[CaseInput]:

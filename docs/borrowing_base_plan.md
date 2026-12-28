@@ -59,3 +59,15 @@ Lenders usually stop counting a case that hasn't been updated recently. The app 
 2. Net fee: new fields, the migration, the engine, tests and the before-and-after.
 3. MDL cap.
 4. Maturity.
+
+## Addendum 1, 2026-12-27: the demo loans are resized (step 2b)
+
+**When this was written.** After net fees were worked out for the demo firms, and that result seen. The rules and numbers above are unchanged.
+
+**What was seen.** Counting net fees lowers each demo firm's borrowing base by about 30% (Alpha $1.72M to $1.23M, Bravo $2.86M to $1.99M, Charlie $11.50M to $7.94M, under version 1). Almost all of it comes from referral and co-counsel shares; MDL assessments cost 1% to 8%. Every demo loan would then be above its borrowing base.
+
+**What changes.** The demo loans were sized when collateral was counted at the whole fee. A lender values collateral at the firm's net share from the start, so the loans are resized as it would have sized them: **each loan is multiplied by its borrowing base after ÷ before (version 1), rounded to the nearest $1,000**. Alpha $1,500,000 becomes $1,074,000, Bravo $3,000,000 becomes $2,090,000, and Charlie $8,000,000 becomes $5,529,000. Commitments are unchanged.
+
+**Why this is disclosed.** These are demo inputs changed after seeing a result. They follow a rule stated here rather than chosen figures, and the result itself, about 30% less collateral, is recorded in `docs/borrowing_base.md`. A migration resizes a loan only if it still holds its original amount.
+
+**Tests whose story changed.** Alpha no longer warns at the dashboard's moderate correlation: its exact breach figure is 3.3%. It still crosses 5% only once the caps are applied, but now only at high correlation (0.5% before caps, 5.1% after), so the test checks it there. No demo firm now sits just under 5% with a range reaching it, so the PDF's wording for that case is tested on Bravo's report with the figures it had before net fees.

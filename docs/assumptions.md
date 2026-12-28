@@ -26,7 +26,8 @@ Cases in the collateral pool are in one of three active stages:
 
 ## Valuation
 
-- expected fee = probability of recovery x projected fee
+- expected fee = probability of recovery x net fee
+- net fee = projected fee x the firm's share x (1 - the common-benefit share, for cases in an MDL); see [borrowing_base_plan.md](borrowing_base_plan.md)
 - present value = expected fee / (1 + discount rate) ^ years
 - discount rate: 12% per year (`DEFAULT_DISCOUNT_RATE` in `api/engine/valuation.py`)
 
@@ -48,6 +49,8 @@ lender needs for tying up its capital until the case resolves.
   simulation, the dashboard and the PDF together.
 
 ## Projected fee ranges per case (USD)
+
+The projected fee is the whole contingency fee on the case, before any referral or co-counsel split or MDL assessment.
 
 | Case type    | Low     | High       |
 |--------------|---------|------------|

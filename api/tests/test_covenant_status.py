@@ -85,10 +85,10 @@ def test_overall_level_is_the_worst_check(client, name):
 
 
 def test_bravo_is_over_its_borrowing_base(client):
-    # Bravo owes $3.0M against a $2,861,249 borrowing base (handoff doc).
+    # With net fees, Bravo owes $2.09M against a $1,993,346 borrowing base (docs/borrowing_base.md).
     body = covenant_status(client, firm_id_named(client, "Demo Firm Bravo"))
     assert levels(body)["borrowing_base"] == "breach"
-    assert levels(body)["coverage"] == "ok"  # 2.67x passes the 1.5x minimum
+    assert levels(body)["coverage"] == "ok"  # 2.59x passes the 1.5x minimum
     assert body["level"] == "breach"
     assert Decimal(body["borrowing_base_deficiency"]) > 0
 

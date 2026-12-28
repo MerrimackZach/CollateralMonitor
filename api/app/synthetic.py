@@ -116,3 +116,33 @@ if __name__ == "__main__":
             subset = [c for c in cases if c.case_type == case_type]
             subtotal = sum(c.projected_fee for c in subset)
             print(f"    {case_type}: {len(subset)} cases, ${subtotal:,.0f}")
+
+
+# ---------- fee shares (docs/borrowing_base_plan.md, rule 1) ----------
+
+TWO_THIRDS = Decimal("0.6667")  # a referred case: one third of the fee goes to the referring lawyer
+
+
+def fee_shares(case_types: list[str], firm_name: str) -> list[Decimal]:
+    """Each demo case's share of its fee, in case order, from the plan's table:
+
+    - personal injury: 70% keep the whole fee, the rest keep two thirds (referred cases);
+    - mass tort: 50% keep the whole fee, the rest keep half (co-counsel);
+    - class action: 40% (class fees are shared among all class counsel).
+
+    Seeded by the firm's name, so the seed and the migration that fills in existing databases
+    give every machine the same shares.
+    """
+    rng = random.Random(f"fee-share:{firm_name}")
+    shares = []
+    for case_type in case_types:
+        draw = rng.random()  # drawn for every case, so one type's rule can't shift another's
+        if case_type == "pi":
+            shares.append(Decimal(1) if draw < 0.70 else TWO_THIRDS)
+        elif case_type == "mass_tort":
+            shares.append(Decimal(1) if draw < 0.50 else Decimal("0.5"))
+        elif case_type == "class_action":
+            shares.append(Decimal("0.4"))
+        else:
+            shares.append(Decimal(1))
+    return shares

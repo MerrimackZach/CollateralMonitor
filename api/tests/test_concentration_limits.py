@@ -42,14 +42,15 @@ def test_seeded_limits_are_reported(client):
     }
 
 
-def test_alpha_is_over_all_three_caps(client):
-    # From the handoff doc: class actions 67.7% (cap 60%), California 47.9% and
-    # New York 30.3% (cap 25%), top three cases 26.8%, 26.6%, 14.3% (cap 10%).
+def test_alpha_against_the_caps(client):
+    # With net fees (docs/borrowing_base.md): class actions 48.4%, under the 60% cap (67.7% before,
+    # when they counted at their whole fee); California 41.3%, over the 25% cap; New York 24.6%,
+    # just under it (30.3% before); top three cases 19.1%, 19.0% and 10.2%, all over the 10% cap.
     body = concentration(client, firm_id_named(client, "Demo Firm Alpha"))
-    assert by_name(body["by_case_type"])["class_action"]["over_cap"] is True
+    assert by_name(body["by_case_type"])["class_action"]["over_cap"] is False
     jurisdictions = by_name(body["by_jurisdiction"])
     assert jurisdictions["CA"]["over_cap"] is True
-    assert jurisdictions["NY"]["over_cap"] is True
+    assert jurisdictions["NY"]["over_cap"] is False
     assert [c["over_cap"] for c in body["top_cases"][:3]] == [True, True, True]
 
 
@@ -65,7 +66,7 @@ def test_flags_agree_with_shares_and_caps(client, name):
 
 
 def test_limits_are_read_from_the_database(client, session):
-    # Raise Alpha's jurisdiction cap to 50%. California (47.9%) is then under it.
+    # Raise Alpha's jurisdiction cap to 50%. California (41.3% with net fees) is then under it.
     fid = firm_id_named(client, "Demo Firm Alpha")
     stored_limit(session, fid, "per_jurisdiction").max_share = Decimal("0.50")
     session.flush()  # send the change to the database inside this test's transaction

@@ -69,7 +69,7 @@ def test_api_reports_covenant_and_histogram(client):
     params = {"mass_tort_correlation": 0.3, "class_action_correlation": 0.2}
     body = client.get(f"/firms/{bravo}/simulation", params=params).json()
     assert body["min_coverage_ratio"] == 1.5
-    assert body["covenant_line"] == pytest.approx(4_500_000)  # 1.5 x $3.0M balance
+    assert body["covenant_line"] == pytest.approx(3_135_000)  # 1.5 x the resized $2.09M balance
     assert sum(body["bin_counts"]) == 10_000
     assert len(body["bin_edges"]) == len(body["bin_counts"]) + 1
     assert body["covenant_breach_probability"] >= body["shortfall_probability"]
