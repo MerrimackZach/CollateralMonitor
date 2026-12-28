@@ -40,6 +40,8 @@ class Facility(Base):
     outstanding_balance: Mapped[Decimal] = mapped_column(
         Numeric(14, 2), default=Decimal("0")
     )
+    # When the loan must be repaid; only case value expected by then counts (None: no cut-off)
+    maturity_date: Mapped[date | None] = mapped_column(Date)
     min_coverage_ratio: Mapped[Decimal] = mapped_column(
         Numeric(5, 2), default=Decimal("1.50")
     )

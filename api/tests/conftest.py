@@ -19,6 +19,8 @@ _TEST_URL = make_url(os.getenv("TEST_DATABASE_URL") or _APP_URL.set(database=f"{
 if _TEST_URL.database == _APP_URL.database:
     raise RuntimeError("The test database must not be the app's database: the tests drop and rebuild it.")
 os.environ["DATABASE_URL"] = _TEST_URL.render_as_string(hide_password=False)
+# Maturity makes value depend on the date, so the tests fix it (app/services.py, as_of).
+os.environ.setdefault("MONITOR_AS_OF", "2026-12-27")
 
 import pytest  # noqa: E402
 from alembic import command  # noqa: E402

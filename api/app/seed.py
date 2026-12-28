@@ -1,4 +1,5 @@
 """Load synthetic demo portfolios into Postgres. Safe to re-run."""
+from datetime import date
 from decimal import Decimal
 
 from sqlalchemy import select
@@ -11,9 +12,10 @@ from app.synthetic import PROFILES, fee_shares, generate_cases
 FACILITY_TERMS = {
     # Loans resized for net fees (docs/borrowing_base_plan.md, addendum 1): each was
     # $1.5M, $3.0M and $8.0M, scaled by how far its borrowing base fell.
-    "Demo Firm Alpha": {"commitment": "3000000", "outstanding": "1074000"},
-    "Demo Firm Bravo": {"commitment": "5000000", "outstanding": "2090000"},
-    "Demo Firm Charlie": {"commitment": "12000000", "outstanding": "5529000"},
+    # Maturities from docs/borrowing_base_plan.md, rule 2.
+    "Demo Firm Alpha": {"commitment": "3000000", "outstanding": "1074000", "maturity": "2029-06-30"},
+    "Demo Firm Bravo": {"commitment": "5000000", "outstanding": "2090000", "maturity": "2028-12-31"},
+    "Demo Firm Charlie": {"commitment": "12000000", "outstanding": "5529000", "maturity": "2029-12-31"},
 }
 
 ADVANCE_RATES = {"mass_tort": "0.30", "class_action": "0.35", "pi": "0.45"}
@@ -93,6 +95,7 @@ def seed() -> None:
                 firm_id=firm.id,
                 commitment_amount=Decimal(terms["commitment"]),
                 outstanding_balance=Decimal(terms["outstanding"]),
+                maturity_date=date.fromisoformat(terms["maturity"]),
             )
             session.add(facility)
             session.flush()  # assigns facility.id

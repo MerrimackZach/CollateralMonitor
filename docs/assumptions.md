@@ -29,6 +29,7 @@ Cases in the collateral pool are in one of three active stages:
 - expected fee = probability of recovery x net fee
 - net fee = projected fee x the firm's share x (1 - the common-benefit share, for cases in an MDL); see [borrowing_base_plan.md](borrowing_base_plan.md)
 - present value = expected fee / (1 + discount rate) ^ years
+- with a loan maturity date, only the value expected to arrive by maturity counts (the case's timing curve is cut off there); see [borrowing_base_plan.md](borrowing_base_plan.md)
 - discount rate: 12% per year (`DEFAULT_DISCOUNT_RATE` in `api/engine/valuation.py`)
 
 ### Why 12%, and what it stands for

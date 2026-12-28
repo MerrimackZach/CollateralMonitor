@@ -93,26 +93,28 @@ def test_case_paging_is_validated(client, params):
 def test_valuation_matches_report(client):
     alpha = firm_id_named(client, "Demo Firm Alpha")
     body = client.get(f"/firms/{alpha}/valuation").json()
-    # Net fees (docs/borrowing_base.md); before them: $7,397,850, $9,388,888 and $5,005,778.
-    assert float(body["total_present_value"]) == pytest.approx(4_140_991, abs=1)
+    # Net fees and maturity, as of 2026-12-27 (docs/borrowing_base.md).
+    # Before net fees: $7,397,850, $9,388,888, $5,005,778; with net fees only: $4,140,991, $2,002,311.
+    assert float(body["total_present_value"]) == pytest.approx(3_227_534, abs=1)
     assert float(body["total_expected_fee"]) == pytest.approx(5_177_946, abs=1)
     assert float(body["total_projected_fee"]) == pytest.approx(14_567_423, abs=1)  # the whole fee, unchanged
     by_type = {t["case_type"]: t for t in body["by_type"]}
     assert float(by_type["class_action"]["present_value"]) == pytest.approx(
-        2_002_311, abs=1
+        1_450_714, abs=1
     )
 
 
 def test_borrowing_base_matches_report(client):
     bravo = firm_id_named(client, "Demo Firm Bravo")
     body = client.get(f"/firms/{bravo}/borrowing-base").json()
-    # Net fees and the resized $2.09M loan; before: $10,382,334.07, $2,861,249.48, 2.67, $138,750.52
-    assert body["total_present_value"] == "6088066.76"
-    assert body["borrowing_base"] == "1993346.29"
+    # Net fees, the resized $2.09M loan and its 2028-12-31 maturity, as of 2026-12-27.
+    # Before: $10,382,334.07, $2,861,249.48, 2.67x, $138,750.52; net fees only: $1,993,346.29, 2.59x.
+    assert body["total_present_value"] == "3288684.36"
+    assert body["borrowing_base"] == "1189306.08"
     assert body["available_credit"] == "0.00"
-    assert body["coverage_ratio"] == "2.59"
-    assert body["coverage_breached"] is False
-    assert body["borrowing_base_deficiency"] == "96653.71"
+    assert body["coverage_ratio"] == "1.44"
+    assert body["coverage_breached"] is True  # below the 1.5x minimum: half its value arrives after maturity
+    assert body["borrowing_base_deficiency"] == "900693.92"
 
 
 def test_simulation_matches_report(client):
@@ -120,12 +122,12 @@ def test_simulation_matches_report(client):
     params = {"mass_tort_correlation": 0.3, "class_action_correlation": 0.2}
     body = client.get(f"/firms/{bravo}/simulation", params=params).json()
     assert body["n_scenarios"] == 10_000
-    # Net fees; before: mean $10,501,175, P10 $5,719,728, P50 $10,829,479, P90 $15,049,668, 0.22%
-    assert body["mean"] == pytest.approx(6_157_194, abs=1)
-    assert body["p10"] == pytest.approx(4_107_111, abs=1)
-    assert body["p50"] == pytest.approx(6_246_948, abs=1)
-    assert body["p90"] == pytest.approx(8_129_448, abs=1)
-    assert body["shortfall_probability"] == pytest.approx(0.0006)
+    # Net fees and maturity; before: mean $10,501,175, P10 $5,719,728, P50 $10,829,479, P90 $15,049,668, 0.22%
+    assert body["mean"] == pytest.approx(3_319_886, abs=1)
+    assert body["p10"] == pytest.approx(2_216_308, abs=1)
+    assert body["p50"] == pytest.approx(2_832_378, abs=1)
+    assert body["p90"] == pytest.approx(5_202_231, abs=1)
+    assert body["shortfall_probability"] == pytest.approx(0.0584)
 
 
 @pytest.mark.parametrize(

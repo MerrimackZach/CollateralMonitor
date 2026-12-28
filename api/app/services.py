@@ -1,5 +1,7 @@
 """Glue between the database and the engine."""
+import os
 from dataclasses import dataclass
+from datetime import date
 from decimal import Decimal
 
 from sqlalchemy import select
@@ -25,6 +27,26 @@ def _get_firm(session: Session, firm_name: str) -> Firm:
     return firm
 
 
+def as_of() -> date:
+    """The date the figures are worked out on: today, or MONITOR_AS_OF (YYYY-MM-DD) if set.
+
+    Maturity makes value depend on the date (docs/borrowing_base_plan.md, rule 2); the tests
+    fix it so their figures don't change from one day to the next.
+    """
+    fixed = os.getenv("MONITOR_AS_OF")
+    return date.fromisoformat(fixed) if fixed else date.today()
+
+
+def months_until(maturity: date | None, today: date) -> float | None:
+    """Months from today to maturity (0 once it has passed), or None with no maturity date."""
+    if maturity is None:
+        return None
+    return max((maturity - today).days, 0) / DAYS_PER_MONTH
+
+
+DAYS_PER_MONTH = 365.25 / 12
+
+
 # The common-benefit share for an MDL case whose MDL has no row in mdl_assessments, as a share
 # of the fee (docs/borrowing_base_plan.md, rule 1): an 8% assessment on a 40% contingency fee.
 COMMON_BENEFIT_DEFAULT = Decimal("0.20")
@@ -34,6 +56,8 @@ def load_case_inputs(session: Session, firm_name: str) -> list[CaseInput]:
     """Load a firm's cases as engine inputs. The engine never sees database objects."""
     firm = _get_firm(session, firm_name)
     assessed = {a.docket: a.common_benefit_share for a in session.scalars(select(MdlAssessment))}
+    facility = session.scalar(select(Facility).where(Facility.firm_id == firm.id))
+    to_maturity = months_until(facility.maturity_date if facility else None, as_of())
     return [
         CaseInput(
             case_type=c.case_type,
@@ -45,6 +69,7 @@ def load_case_inputs(session: Session, firm_name: str) -> list[CaseInput]:
             fee_share=c.fee_share,
             common_benefit_share=(assessed.get(c.mdl_docket, COMMON_BENEFIT_DEFAULT)
                                   if c.mdl_docket else Decimal(0)),
+            months_to_maturity=to_maturity,
         )
         for c in sorted(firm.cases, key=lambda c: c.id)
     ]

@@ -19,7 +19,7 @@ from engine.borrowing_base import compute_borrowing_base
 from engine.covenants import check_covenants
 from engine.inputs import CaseInput
 from engine.monitoring import covenant_status
-from engine.valuation import CENTS, DEFAULT_DISCOUNT_RATE, CaseValuation
+from engine.valuation import CENTS, DEFAULT_DISCOUNT_RATE, CaseValuation, value_case
 
 DELAY_YEARS = 2
 
@@ -57,9 +57,19 @@ def lose(valuations: list[CaseValuation], indices: set[int]) -> list[CaseValuati
     return [CaseValuation(zero, zero) if i in indices else v for i, v in enumerate(valuations)]
 
 
-def later(valuations: list[CaseValuation], years: int, rate: Decimal = DEFAULT_DISCOUNT_RATE) -> list[CaseValuation]:
-    """Every payment `years` later: each present value times (1 + rate) ^ -years."""
+def later(valuations: list[CaseValuation], years: int, rate: Decimal = DEFAULT_DISCOUNT_RATE,
+          cases: list[CaseInput] | None = None, model=None) -> list[CaseValuation]:
+    """Every payment `years` later: each present value times (1 + rate) ^ -years.
+
+    With a loan maturity, moving a case later can also push it past maturity, where it counts
+    for nothing. So those cases are valued again with `years` fewer years before maturity,
+    then discounted for the delay (same months, all shifted by the delay).
+    """
     factor = (Decimal(1) + rate) ** -years
+    if cases is not None and model is not None and any(c.months_to_maturity is not None for c in cases):
+        shifted = [c if c.months_to_maturity is None
+                   else replace(c, months_to_maturity=max(c.months_to_maturity - 12 * years, 0.0)) for c in cases]
+        valuations = [value_case(c, model, rate) for c in shifted]
     return [replace(v, present_value=(v.present_value * factor).quantize(CENTS)) for v in valuations]
 
 
@@ -81,7 +91,8 @@ def largest_mdl(cases: list[CaseInput], valuations: list[CaseValuation]) -> tupl
     return docket, {i for i, c in enumerate(cases) if c.mdl_docket == docket}
 
 
-def scenarios(cases: list[CaseInput], valuations: list[CaseValuation]) -> list[tuple[str, str, str, set[int] | None, list[CaseValuation]]]:
+def scenarios(cases: list[CaseInput], valuations: list[CaseValuation],
+              model=None) -> list[tuple[str, str, str, set[int] | None, list[CaseValuation]]]:
     """(key, name, description, affected positions or None for every case, valuations) per scenario.
 
     A scenario that would touch no case of this firm (no mass torts, say) is left out.
@@ -116,11 +127,11 @@ def scenarios(cases: list[CaseInput], valuations: list[CaseValuation]) -> list[t
         out.append(("two_years_later", f"Every case pays {DELAY_YEARS} years later",
                     f"Every case resolves {DELAY_YEARS} years later than expected, with the same recovery; "
                     f"each present value falls by the same {1 - 1 / (1 + DEFAULT_DISCOUNT_RATE) ** DELAY_YEARS:.1%}.",
-                    None, later(valuations, DELAY_YEARS)))
+                    None, later(valuations, DELAY_YEARS, cases=cases, model=model)))
     if len(three) > 1:
         out.append(("severe", "Severe: largest lose and the rest pay later",
                     f"The {len(three)} largest cases recover nothing, and every other case pays {DELAY_YEARS} years later.",
-                    every, later(lose(valuations, three), DELAY_YEARS)))
+                    every, lose(later(valuations, DELAY_YEARS, cases=cases, model=model), three)))
     return out
 
 
@@ -146,8 +157,11 @@ def _result(key, name, description, affected, cases, valuations, terms: LoanTerm
 
 
 def run_stress_tests(cases: list[CaseInput], valuations: list[CaseValuation],
-                     terms: LoanTerms) -> tuple[StressResult, list[StressResult]]:
-    """(today, one result per scenario), in the order docs/stress_tests.md lists them."""
+                     terms: LoanTerms, model=None) -> tuple[StressResult, list[StressResult]]:
+    """(today, one result per scenario), in the order docs/stress_tests.md lists them.
+
+    Pass the model when cases carry a loan maturity, so "pays later" can revalue them.
+    """
     today = _result("today", "Today", "The portfolio as it stands.", set(), cases, valuations, terms, None)
-    results = [_result(*s[:4], cases, s[4], terms, today.borrowing_base) for s in scenarios(cases, valuations)]
+    results = [_result(*s[:4], cases, s[4], terms, today.borrowing_base) for s in scenarios(cases, valuations, model)]
     return today, results

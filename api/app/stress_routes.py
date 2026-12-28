@@ -34,8 +34,9 @@ def get_stress_tests(firm_id: int, session: SessionDep):
     except ValueError as exc:  # no credit facility: no loan to stress
         raise HTTPException(status_code=409, detail=str(exc)) from None
     version = assumptions.in_force(session)
+    model = assumptions.model_for(version)
     cases = load_case_inputs(session, firm.name)
-    valuations = value_portfolio(cases, assumptions.model_for(version)).case_valuations
-    today, results = run_stress_tests(cases, valuations, terms)
+    valuations = value_portfolio(cases, model).case_valuations
+    today, results = run_stress_tests(cases, valuations, terms, model)
     return StressReport(firm_id=firm.id, version=version.id, outstanding=terms.outstanding,
                         today=today, scenarios=results)

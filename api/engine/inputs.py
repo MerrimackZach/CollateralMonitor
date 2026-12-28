@@ -15,6 +15,9 @@ class CaseInput:
     mdl_docket: str | None = None  # mass torts only; the valuation doesn't use it
     fee_share: Decimal = Decimal(1)  # the firm's share of the fee after referral or co-counsel splits
     common_benefit_share: Decimal = Decimal(0)  # share of the fee an MDL's common-benefit order takes
+    # Months from the as-of date to the loan's maturity; None when there is no maturity date.
+    # Only value expected by then counts (docs/borrowing_base_plan.md, rule 2).
+    months_to_maturity: float | None = None
 
     @property
     def net_fee(self) -> Decimal:

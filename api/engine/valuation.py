@@ -30,11 +30,21 @@ def value_case(
     present value = expected fee / (1 + discount rate) ^ years remaining
 
     With a timing curve (a recalibrated version), the discount is averaged over every
-    month the case might end instead of taken at one expected time.
+    month the case might end instead of taken at one expected time. With a loan maturity,
+    only the months up to it count.
     """
     outlook = model.outlook(case)
     expected_fee = case.net_fee * outlook.probability  # what the firm keeps, times the chance it wins
-    if outlook.curve is None:
+    if case.months_to_maturity is not None:
+        # Only what arrives by the loan's maturity counts. A case without a curve uses its
+        # lognormal timing as one, as the recalibration review does.
+        from engine.curves import lognormal_curve  # here, to keep imports one-way
+        from engine.simulation import DURATION_SIGMA
+
+        curve = outlook.curve or lognormal_curve(float(outlook.years_remaining), DURATION_SIGMA)
+        factor = curve.discount_factor(float(discount_rate), until_months=case.months_to_maturity)
+        present_value = expected_fee * Decimal(repr(factor))
+    elif outlook.curve is None:
         discount_factor = (Decimal(1) + discount_rate) ** outlook.years_remaining
         present_value = expected_fee / discount_factor
     else:

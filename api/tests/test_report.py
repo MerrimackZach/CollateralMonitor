@@ -48,8 +48,8 @@ def test_moderate_row_matches_the_simulation_endpoint(client, session):
 
 
 def test_higher_correlation_widens_the_range(client, session):
-    # Bravo with net fees: P10 $4.34M, $4.11M, $3.82M and
-    # P90 $7.82M, $8.13M, $8.45M from independent to high.
+    # Bravo with net fees and maturity: P10 $2.28M, $2.22M, $2.15M and
+    # P90 $5.15M, $5.20M, $5.25M from independent to high.
     report = gather_report(session, firm_id_named(client, "Demo Firm Bravo"))
     p10 = [row.run.p10 for row in report.simulations]
     p90 = [row.run.p90 for row in report.simulations]

@@ -77,9 +77,9 @@ def test_bravo_shows_the_api_numbers(client, session):
     assert "Demo Firm Bravo" in text
     assert "December 3, 2026" in text
     assert "BREACH" in text
-    # Bravo's borrowing base and deficiency with net fees (docs/borrowing_base.md).
-    assert "$1,993,346" in text
-    assert "$96,654" in text
+    # Bravo's borrowing base and deficiency with net fees and maturity (docs/borrowing_base.md).
+    assert "$1,189,306" in text
+    assert "$900,694" in text
     # The high-correlation P10, formatted the way the table shows it.
     assert millions(report.simulations[2].run.p10) in text
 
@@ -122,7 +122,7 @@ def test_pdf_explains_a_warning_raised_by_the_range(client, session):
     near = replace(report, covenant=report.covenant.model_copy(update={"simulation": sim}))
     words = _check_detail("simulated_breach", "watch", near)
     assert "so that risk can't be ruled out" in words
-    clear = _check_detail("simulated_breach", "ok", report)  # Bravo's own range stays under 5%
+    clear = _check_detail("simulated_breach", "watch", report)  # Bravo's own figure is far above 5%
     assert "so that risk can't be ruled out" not in clear
 
 

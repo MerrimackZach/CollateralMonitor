@@ -35,7 +35,7 @@ def test_exact_is_never_below_the_figure_before_caps(client, name, params):
 
 
 def test_alpha_crosses_5_percent_only_once_the_caps_are_applied(client):
-    # With net fees, at high correlation: 0.52% before caps, 5.10% after (docs/borrowing_base.md).
+    # With net fees and maturity, at high correlation: 4.48% before caps, 22.24% after (docs/borrowing_base.md).
     # The caps can only lower the collateral that counts, so applying them can only add breaches.
     fid = firm_id_named(client, "Demo Firm Alpha")
     high = {"mass_tort_correlation": 0.6, "class_action_correlation": 0.4}
@@ -43,19 +43,22 @@ def test_alpha_crosses_5_percent_only_once_the_caps_are_applied(client):
     assert sim["covenant_breach_probability"] < 0.05 <= sim["exact_breach_probability"]
 
 
-def test_bravo_is_flagged_by_its_borrowing_base_not_its_simulated_risk(client):
-    # With net fees: moderate 3.2%, range 2.9% to 3.6%, under the 5% alert; but the loan of
-    # $2.09M is over the $1,993,346 borrowing base, so the overall level is still breach.
+def test_bravo_fails_every_check(client):
+    # With net fees and its 2028-12-31 maturity, about half of Bravo's value arrives after the loan
+    # is due: coverage 1.44x (minimum 1.5x), $900,694 over its borrowing base, and 83% of
+    # simulated futures end below the covenant line (docs/borrowing_base.md).
     fid = firm_id_named(client, "Demo Firm Bravo")
     body = client.get(f"/firms/{fid}/covenant-status").json()
     sim, level = alert(client, "Demo Firm Bravo")
-    assert sim["exact_breach_interval"]["high"] < 0.05
-    assert level == "ok"
+    assert sim["exact_breach_probability"] > 0.5
+    assert level == "watch"  # the simulated check can only warn; the others breach
+    checks = {c["key"]: c["level"] for c in body["checks"]}
+    assert checks["coverage"] == checks["borrowing_base"] == "breach"
     assert body["level"] == "breach"
 
 
 def test_charlie_stays_clear(client):
-    # With net fees, moderate setting: 0.08%, range 0.04% to 0.16%.
+    # With net fees and maturity, moderate setting: 0.72%, range under 0.91%.
     sim, level = alert(client, "Demo Firm Charlie")
     assert sim["exact_breach_interval"]["high"] < 0.05
     assert level == "ok"

@@ -59,6 +59,7 @@ class FacilityUpdate(BaseModel):
     commitment_amount: PositiveMoney | None = None
     outstanding_balance: Money | None = None
     min_coverage_ratio: CoverageRatio | None = None
+    maturity_date: date | None = None  # when the loan must be repaid
 
     @model_validator(mode="after")
     def check_fields(self):

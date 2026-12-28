@@ -27,6 +27,7 @@ class SimCase:
     case_type: str = ""
     jurisdiction: str = ""
     mdl_docket: str | None = None  # for the MDL cap inside each simulated future
+    horizon_years: float | None = None  # the loan's maturity: a case ending later pays nothing toward it
     curve: Curve | None = None  # a recalibrated version's timing; None means today's lognormal
 
 
@@ -79,6 +80,8 @@ def simulate_case(
         fees = rng.triangular(case.fee_low, case.fee_mode, case.fee_high, n_scenarios)
 
     discount = (1 + annual_discount_rate) ** (-years)
+    if case.horizon_years is not None:
+        won = won & (years <= case.horizon_years)  # resolving after maturity can't repay the loan
     return np.where(won, fees * discount, 0.0)
 
 
@@ -248,6 +251,7 @@ def build_sim_cases(cases: list[CaseInput], model: TransitionModel) -> list[SimC
                 case_type=case.case_type,
                 jurisdiction=case.jurisdiction,
                 mdl_docket=case.mdl_docket,
+                horizon_years=None if case.months_to_maturity is None else case.months_to_maturity / 12,
                 curve=outlook.curve,
             )
         )

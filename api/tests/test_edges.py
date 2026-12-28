@@ -134,7 +134,7 @@ def test_value_report_prints_every_firm(capsys):
     out = capsys.readouterr().out
     for name in DEMO_FIRMS:
         assert name in out
-    assert "4,140,991" in out  # Alpha's present value with net fees ($7,397,850 before)
+    assert "3,227,534" in out  # Alpha's present value with net fees and maturity ($7,397,850 before)
 
 
 def test_borrowing_report_prints_covenant_status(capsys):
@@ -144,7 +144,7 @@ def test_borrowing_report_prints_covenant_status(capsys):
     out = capsys.readouterr().out
     for name in DEMO_FIRMS:
         assert name in out
-    assert "2.59x" in out  # Bravo's coverage ratio with net fees and the resized loan (2.67x before)
+    assert "1.44x" in out  # Bravo's coverage ratio with net fees, the resized loan and maturity (2.67x before)
 
 
 def test_simulation_report_prints_each_correlation_setting(capsys):

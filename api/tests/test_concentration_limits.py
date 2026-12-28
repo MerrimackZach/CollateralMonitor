@@ -47,16 +47,16 @@ def test_mdl_shares_are_reported(client):
     body = concentration(client, firm_id_named(client, "Demo Firm Bravo"))
     mdls = body["by_mdl"]
     assert mdls and all(g["cap"] == 0.25 for g in mdls)
-    # After net fees Bravo's largest MDL is about 6.6% of its value, well under the cap.
+    # Bravo's largest MDL is about 3.8% of its value, well under the cap.
     assert max(g["share"] for g in mdls) < 0.25 and not any(g["over_cap"] for g in mdls)
     cases = client.get(f"/firms/{firm_id_named(client, 'Demo Firm Bravo')}/cases", params={"limit": 500}).json()
     assert sum(g["case_count"] for g in mdls) == sum(1 for c in cases if c["mdl_docket"])  # 209 of its 250 mass torts
 
 
 def test_alpha_against_the_caps(client):
-    # With net fees (docs/borrowing_base.md): class actions 48.4%, under the 60% cap (67.7% before,
-    # when they counted at their whole fee); California 41.3%, over the 25% cap; New York 24.6%,
-    # just under it (30.3% before); top three cases 19.1%, 19.0% and 10.2%, all over the 10% cap.
+    # With net fees and maturity (docs/borrowing_base.md): class actions 44.9%, under the 60% cap
+    # (67.7% when they counted at their whole fee); California 42.3%, over the 25% cap; New York
+    # 22.1%, under it (30.3% before); top three cases 16.1%, 16.0% and 12.9%, all over the 10% cap.
     body = concentration(client, firm_id_named(client, "Demo Firm Alpha"))
     assert by_name(body["by_case_type"])["class_action"]["over_cap"] is False
     jurisdictions = by_name(body["by_jurisdiction"])
@@ -77,7 +77,7 @@ def test_flags_agree_with_shares_and_caps(client, name):
 
 
 def test_limits_are_read_from_the_database(client, session):
-    # Raise Alpha's jurisdiction cap to 50%. California (41.3% with net fees) is then under it.
+    # Raise Alpha's jurisdiction cap to 50%. California (42.3% now) is then under it.
     fid = firm_id_named(client, "Demo Firm Alpha")
     stored_limit(session, fid, "per_jurisdiction").max_share = Decimal("0.50")
     session.flush()  # send the change to the database inside this test's transaction

@@ -28,7 +28,7 @@ def test_matches_the_engine_under_the_version_in_force(session, client):
     for firm in firms_with_loans(session):
         cases = load_case_inputs(session, firm.name)
         _, expected = run_stress_tests(cases, value_portfolio(cases, model).case_valuations,
-                                       load_facility_terms(session, firm.name))
+                                       load_facility_terms(session, firm.name), model)
         got = client.get(f"/firms/{firm.id}/stress-tests").json()["scenarios"]
         assert [s["key"] for s in got] == [r.key for r in expected]
         assert [Decimal(s["borrowing_base"]) for s in got] == [r.borrowing_base for r in expected]

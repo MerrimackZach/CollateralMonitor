@@ -44,17 +44,22 @@ class Curve:
         s = np.asarray(self.share_open)
         return float(((s[:-1] + s[1:]) / 2).sum() / 12)
 
-    def discount_factor(self, annual_rate: float) -> float:
+    def discount_factor(self, annual_rate: float, until_months: float | None = None) -> float:
         """The present value of $1 paid when the case ends, averaged over every month it might end.
 
         A case ending in month m is discounted for m/12 years. Whatever is still open after
-        30 years is treated as ending then.
+        30 years is treated as ending then. With until_months (a loan's maturity), only the
+        months up to it count: a case ending later pays nothing toward the loan
+        (docs/borrowing_base_plan.md, rule 2).
         """
         s = np.asarray(self.share_open)
         months = np.arange(1, MONTHS + 1)
         ends = s[:-1] - s[1:]  # share ending in each month
         later = (1 + annual_rate) ** (-months / 12)
-        return float((ends * later).sum() + s[-1] * later[-1])
+        if until_months is None:
+            return float((ends * later).sum() + s[-1] * later[-1])
+        in_time = months <= until_months
+        return float((ends * later * in_time).sum() + (s[-1] * later[-1] if until_months >= MONTHS else 0.0))
 
     def years_at(self, quantiles: np.ndarray) -> np.ndarray:
         """The time by which each given share of cases has ended (the curve read backwards).

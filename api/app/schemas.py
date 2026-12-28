@@ -25,6 +25,7 @@ class FacilityOut(BaseModel):
     commitment_amount: Decimal
     outstanding_balance: Decimal
     min_coverage_ratio: Decimal
+    maturity_date: date | None  # only case value expected by then counts
 
 
 class FirmDetail(FirmOut):
