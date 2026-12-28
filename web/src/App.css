@@ -1523,3 +1523,29 @@ select {
   .lr-level.watch { color: #fbbf24; }
   .lr-level.breach { color: #f87171; }
 }
+
+/* Per-case view (Explain button on the case tables) */
+.explain-panel {
+  margin: 12px 0;
+  border-left: 4px solid #1d9bf0;
+}
+
+.explain-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.explain-steps .explain-factor {
+  white-space: nowrap;
+  color: #6b7280;
+}
+
+.row-btns {
+  white-space: nowrap;
+}
+
+.row-btns .cmp-row-btn + .cmp-row-btn {
+  margin-left: 6px;
+}

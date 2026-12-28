@@ -3,6 +3,7 @@ import { getCovenantStatus, getFirm, reportUrl } from "../api";
 import { HEADLINE, SYMBOL } from "../covenantWords";
 import { useFirmData } from "../useFirmData";
 import { Aging } from "./Aging";
+import { CaseExplain } from "./CaseExplain";
 import { Concentration } from "./Concentration";
 import { CovenantAlerts } from "./CovenantAlerts";
 import { KeyFigures } from "./KeyFigures";
@@ -12,7 +13,7 @@ import { Simulation } from "./Simulation";
 import { ScreenTab } from "./ScreenTab";
 import { StressTab } from "./StressTab";
 import { SubTabs } from "./SubTabs";
-import type { CaseSeed, CompareHandler } from "../types";
+import type { CaseSeed, CompareHandler, ExplainHandler } from "../types";
 
 type FirmView = "summary" | "risk" | "stress" | "whatif" | "concentration" | "aging";
 const FIRM_VIEWS: { id: FirmView; label: string }[] = [
@@ -36,6 +37,8 @@ export function FirmPanel({
   version: number | null; // the assumption version in force, shown in the header
 }) {
   const [view, setView] = useState<FirmView>("summary");
+  // The case being explained, and which list it came from. Cleared when the firm changes.
+  const [explaining, setExplaining] = useState<{ firmId: number; caseId: number; source: string } | null>(null);
   const firm = useFirmData(getFirm, firmId);
   // Loaded once here and shared: the header badge, the key figures and the Summary checks all use it.
   // A firm without a credit facility has nothing to test, so this call fails for it; that's expected.
@@ -57,6 +60,9 @@ export function FirmPanel({
       mdl_docket: c.mdl_docket,
       source: `${data.name}, ${which}`,
     });
+
+  const explain: ExplainHandler = (caseId, which) => setExplaining({ firmId, caseId, source: which });
+  const shown = explaining !== null && explaining.firmId === firmId ? explaining : null;
 
   return (
     <>
@@ -115,8 +121,17 @@ export function FirmPanel({
         ) : (
           <p className="muted">Screening needs a loan to screen against, and this firm has no credit facility.</p>
         ))}
-      {view === "concentration" && <Concentration firmId={firmId} onCompare={compare} />}
-      {view === "aging" && <Aging firmId={firmId} onCompare={compare} />}
+      {shown && (view === "concentration" || view === "aging") && (
+        <CaseExplain
+          key={shown.caseId}
+          firmId={firmId}
+          caseId={shown.caseId}
+          source={shown.source}
+          onClose={() => setExplaining(null)}
+        />
+      )}
+      {view === "concentration" && <Concentration firmId={firmId} onCompare={compare} onExplain={explain} />}
+      {view === "aging" && <Aging firmId={firmId} onCompare={compare} onExplain={explain} />}
     </>
   );
 }

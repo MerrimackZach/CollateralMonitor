@@ -3,6 +3,7 @@ import type {
   AssumptionVersion,
   LendingRange,
   ProposalReview,
+  CaseExplanation,
   ScreenReport,
   ScreenRequest,
   SensitivityReport,
@@ -131,3 +132,7 @@ export const screenCase = (id: number, body: ScreenRequest) => post<ScreenReport
 
 // The model study PDF (assumption ranges and the synthetic firm study): a download, like the other reports.
 export const modelStudyReportUrl = () => `${BASE_URL}/model-study/report.pdf`;
+
+// The per-case view: why a case is worth what it is, and how much the loan leans on it.
+export const getCaseExplanation = (firmId: number, caseId: number) =>
+  get<CaseExplanation>(`/firms/${firmId}/cases/${caseId}/explain`);

@@ -780,3 +780,15 @@ Track A (verification) is complete. Next is Track B: public court data sources a
 - **Assumption ranges widen outcomes,** but only errors shared across many cases matter. They pull likely breaches toward 50% (Bravo 83% → 57%; all 7 firms above 50% fall) and push unlikely ones up (16 of 300 firms cross the 5% warning line).
 
 **Testing:** 697 passing tests.
+
+### Track C: Per-case view
+
+**Goal:** For any case, show why it is worth what it is and how much the firm's loan leans on it.
+
+**Done** ([docs/per_case_view.md](docs/per_case_view.md))
+- `GET /firms/{id}/cases/{case_id}/explain`: the present value built up one multiplication at a time (projected fee → firm's share → MDL assessment → recovery chance → timing discount → paid before maturity), the case's rank and share, and the loan with the case and with it recovering nothing: borrowing base, counted value, coverage, P10 and breach chance. The case keeps its place with a fee of zero, so the other cases keep their simulated futures and the difference is this case alone.
+- An **Explain** button beside **Compare** on the Largest cases and Oldest cases tables, opening the panel above the table. The case tables now carry each case's id.
+
+**Result:** losing Alpha's largest case would raise its breach chance from 19.7% to 28.2%; a typical mass tort moves it by about a tenth of a point.
+
+**Testing:** 709 passing tests.

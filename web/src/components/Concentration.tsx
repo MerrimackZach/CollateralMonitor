@@ -1,12 +1,20 @@
 import { getConcentration } from "../api";
 import { formatMoney, formatPercent, label } from "../format";
-import type { CompareHandler } from "../types";
+import type { CompareHandler, ExplainHandler } from "../types";
 import { useFirmData } from "../useFirmData";
 import { ShareBars } from "./ShareBars";
 
 // The caps and the over-cap flags come from the API, which reads the limits
 // stored for the firm's credit facility.
-export function Concentration({ firmId, onCompare }: { firmId: number; onCompare?: CompareHandler }) {
+export function Concentration({
+  firmId,
+  onCompare,
+  onExplain,
+}: {
+  firmId: number;
+  onCompare?: CompareHandler;
+  onExplain?: ExplainHandler;
+}) {
   const { data, error, loading } = useFirmData(getConcentration, firmId);
 
   if (error) {
@@ -54,7 +62,7 @@ export function Concentration({ firmId, onCompare }: { firmId: number; onCompare
                 <th>State</th>
                 <th className="num">Present value</th>
                 <th className="num">Share</th>
-                {onCompare && <th />}
+                {(onCompare || onExplain) && <th />}
               </tr>
             </thead>
             <tbody>
@@ -69,11 +77,18 @@ export function Concentration({ firmId, onCompare }: { firmId: number; onCompare
                     {formatPercent(c.share)}
                     {c.over_cap ? " ▲" : ""}
                   </td>
-                  {onCompare && (
-                    <td>
-                      <button className="cmp-row-btn" onClick={() => onCompare(c, `largest case #${c.rank}`)}>
-                        Compare
-                      </button>
+                  {(onCompare || onExplain) && (
+                    <td className="row-btns">
+                      {onExplain && (
+                        <button className="cmp-row-btn" onClick={() => onExplain(c.case_id, `largest case #${c.rank}`)}>
+                          Explain
+                        </button>
+                      )}
+                      {onCompare && (
+                        <button className="cmp-row-btn" onClick={() => onCompare(c, `largest case #${c.rank}`)}>
+                          Compare
+                        </button>
+                      )}
                     </td>
                   )}
                 </tr>

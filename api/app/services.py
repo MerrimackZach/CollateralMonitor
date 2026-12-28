@@ -75,6 +75,11 @@ def load_case_inputs(session: Session, firm_name: str) -> list[CaseInput]:
     ]
 
 
+def case_ids(session: Session, firm_name: str) -> list[int]:
+    """The firm's case ids, in the same order as load_case_inputs (by id)."""
+    return sorted(c.id for c in _get_firm(session, firm_name).cases)
+
+
 def prospective_case(session: Session, firm_name: str, *, case_type: str, stage: str, filed_date: date,
                      projected_fee: Decimal, jurisdiction: str, mdl_docket: str | None = None,
                      fee_share: Decimal = Decimal(1)) -> CaseInput:

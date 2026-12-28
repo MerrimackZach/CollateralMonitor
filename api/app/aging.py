@@ -8,7 +8,7 @@ from pydantic import BaseModel
 
 from app.assumptions import current_model
 from app.deps import SessionDep, get_firm_or_404
-from app.services import load_case_inputs
+from app.services import case_ids, load_case_inputs
 from app.write_schemas import Stage
 from engine.valuation import value_portfolio
 
@@ -39,6 +39,7 @@ class AgingBucket(BaseModel):
 
 class OldCase(BaseModel):
     rank: int
+    case_id: int  # for the Explain button
     case_type: str
     stage: str
     jurisdiction: str
@@ -76,14 +77,14 @@ def get_aging(firm_id: int, session: SessionDep, as_of: date | None = None):
     result = value_portfolio(cases, current_model(session))  # the version in force
 
     rows = [
-        (case, valuation, _age_days(case.filed_date, as_of))
-        for case, valuation in zip(cases, result.case_valuations)
+        (case, valuation, _age_days(case.filed_date, as_of), case_id)
+        for case, valuation, case_id in zip(cases, result.case_valuations, case_ids(session, firm.name))
     ]
 
     counts = [0] * len(BUCKETS)
     values = [Decimal("0")] * len(BUCKETS)
     stage_counts = [{stage: 0 for stage in STAGES} for _ in BUCKETS]
-    for case, valuation, days in rows:
+    for case, valuation, days, _ in rows:
         i = _bucket_index(days / DAYS_PER_YEAR)
         counts[i] += 1
         values[i] += valuation.present_value
@@ -111,6 +112,7 @@ def get_aging(firm_id: int, session: SessionDep, as_of: date | None = None):
         oldest_cases=[
             OldCase(
                 rank=rank,
+                case_id=case_id,
                 case_type=case.case_type,
                 stage=case.stage,
                 jurisdiction=case.jurisdiction,
@@ -120,6 +122,6 @@ def get_aging(firm_id: int, session: SessionDep, as_of: date | None = None):
                 projected_fee=case.projected_fee,
                 mdl_docket=case.mdl_docket,
             )
-            for rank, (case, valuation, days) in enumerate(oldest, start=1)
+            for rank, (case, valuation, days, case_id) in enumerate(oldest, start=1)
         ],
     )

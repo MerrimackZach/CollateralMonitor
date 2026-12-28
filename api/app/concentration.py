@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.assumptions import current_model
 from app.deps import SessionDep, get_firm_or_404
-from app.services import load_case_inputs, load_facility_terms
+from app.services import case_ids, load_case_inputs, load_facility_terms
 from engine.borrowing_base import PER_JURISDICTION, PER_MDL, SINGLE_CASE
 from engine.valuation import value_portfolio
 
@@ -30,6 +30,7 @@ class GroupShare(BaseModel):
 
 class TopCase(BaseModel):
     rank: int
+    case_id: int  # for the Explain button
     case_type: str
     stage: str
     jurisdiction: str
@@ -111,6 +112,7 @@ def get_concentration(firm_id: int, session: SessionDep):
     result = value_portfolio(cases, current_model(session))  # the version in force
     total = result.total_present_value
     rows = list(zip(cases, result.case_valuations))
+    ids = dict(zip(map(id, cases), case_ids(session, firm.name)))  # each case input -> its database id
 
     stored = _load_limits(session, firm.name)
     limits = stored or {}  # no facility: no caps to compare against
@@ -151,6 +153,7 @@ def get_concentration(firm_id: int, session: SessionDep):
         top_cases=[
             TopCase(
                 rank=i,
+                case_id=ids[id(case)],
                 case_type=case.case_type,
                 stage=case.stage,
                 jurisdiction=case.jurisdiction,

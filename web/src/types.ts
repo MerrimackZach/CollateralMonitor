@@ -71,6 +71,7 @@ export interface GroupShare {
 
 export interface TopCase {
   rank: number;
+  case_id: number; // for the Explain button
   case_type: string;
   stage: string;
   jurisdiction: string;
@@ -109,6 +110,7 @@ export interface AgingBucket {
 
 export interface OldCase {
   rank: number;
+  case_id: number; // for the Explain button
   case_type: string;
   stage: string;
   jurisdiction: string;
@@ -667,3 +669,43 @@ export interface ScreenReport {
   n_scenarios: number;
   note: string;
 }
+
+// The per-case view: GET /firms/{id}/cases/{case_id}/explain.
+export interface ExplainStep {
+  key: "projected_fee" | "fee_share" | "common_benefit" | "recovery" | "timing" | "maturity";
+  label: string;
+  factor: string | null; // what the previous value is multiplied by; null for the starting fee
+  value: string;
+  note: string;
+}
+
+export interface LoanSide {
+  present_value: string;
+  counted_value: string;
+  borrowing_base: string;
+  shortfall: string;
+  coverage_ratio: string | null;
+  p10: number | null;
+  breach_probability: number | null;
+  shortfall_probability: number | null;
+}
+
+export interface CaseExplanation {
+  steps: ExplainStep[];
+  present_value: string;
+  rank: number;
+  case_count: number;
+  share_of_firm: number;
+  win_probability: string;
+  years_remaining: string;
+  eligible: boolean;
+  with_case: LoanSide | null; // null when the firm has no loan
+  without_case: LoanSide | null;
+  counted_value_added: string | null;
+  borrowing_base_added: string | null;
+  breach_rise_if_lost: number | null;
+  p10_fall_if_lost: number | null;
+}
+
+// What a case table hands to its Explain button: the case's id, and which list it is in.
+export type ExplainHandler = (caseId: number, which: string) => void;
