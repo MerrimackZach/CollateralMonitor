@@ -720,3 +720,33 @@ Track A (verification) is complete. Next is Track B: public court data sources a
 **Next**
 1. Scenario analysis and stress tests: what if the largest case, or the three largest, or every mass tort loses?
 2. What-if screening: a prospective case's effect on the borrowing base, concentration and covenants, without saving it.
+
+### Track B: Stress tests and sensitivity
+
+**Goal:** Show what the loan looks like if specific things go wrong, and which input matters most.
+
+**Done** ([docs/stress_tests.md](docs/stress_tests.md))
+- **Seven scenarios,** applied exactly, with no randomness: the largest case loses, the 3 largest lose, the largest MDL loses, every mass tort loses, every class action loses, every case pays 2 years later, and a severe mix. A lost case counts for nothing, and the concentration caps are worked out again on what is left. `GET /firms/{id}/stress-tests`.
+- **One-at-a-time sensitivity:** the discount rate, win chances, correlation and advance rates, each moved one notch worse and better, with 10,000 simulated futures per notch. `GET /firms/{id}/sensitivity`.
+- **A Stress sub-tab** on each firm page, with the scenario table and two tornado charts (borrowing base and breach chance).
+- **Tests now build their own database** (`monitor_test`) on every run, so whatever is approved or added in the app can't change a test result.
+
+**Results:** each firm's biggest risk was a handful of large class actions. Advance rates moved the borrowing base most but never the breach chance; win chances and correlation drove the risk.
+
+### Track B: A more accurate borrowing base
+
+**Goal:** Count collateral the way a litigation lender would. The rules and their numbers were written in [docs/borrowing_base_plan.md](docs/borrowing_base_plan.md) before any firm's figures were worked out.
+
+**Done** ([docs/borrowing_base.md](docs/borrowing_base.md))
+- **Net fees:** a case counts at the fee the firm keeps: the projected fee × its share after referral or co-counsel splits × (1 − the MDL common-benefit assessment, 20% of the fee by default). New `cases.fee_share` field and `mdl_assessments` table.
+- **A 25% per-MDL cap,** beside the per-case, per-state and per-type caps, in the borrowing base and inside every simulated future.
+- **Maturity:** each loan has a maturity date, and a case counts only for the value expected to arrive by then. The tests fix the as-of date (`MONITOR_AS_OF`), because value now depends on the day.
+
+**Results**
+- **Net fees cut each demo borrowing base by about 30%,** almost all of it from referral and co-counsel shares. That is the kind of overstatement a lender's field exam exists to catch. The demo loans were resized by a stated rule, disclosed in a dated addendum, as a lender would have sized them on net fees.
+- **The MDL cap doesn't bind** for the demo firms (the largest MDL is under 7% of any firm's value); it is a safeguard, and the tests prove it on a concentrated portfolio.
+- **Maturity mismatch:** with loans maturing in two to three years, Bravo, mostly mass torts, loses about half its value to cases expected after its loan is due. It now fails every check, Alpha is $69,517 over its base, and Charlie stays clear.
+
+**Testing:** 633 passing tests.
+
+**Next:** what-if screening, which shows a prospective case's effect on the borrowing base, concentration and covenants without saving it.
