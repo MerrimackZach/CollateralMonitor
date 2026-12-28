@@ -107,6 +107,14 @@ class ProbabilityIntervalOut(BaseModel):
     high: float  # 95% interval (Wilson), upper end
 
 
+class RangesOut(BaseModel):
+    """The assumption-range settings a run used (docs/assumption_ranges_plan.md)."""
+
+    win_concentration: float  # kappa: the table's win chances count as this many cases of evidence
+    duration_sigma: float  # spread of the per-cell duration multiplier
+    shared: bool  # every case in a cell draws the same values in a future
+
+
 class SimulationOut(BaseModel):
     firm_id: int
     phase2_present_value: Decimal
@@ -135,6 +143,7 @@ class SimulationOut(BaseModel):
     outcome_bands: OutcomeBandsOut  # built from the exact figure
     bin_edges: list[float]  # one more edge than there are bins
     bin_counts: list[int]
+    ranges: RangesOut | None = None  # set when the table values were drawn too
 
 
 class CheckOut(BaseModel):

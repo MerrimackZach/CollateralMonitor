@@ -39,15 +39,20 @@ const SETTINGS: Record<
   },
 };
 
-// One request per setting, loaded together so switching the toggle is instant.
+type Mode = "point" | "ranges";
+type Runs = Record<SettingKey, SimulationRun>;
+
+// One request per setting and mode, loaded together so switching either toggle is instant.
 // Defined once at module level so the data hook sees the same function each render.
-async function loadAll(
-  firmId: number,
-): Promise<Record<SettingKey, SimulationRun>> {
-  const runs = await Promise.all(
-    KEYS.map((key) => getSimulation(firmId, SETTINGS[key].params)),
-  );
-  return { independent: runs[0], moderate: runs[1], high: runs[2] };
+async function loadAll(firmId: number): Promise<Record<Mode, Runs>> {
+  const load = async (extra: Record<string, number>): Promise<Runs> => {
+    const runs = await Promise.all(
+      KEYS.map((key) => getSimulation(firmId, { ...SETTINGS[key].params, ...extra })),
+    );
+    return { independent: runs[0], moderate: runs[1], high: runs[2] };
+  };
+  const [point, ranges] = await Promise.all([load({}), load({ ranges: 1 })]);
+  return { point, ranges };
 }
 
 // "about 6.5", "none", "fewer than 0.1": a probability as a count out of 100.
@@ -127,6 +132,7 @@ function OutcomeBar({ run }: { run: SimulationRun }) {
 
 export function Simulation({ firmId }: { firmId: number }) {
   const [setting, setSetting] = useState<SettingKey>("moderate");
+  const [mode, setMode] = useState<Mode>("point");
   const { data, error, loading } = useFirmData(loadAll, firmId);
 
   if (error) {
@@ -134,7 +140,9 @@ export function Simulation({ firmId }: { firmId: number }) {
   }
   if (loading || data === null) return <p>Loading…</p>;
 
-  const run = data[setting];
+  const runs = data[mode];
+  const run = runs[setting];
+  const pointRun = data.point[setting];
   const n = run.n_scenarios;
   const hasLoan = run.outstanding_balance > 0;
 
@@ -159,6 +167,24 @@ export function Simulation({ firmId }: { firmId: number }) {
         ))}
       </div>
       <p className="muted">{SETTINGS[setting].blurb}</p>
+      <div className="toggle" role="group" aria-label="Assumptions">
+        {(["point", "ranges"] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            className={m === mode ? "toggle-btn active" : "toggle-btn"}
+            aria-pressed={m === mode}
+            onClick={() => setMode(m)}
+          >
+            {m === "point" ? "Table values" : "With assumption ranges"}
+          </button>
+        ))}
+      </div>
+      <p className="muted">
+        {mode === "point"
+          ? "Every future uses the assumption table's win chances and durations exactly."
+          : `The table's values are estimates too: each future first draws its own win chance for every case type and stage (as if each rested on ${run.ranges?.win_concentration ?? 10} cases of evidence) and a duration multiplier, shared by every case in that cell. Each case's own luck is the same as with table values.`}
+      </p>
 
       {hasLoan ? (
         <>
@@ -167,6 +193,8 @@ export function Simulation({ firmId }: { firmId: number }) {
             {phrase(run.exact_breach_probability)} end below the covenant
             line and {phrase(run.shortfall_probability)} end below the loan
             balance.
+            {mode === "ranges" &&
+              ` With table values it is ${phrase(pointRun.exact_breach_probability)} below the line.`}
           </p>
           <OutcomeBar run={run} />
         </>
@@ -181,7 +209,7 @@ export function Simulation({ firmId }: { firmId: number }) {
         rows={KEYS.map((key) => ({
           key,
           label: SETTINGS[key].label,
-          run: data[key],
+          run: runs[key],
         }))}
         selected={setting}
       />

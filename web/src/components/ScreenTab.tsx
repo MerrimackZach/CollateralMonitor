@@ -73,6 +73,9 @@ function BeforeAfter({ r }: { r: ScreenReport }) {
     ["Simulated breach chance", chance(b.breach_probability), chance(a.breach_probability),
       b.breach_probability !== null && a.breach_probability !== null
         ? signedPoints(a.breach_probability, b.breach_probability) : ""],
+    ["Breach chance with assumption ranges", chance(b.breach_probability_ranges), chance(a.breach_probability_ranges),
+      b.breach_probability_ranges !== null && a.breach_probability_ranges !== null
+        ? signedPoints(a.breach_probability_ranges, b.breach_probability_ranges) : ""],
   ];
   return (
     <div className="table-scroll">

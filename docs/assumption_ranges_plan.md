@@ -52,3 +52,9 @@ For each demo firm, with 10,000 futures, the alert correlations and seed 42, und
 - κ and σ are judgment informed by the backtest, not fitted. The sensitivity grid shows how much the answer depends on them.
 - Ranges are independent across cells. A real error might hit related cells together (every mass tort cell, say); correlation already covers part of that.
 - Fees are not given a range: the net fee is what the firm keeps if the case recovers, and its uncertainty is a separate question.
+
+## Addendum 1 (2026-12-27, before the results were written up)
+
+**Version.** The results in docs/assumption_ranges.md use assumption version 1, the version the tests use, so every figure there is pinned by a test. Version 2 is in force in the app database; the model study PDF will rerun the comparison under the version in force.
+
+**Added split.** The results also split the effect into "win chances only" and "timing only" runs. These were not in the plan; they were added after seeing that the averages moved, to show why. They are reported as explanation, not as a finding.

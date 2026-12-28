@@ -1,4 +1,5 @@
 """Analytics endpoints: valuation, borrowing base with covenants, simulation."""
+from dataclasses import asdict
 from decimal import Decimal
 
 from fastapi import APIRouter, HTTPException, Query
@@ -14,6 +15,7 @@ from app.schemas import (
     CushionOut,
     OutcomeBandsOut,
     ProbabilityIntervalOut,
+    RangesOut,
     SimulationOut,
     ThresholdsOut,
     TypeBorrowingOut,
@@ -31,7 +33,7 @@ from engine.monitoring import (
     outcome_bands,
 )
 from engine.scenario_caps import CapRules
-from engine.simulation import build_sim_cases, simulate_portfolio
+from engine.simulation import Ranges, build_sim_cases, simulate_portfolio
 from engine.transition import TransitionModel
 from engine.uncertainty import estimate, wilson_interval
 from engine.valuation import DEFAULT_DISCOUNT_RATE, value_portfolio
@@ -256,6 +258,7 @@ def run_simulation(
     mass_tort_correlation: float = Query(0.0, ge=0.0, le=1.0),
     class_action_correlation: float = Query(0.0, ge=0.0, le=1.0),
     pi_correlation: float = Query(0.0, ge=0.0, le=1.0),
+    ranges: bool = Query(False, description="Draw the table values too (docs/assumption_ranges_plan.md)"),
 ):
     firm = get_firm_or_404(session, firm_id)
     cases = load_case_inputs(session, firm.name)
@@ -277,6 +280,7 @@ def run_simulation(
         correlations=correlations,
         min_coverage_ratio=min_ratio,
         cap_rules=_cap_rules(terms),
+        ranges=Ranges() if ranges else None,
     )
 
     # The outcome bar uses the exact figure: "below the covenant line" means
@@ -323,4 +327,5 @@ def run_simulation(
         ),
         bin_edges=list(result.bin_edges),
         bin_counts=list(result.bin_counts),
+        ranges=RangesOut(**asdict(Ranges())) if ranges else None,
     )

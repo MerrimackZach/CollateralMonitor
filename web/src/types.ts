@@ -164,6 +164,14 @@ export interface SimulationRun {
   outcome_bands: OutcomeBands; // built from the exact figure
   bin_edges: number[]; // one more edge than there are bins
   bin_counts: number[];
+  ranges: RangesSettings | null; // set when the table values were drawn too
+}
+
+// Assumption ranges (docs/assumption_ranges_plan.md).
+export interface RangesSettings {
+  win_concentration: number; // kappa
+  duration_sigma: number;
+  shared: boolean;
 }
 
 export type Level = "ok" | "watch" | "breach";
@@ -632,6 +640,7 @@ export interface LoanFigures {
   cushion: string | null;
   covenant_level: Level;
   breach_probability: number | null;
+  breach_probability_ranges: number | null; // with assumption ranges
 }
 
 export interface ShareChange {

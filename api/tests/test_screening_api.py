@@ -33,6 +33,8 @@ def test_alpha_pinned(session, client):
     assert body["before"]["borrowing_base"] == "1004482.65" and body["after"]["borrowing_base"] == "1076042.47"
     assert body["after"]["outstanding"] == "1124000.00"
     assert body["before"]["breach_probability"] == 0.1972 and body["after"]["breach_probability"] == 0.1811
+    assert body["before"]["breach_probability_ranges"] == 0.2167  # with assumption ranges
+    assert body["after"]["breach_probability_ranges"] == 0.2014
     assert body["added_counted_value"] == "167632.17"
     assert body["flags"] == [
         "It adds $167,632 of counted value, more than its own $124,172: a bigger total loosens the caps on "

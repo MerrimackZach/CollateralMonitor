@@ -31,7 +31,7 @@ from engine.covenants import check_covenants
 from engine.inputs import CaseInput
 from engine.monitoring import covenant_status
 from engine.scenario_caps import CapRules
-from engine.simulation import build_sim_cases, simulate_portfolio
+from engine.simulation import Ranges, build_sim_cases, simulate_portfolio
 from engine.transition import TransitionModel
 from engine.uncertainty import wilson_interval
 from engine.valuation import CENTS, DEFAULT_DISCOUNT_RATE, value_case, value_portfolio
@@ -74,6 +74,8 @@ class LoanFigures:
     cushion: Decimal | None  # counted value above the covenant line; negative is below it
     covenant_level: str  # ok, watch or breach, the same four checks as the dashboard
     breach_probability: float | None  # simulated, after the caps; None with nothing outstanding
+    # The same with assumption ranges (docs/assumption_ranges_plan.md): the table values are uncertain too
+    breach_probability_ranges: float | None = None
 
 
 @dataclass(frozen=True)
@@ -114,15 +116,21 @@ def loan_figures(cases: list[CaseInput], model: TransitionModel, terms: LoanTerm
         concentration_limits=terms.concentration_limits, commitment=terms.commitment, outstanding=outstanding,
     )
     cov = check_covenants(base, outstanding=outstanding, min_coverage_ratio=terms.min_coverage_ratio)
-    breach = high = None
+    breach = high = with_ranges = None
     if outstanding > 0:
-        sim = simulate_portfolio(
-            build_sim_cases(cases, model), n_scenarios, seed, float(DEFAULT_DISCOUNT_RATE), float(outstanding),
-            correlations=correlations, min_coverage_ratio=float(terms.min_coverage_ratio),
-            cap_rules=CapRules.from_terms(terms.advance_rates, terms.concentration_limits),
-        )
+        sim_cases = build_sim_cases(cases, model)
+
+        def simulate(ranges: Ranges | None):
+            return simulate_portfolio(
+                sim_cases, n_scenarios, seed, float(DEFAULT_DISCOUNT_RATE), float(outstanding),
+                correlations=correlations, min_coverage_ratio=float(terms.min_coverage_ratio),
+                cap_rules=CapRules.from_terms(terms.advance_rates, terms.concentration_limits), ranges=ranges,
+            )
+
+        sim = simulate(None)
         breach = sim.exact_breach_probability
         _, high = wilson_interval(breach, sim.n_scenarios)
+        with_ranges = simulate(Ranges()).exact_breach_probability
     status = covenant_status(
         counted_value=base.counted_value, outstanding=outstanding, min_coverage_ratio=terms.min_coverage_ratio,
         coverage_breached=cov.coverage_breached, borrowing_base_deficiency=cov.borrowing_base_deficiency,
@@ -133,7 +141,7 @@ def loan_figures(cases: list[CaseInput], model: TransitionModel, terms: LoanTerm
         borrowing_base=base.borrowing_base, outstanding=outstanding, available_credit=base.available_credit,
         shortfall=cov.borrowing_base_deficiency, coverage_ratio=cov.coverage_ratio,
         cushion=status.cushion.amount if status.cushion else None,
-        covenant_level=status.level, breach_probability=breach,
+        covenant_level=status.level, breach_probability=breach, breach_probability_ranges=with_ranges,
     )
 
 

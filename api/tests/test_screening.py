@@ -140,9 +140,25 @@ def test_covenant_flags():
 def test_no_loan_no_simulation():
     r = screen(ALPHA, prospect(), AlphaTerms("0"))
     assert r.before.breach_probability is None and r.after.breach_probability is None
+    assert r.before.breach_probability_ranges is None and r.after.breach_probability_ranges is None
     assert r.after.coverage_ratio is None
 
 
 def test_same_inputs_same_answer():
     new = replace(prospect(), jurisdiction="FL")
     assert screen(ALPHA, new) == screen(ALPHA, new)
+
+
+def test_breach_chance_with_assumption_ranges():
+    """Screening numbers as ranges: the same futures with the table values drawn too."""
+    from engine.scenario_caps import CapRules
+    from engine.simulation import Ranges, build_sim_cases, simulate_portfolio
+    terms = AlphaTerms()
+    r = screen(ALPHA, prospect(), terms)
+    expected = simulate_portfolio(
+        build_sim_cases(ALPHA, MODEL), SIM["n_scenarios"], SIM["seed"], 0.12, float(terms.outstanding),
+        correlations=SIM["correlations"], min_coverage_ratio=float(terms.min_coverage_ratio),
+        cap_rules=CapRules.from_terms(terms.advance_rates, terms.concentration_limits), ranges=Ranges(),
+    ).exact_breach_probability
+    assert r.before.breach_probability_ranges == expected
+    assert r.before.breach_probability_ranges != r.before.breach_probability
