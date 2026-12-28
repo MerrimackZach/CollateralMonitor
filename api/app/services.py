@@ -75,6 +75,23 @@ def load_case_inputs(session: Session, firm_name: str) -> list[CaseInput]:
     ]
 
 
+def prospective_case(session: Session, firm_name: str, *, case_type: str, stage: str, filed_date: date,
+                     projected_fee: Decimal, jurisdiction: str, mdl_docket: str | None = None,
+                     fee_share: Decimal = Decimal(1)) -> CaseInput:
+    """A case the firm doesn't hold yet, as an engine input, on the same terms as its own cases:
+    the MDL's common-benefit share and the firm's loan maturity. Nothing is saved."""
+    firm = _get_firm(session, firm_name)
+    assessment = session.scalar(select(MdlAssessment).where(MdlAssessment.docket == mdl_docket)) if mdl_docket else None
+    facility = session.scalar(select(Facility).where(Facility.firm_id == firm.id))
+    return CaseInput(
+        case_type=case_type, stage=stage, filed_date=filed_date, projected_fee=projected_fee,
+        jurisdiction=jurisdiction, mdl_docket=mdl_docket, fee_share=fee_share,
+        common_benefit_share=(assessment.common_benefit_share if assessment else COMMON_BENEFIT_DEFAULT)
+        if mdl_docket else Decimal(0),
+        months_to_maturity=months_until(facility.maturity_date if facility else None, as_of()),
+    )
+
+
 def load_facility_terms(session: Session, firm_name: str) -> FacilityTerms:
     """Load a firm's credit terms. Assumes one facility per firm for now."""
     firm = _get_firm(session, firm_name)
