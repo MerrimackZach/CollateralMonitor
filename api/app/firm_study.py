@@ -6,6 +6,7 @@ can be pinned by a test.
 
     python -m app.firm_study            # all 300 firms -> docs/firm_study/firms.csv
     python -m app.firm_study --firms 20 # a quick look
+    python -m app.firm_study --analyze  # redo only the analysis, from the saved firms.csv
 """
 from __future__ import annotations
 
@@ -18,9 +19,12 @@ from dataclasses import asdict, dataclass, fields
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
+import numpy as np
+
 from app.synthetic import JURISDICTIONS, fee_shares, generate_cases
 from engine.borrowing_base import compute_borrowing_base
 from engine.covenants import check_covenants
+from engine.firm_analysis import Effect, analyze
 from engine.inputs import CaseInput
 from engine.monitoring import covenant_status
 from engine.scenario_caps import CapRules
@@ -253,18 +257,101 @@ def read_rows(path: Path) -> list[FirmRow]:
         return [FirmRow(**{k: convert[kinds[k]](v) for k, v in r.items()}) for r in csv.DictReader(fh)]
 
 
+# The analysis (docs/firm_study_plan.md). Personal injury's share is left out of the regression: the three
+# type shares add up to 1, so any two say everything. Case count enters as its log (addendum 1).
+FEATURES = {
+    "log_cases": lambda r: math.log(r.n_cases),
+    "class_action_share": lambda r: r.class_action_share,
+    "mass_tort_share": lambda r: r.mass_tort_share,
+    "largest_case_share": lambda r: r.largest_case_share,
+    "top_state_share": lambda r: r.top_state_share,
+    "top_mdl_share": lambda r: r.top_mdl_share,
+    "maturity_months": lambda r: r.maturity_months,
+    "utilization": lambda r: r.utilization,
+    "value_weighted_years": lambda r: r.value_weighted_years,
+}
+RESULTS = {
+    "breach": lambda r: r.breach,
+    "shortfall": lambda r: r.shortfall,
+    "p10_to_loan": lambda r: r.p10_to_loan,
+    "ranges_change": lambda r: r.breach_ranges - r.breach,  # what assumption ranges add to the breach chance
+}
+
+
+@dataclass(frozen=True)
+class RangesSummary:
+    """Assumption ranges across the firms (the plan's analysis point 3)."""
+
+    firms: int
+    raised: int  # firms whose breach chance went up with ranges
+    median_change: float
+    raised_below_half: int  # of the firms starting under 50%, how many went up
+    below_half: int
+    lowered_above_half: int  # of the firms starting at 50% or more, how many went down
+    above_half: int
+    watch_point: int  # firms the alert would warn for, table values
+    watch_ranges_crossing: int  # firms under 5% with table values but at 5% or more with ranges
+
+
+def ranges_summary(rows: list[FirmRow]) -> RangesSummary:
+    change = [r.breach_ranges - r.breach for r in rows]
+    below = [r for r in rows if r.breach < 0.5]
+    above = [r for r in rows if r.breach >= 0.5]
+    return RangesSummary(
+        firms=len(rows), raised=sum(c > 0 for c in change), median_change=float(np.median(change)) if rows else 0.0,
+        raised_below_half=sum(r.breach_ranges > r.breach for r in below), below_half=len(below),
+        lowered_above_half=sum(r.breach_ranges < r.breach for r in above), above_half=len(above),
+        watch_point=sum(r.watch for r in rows),
+        watch_ranges_crossing=sum(r.breach < WATCH <= r.breach_ranges for r in rows),
+    )
+
+
+def study_effects(rows: list[FirmRow], **kw) -> list[Effect]:
+    features = {k: np.array([f(r) for r in rows]) for k, f in FEATURES.items()}
+    results = {k: np.array([f(r) for r in rows]) for k, f in RESULTS.items()}
+    return analyze(features, results, **kw)
+
+
+def write_effects(effects: list[Effect], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    names = [f.name for f in fields(Effect)] + ["verdict"]
+    with path.open("w", newline="") as fh:
+        out = csv.DictWriter(fh, fieldnames=names)
+        out.writeheader()
+        for e in effects:
+            d = {k: (f"{v:.6f}" if isinstance(v, float) else v) for k, v in asdict(e).items()}
+            out.writerow(d | {"verdict": e.verdict})
+
+
+def print_findings(effects: list[Effect], summary: RangesSummary) -> None:
+    for result in RESULTS:
+        print(f"\n{result}:")
+        for e in sorted((e for e in effects if e.result == result), key=lambda e: -abs(e.coefficient)):
+            print(f"  {e.feature:22} coef {e.coefficient:+.4f} ({e.coefficient_low:+.4f} to {e.coefficient_high:+.4f})"
+                  f"  spearman {e.spearman:+.2f} ({e.spearman_low:+.2f} to {e.spearman_high:+.2f})  {e.verdict}")
+    print(f"\n{summary}")
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--firms", type=int, default=N_FIRMS)
     parser.add_argument("--out", type=Path, default=OUT_DIR / "firms.csv")
+    parser.add_argument("--analyze", action="store_true", help="skip the run: analyze the saved firms.csv")
+    parser.add_argument("--boot", type=int, default=2_000, help="bootstrap resamples")
     args = parser.parse_args(argv)
     start = time.perf_counter()
-    rows = run_study(args.firms)
-    write_rows(rows, args.out)
-    took = time.perf_counter() - start
-    watch = sum(r.watch for r in rows)
-    print(f"{len(rows)} firms in {took:.0f}s ({took / max(len(rows), 1):.2f}s each) -> {args.out}")
-    print(f"alert would warn for {watch} ({watch / max(len(rows), 1):.0%})")
+    if args.analyze:
+        rows = read_rows(args.out)
+    else:
+        rows = run_study(args.firms)
+        write_rows(rows, args.out)
+        took = time.perf_counter() - start
+        watch = sum(r.watch for r in rows)
+        print(f"{len(rows)} firms in {took:.0f}s ({took / max(len(rows), 1):.2f}s each) -> {args.out}")
+        print(f"alert would warn for {watch} ({watch / max(len(rows), 1):.0%})")
+    effects = study_effects(rows, n_boot=args.boot)
+    write_effects(effects, args.out.with_name("analysis.csv"))
+    print_findings(effects, ranges_summary(rows))
 
 
 if __name__ == "__main__":

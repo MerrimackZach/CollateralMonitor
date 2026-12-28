@@ -49,3 +49,9 @@ Everything else follows the demo firms exactly: cases from the same generator (`
 - The generator's stage mix, fee ranges and timing are the demo firms' own; the study shows what those assumptions imply across many portfolios, not what real firms look like.
 - Every firm starts inside its borrowing base by construction. Firms that are already in trouble on day one (Alpha, Bravo) come from loan sizing, which the study controls through utilization.
 - 300 firms is enough for the main effects, not for small interactions.
+
+## Addendum 1 (2026-12-27, written before the analysis was first run)
+
+- **Case count enters the regression as its log.** Firm sizes run from 20 to 600 and are drawn on a log scale, so the log is the natural unit: "twice as many cases", not "50 more cases". Spearman is unaffected (ranks are the same either way).
+- **Personal injury's share is left out of the regression.** The three type shares add up to 1, so a regression can't tell them apart; with class actions and mass torts in, personal injury is what is left.
+- **The plan's analysis point 3 is run as a fourth result,** "ranges change" (breach chance with ranges minus without), with the same correlations and regression, plus a summary of how many firms go up or down.

@@ -1,0 +1,37 @@
+result,feature,spearman,spearman_low,spearman_high,coefficient,coefficient_low,coefficient_high,verdict
+breach,log_cases,-0.745173,-0.787447,-0.694241,-0.026044,-0.037032,-0.013802,lowers
+breach,class_action_share,0.665646,0.587927,0.727996,0.017096,-0.005284,0.037379,explained by other features
+breach,mass_tort_share,0.029233,-0.084171,0.137143,-0.048490,-0.074355,-0.018931,lowers
+breach,largest_case_share,0.840732,0.803844,0.869848,0.029509,0.003985,0.059331,raises
+breach,top_state_share,0.102906,-0.016941,0.215209,-0.016274,-0.024778,-0.008476,lowers
+breach,top_mdl_share,0.085493,-0.029122,0.196043,0.009757,-0.017491,0.029916,no clear effect
+breach,maturity_months,-0.050148,-0.163323,0.068102,-0.006722,-0.015007,0.001435,no clear effect
+breach,utilization,0.259589,0.154803,0.359774,0.023600,0.015199,0.032397,raises
+breach,value_weighted_years,0.648026,0.572711,0.713918,0.067519,0.047691,0.089045,raises
+shortfall,log_cases,-0.666148,-0.724725,-0.607190,-0.002372,-0.005092,0.000482,explained by other features
+shortfall,class_action_share,0.539676,0.425694,0.635155,0.006626,0.001695,0.011336,raises
+shortfall,mass_tort_share,0.042382,-0.071035,0.155628,-0.003108,-0.008446,0.001780,no clear effect
+shortfall,largest_case_share,0.690678,0.629157,0.745747,0.001403,-0.005187,0.008795,explained by other features
+shortfall,top_state_share,0.075985,-0.036479,0.192686,-0.000882,-0.003241,0.001288,no clear effect
+shortfall,top_mdl_share,0.079603,-0.034748,0.195545,0.001029,-0.002750,0.004587,no clear effect
+shortfall,maturity_months,-0.039133,-0.151625,0.074659,-0.001783,-0.003493,-0.000069,lowers
+shortfall,utilization,0.147151,0.033556,0.255564,0.001524,-0.000324,0.003348,explained by other features
+shortfall,value_weighted_years,0.582856,0.499144,0.656195,0.004466,-0.000362,0.009521,explained by other features
+p10_to_loan,log_cases,0.440621,0.331423,0.538630,0.136630,0.034374,0.229782,raises
+p10_to_loan,class_action_share,-0.514959,-0.603104,-0.412429,-0.128734,-0.302951,0.035830,explained by other features
+p10_to_loan,mass_tort_share,0.024060,-0.087052,0.138300,-0.071643,-0.433041,0.340521,no clear effect
+p10_to_loan,largest_case_share,-0.561958,-0.637127,-0.472622,-0.554612,-0.736726,-0.361633,lowers
+p10_to_loan,top_state_share,0.362500,0.248599,0.471483,0.726041,0.617766,0.818827,raises
+p10_to_loan,top_mdl_share,-0.019656,-0.131472,0.095643,0.363871,-0.147349,0.798184,no clear effect
+p10_to_loan,maturity_months,0.093511,-0.022580,0.208630,0.078926,0.011040,0.144917,raises
+p10_to_loan,utilization,-0.470539,-0.561985,-0.370550,-0.535189,-0.608020,-0.458620,lowers
+p10_to_loan,value_weighted_years,-0.452418,-0.546908,-0.353112,-0.408931,-0.532688,-0.264883,lowers
+ranges_change,log_cases,-0.106232,-0.217240,0.010906,-0.006296,-0.010066,-0.002661,lowers
+ranges_change,class_action_share,-0.310390,-0.419529,-0.193664,0.000935,-0.005096,0.007241,explained by other features
+ranges_change,mass_tort_share,-0.124233,-0.231961,-0.009231,0.008054,0.000593,0.014548,raises
+ranges_change,largest_case_share,-0.158105,-0.271538,-0.046724,-0.007864,-0.015614,-0.001195,lowers
+ranges_change,top_state_share,-0.035695,-0.146177,0.084487,0.003500,0.000685,0.006605,raises
+ranges_change,top_mdl_share,-0.081488,-0.188417,0.031896,0.000264,-0.004820,0.006585,no clear effect
+ranges_change,maturity_months,0.038318,-0.079493,0.155756,0.003381,0.000478,0.006459,raises
+ranges_change,utilization,0.240694,0.128551,0.345178,0.004013,0.001219,0.006755,raises
+ranges_change,value_weighted_years,-0.308536,-0.414901,-0.205008,-0.015960,-0.022138,-0.009813,lowers
