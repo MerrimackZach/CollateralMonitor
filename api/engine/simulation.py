@@ -26,6 +26,7 @@ class SimCase:
     # Only the exact covenant test reads these two (see engine/scenario_caps.py).
     case_type: str = ""
     jurisdiction: str = ""
+    mdl_docket: str | None = None  # for the MDL cap inside each simulated future
     curve: Curve | None = None  # a recalibrated version's timing; None means today's lognormal
 
 
@@ -130,7 +131,7 @@ def _counted_values(
         cases, n_scenarios, seed, annual_discount_rate, correlations
     ):
         replayed += values
-        key = (case.jurisdiction, case.case_type)
+        key = (case.jurisdiction, case.case_type, case.mdl_docket)
         buckets[key] = buckets.get(key, 0.0) + cap_one_case(
             values, case.case_type, totals, rules
         )
@@ -246,6 +247,7 @@ def build_sim_cases(cases: list[CaseInput], model: TransitionModel) -> list[SimC
                 group=case.case_type,  # mass torts shocked together, etc.
                 case_type=case.case_type,
                 jurisdiction=case.jurisdiction,
+                mdl_docket=case.mdl_docket,
                 curve=outlook.curve,
             )
         )

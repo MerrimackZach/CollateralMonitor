@@ -24,6 +24,7 @@ CONCENTRATION_LIMITS = {
     "pi": "0.60",
     "single_case": "0.10",
     "per_jurisdiction": "0.25",
+    "per_mdl": "0.25",  # docs/borrowing_base_plan.md, rule 3
 }
 
 

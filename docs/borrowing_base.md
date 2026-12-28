@@ -29,3 +29,9 @@ Each loan was resized by the rule in the plan's addendum 1.
 | Charlie | $8,000,000 → $5,529,000 | $7,944,176 | $2,415,176 | 3.51x | ok | 0.08% |
 
 Before net fees, the statuses were watch, breach and ok, with breach chances of 6.8%, 4.9% and 0.6%. The resized loans keep each firm's loan the same share of its borrowing base, so Bravo is still over its base. Alpha's breach chance falls even though its coverage is a little lower (2.88x against 2.99x): its class actions, which win or lose all at once, made up 68% of its value before and 48% after, so its outcomes are less lumpy.
+
+## Step 3: the 25% MDL cap (2026-12-27)
+
+No single MDL may count for more than 25% of a firm's total value. Every case in an MDL over the cap is reduced by the same percentage, right after the per-state cap, in the borrowing base and inside every simulated future. Each facility stores the limit as `per_mdl`, so a lender can change it.
+
+**It does not bind for any demo firm,** so every figure above is unchanged. After net fees, each firm's mass torts are spread across seven MDLs and each counts for little. The largest single MDL is 1.8% of Alpha's value (MDL 3094), 6.6% of Bravo's (MDL 2873) and 1.2% of Charlie's (MDL 2738). The cap is a safeguard for a portfolio concentrated in one MDL; the tests check that it works on one.

@@ -38,8 +38,19 @@ def test_seeded_limits_are_reported(client):
     assert body["limits"] == {
         "single_case": 0.10,
         "per_jurisdiction": 0.25,
+        "per_mdl": 0.25,  # docs/borrowing_base_plan.md, rule 3
         "by_case_type": {"class_action": 0.60, "mass_tort": 0.60, "pi": 0.60},
     }
+
+
+def test_mdl_shares_are_reported(client):
+    body = concentration(client, firm_id_named(client, "Demo Firm Bravo"))
+    mdls = body["by_mdl"]
+    assert mdls and all(g["cap"] == 0.25 for g in mdls)
+    # After net fees Bravo's largest MDL is about 6.6% of its value, well under the cap.
+    assert max(g["share"] for g in mdls) < 0.25 and not any(g["over_cap"] for g in mdls)
+    cases = client.get(f"/firms/{firm_id_named(client, 'Demo Firm Bravo')}/cases", params={"limit": 500}).json()
+    assert sum(g["case_count"] for g in mdls) == sum(1 for c in cases if c["mdl_docket"])  # 209 of its 250 mass torts
 
 
 def test_alpha_against_the_caps(client):

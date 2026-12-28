@@ -7,6 +7,7 @@ from engine.valuation import CaseValuation
 CENTS = Decimal("0.01")
 SINGLE_CASE = "single_case"  # key for the single-case limit
 PER_JURISDICTION = "per_jurisdiction"  # key for the per-jurisdiction limit
+PER_MDL = "per_mdl"  # key for the per-MDL limit (docs/borrowing_base_plan.md, rule 3)
 
 
 @dataclass(frozen=True)
@@ -69,6 +70,22 @@ def compute_borrowing_base(
         counted = [
             value * jurisdiction_cap / by_jurisdiction[case.jurisdiction]
             if by_jurisdiction[case.jurisdiction] > jurisdiction_cap
+            else value
+            for case, value in zip(cases, counted)
+        ]
+
+    # Step 2b: MDL cap. Cases in one MDL win or lose together, so no MDL may count for more
+    # than its share of the total; every case in an over-cap MDL is reduced by the same
+    # percentage, as with the jurisdiction cap. Cases outside an MDL are untouched.
+    if PER_MDL in concentration_limits:
+        mdl_cap = concentration_limits[PER_MDL] * total_pv
+        by_mdl: dict[str, Decimal] = {}
+        for case, value in zip(cases, counted):
+            if case.mdl_docket:
+                by_mdl[case.mdl_docket] = by_mdl.get(case.mdl_docket, zero) + value
+        counted = [
+            value * mdl_cap / by_mdl[case.mdl_docket]
+            if case.mdl_docket and by_mdl[case.mdl_docket] > mdl_cap
             else value
             for case, value in zip(cases, counted)
         ]

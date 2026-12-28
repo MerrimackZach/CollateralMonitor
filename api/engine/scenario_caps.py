@@ -20,7 +20,7 @@ from decimal import Decimal
 
 import numpy as np
 
-from engine.borrowing_base import PER_JURISDICTION, SINGLE_CASE
+from engine.borrowing_base import PER_JURISDICTION, PER_MDL, SINGLE_CASE
 
 
 @dataclass(frozen=True)
@@ -44,8 +44,8 @@ class CapRules:
         )
 
 
-# A bucket is every case sharing one jurisdiction and one case type.
-Bucket = tuple[str, str]  # (jurisdiction, case type)
+# A bucket is every case sharing one jurisdiction, one case type and one MDL (None outside one).
+Bucket = tuple[str, str, str | None]  # (jurisdiction, case type, MDL docket)
 
 
 def cap_one_case(
@@ -63,10 +63,10 @@ def cap_one_case(
 def counted_from_buckets(
     buckets: Mapping[Bucket, np.ndarray], totals: np.ndarray, rules: CapRules
 ) -> np.ndarray:
-    """Steps 2 and 3, from the step-1 value of each bucket in each scenario.
+    """Steps 2, 2b and 3, from the step-1 value of each bucket in each scenario.
 
-    Both steps only need these sums: the jurisdiction cap scales every case in
-    a jurisdiction by the same percentage, and the type cap works on type totals.
+    Every step only needs these sums: the jurisdiction and MDL caps scale every case in
+    a jurisdiction or MDL by the same percentage, and the type cap works on type totals.
     """
     counted = dict(buckets)
 
@@ -74,7 +74,7 @@ def counted_from_buckets(
     # cap, every case in it is reduced by the same percentage.
     if PER_JURISDICTION in rules.limits:
         cap = rules.limits[PER_JURISDICTION] * totals
-        for jurisdiction in sorted({j for j, _ in buckets}):
+        for jurisdiction in sorted({key[0] for key in buckets}):
             keys = [key for key in buckets if key[0] == jurisdiction]
             in_jurisdiction = sum(counted[key] for key in keys)
             over = in_jurisdiction > cap
@@ -84,9 +84,21 @@ def counted_from_buckets(
             for key in keys:
                 counted[key] = counted[key] * scale
 
+    # Step 2b: MDL cap, the same way, for cases in an MDL.
+    if PER_MDL in rules.limits:
+        cap = rules.limits[PER_MDL] * totals
+        for mdl in sorted({m for _, _, m in buckets if m}):
+            keys = [key for key in buckets if key[2] == mdl]
+            in_mdl = sum(counted[key] for key in keys)
+            over = in_mdl > cap
+            scale = np.ones(len(totals))
+            scale[over] = cap[over] / in_mdl[over]
+            for key in keys:
+                counted[key] = counted[key] * scale
+
     # Step 3: add up each case type, capped at its share of the total.
     result = np.zeros(len(totals))
-    for case_type in sorted({t for _, t in buckets}):
+    for case_type in sorted({key[1] for key in buckets}):
         type_counted = sum(counted[key] for key in counted if key[1] == case_type)
         if case_type in rules.limits:
             type_counted = np.minimum(type_counted, rules.limits[case_type] * totals)
@@ -99,6 +111,7 @@ def counted_totals(
     case_types: Sequence[str],
     jurisdictions: Sequence[str],
     rules: CapRules,
+    mdls: Sequence[str | None] | None = None,
 ) -> np.ndarray:
     """Counted collateral in each scenario, after eligibility and the caps.
 
@@ -115,9 +128,10 @@ def counted_totals(
     # Caps are shares of the scenario's total value before any exclusions.
     totals = values.sum(axis=1)
 
+    mdls = list(mdls) if mdls is not None else [None] * len(case_types)
     buckets: dict[Bucket, np.ndarray] = {}
     for i, (case_type, jurisdiction) in enumerate(zip(case_types, jurisdictions)):
-        key = (jurisdiction, case_type)
+        key = (jurisdiction, case_type, mdls[i])
         buckets[key] = buckets.get(key, 0.0) + cap_one_case(
             values[:, i], case_type, totals, rules
         )

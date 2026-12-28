@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from app.assumptions import current_model
 from app.deps import SessionDep, get_firm_or_404
 from app.services import load_case_inputs, load_facility_terms
-from engine.borrowing_base import PER_JURISDICTION, SINGLE_CASE
+from engine.borrowing_base import PER_JURISDICTION, PER_MDL, SINGLE_CASE
 from engine.valuation import value_portfolio
 
 router = APIRouter(prefix="/firms/{firm_id}", tags=["analytics"])
@@ -46,6 +46,7 @@ class LimitsOut(BaseModel):
 
     single_case: float | None
     per_jurisdiction: float | None
+    per_mdl: float | None
     by_case_type: dict[str, float]
 
 
@@ -54,6 +55,7 @@ class ConcentrationOut(BaseModel):
     total_present_value: Decimal
     limits: LimitsOut | None  # None when the firm has no facility
     by_jurisdiction: list[GroupShare]
+    by_mdl: list[GroupShare]  # cases in an MDL only
     by_case_type: list[GroupShare]
     top_cases: list[TopCase]
 
@@ -114,12 +116,13 @@ def get_concentration(firm_id: int, session: SessionDep):
     limits = stored or {}  # no facility: no caps to compare against
     single_cap = limits.get(SINGLE_CASE)
     jurisdiction_cap = limits.get(PER_JURISDICTION)
+    mdl_cap = limits.get(PER_MDL)
     # Every other stored category is a case type (the borrowing base reads them
     # the same way).
     type_caps = {
         name: cap
         for name, cap in limits.items()
-        if name not in (SINGLE_CASE, PER_JURISDICTION)
+        if name not in (SINGLE_CASE, PER_JURISDICTION, PER_MDL)
     }
 
     largest = sorted(rows, key=lambda r: r[1].present_value, reverse=True)[:TOP_N]
@@ -130,6 +133,7 @@ def get_concentration(firm_id: int, session: SessionDep):
             LimitsOut(
                 single_case=_float(single_cap),
                 per_jurisdiction=_float(jurisdiction_cap),
+                per_mdl=_float(mdl_cap),
                 by_case_type={
                     name: float(cap) for name, cap in sorted(type_caps.items())
                 },
@@ -139,6 +143,9 @@ def get_concentration(firm_id: int, session: SessionDep):
         ),
         by_jurisdiction=_group(
             rows, lambda c: c.jurisdiction, total, lambda name: jurisdiction_cap
+        ),
+        by_mdl=_group(
+            [(c, v) for c, v in rows if c.mdl_docket], lambda c: c.mdl_docket, total, lambda name: mdl_cap
         ),
         by_case_type=_group(rows, lambda c: c.case_type, total, type_caps.get),
         top_cases=[
