@@ -280,7 +280,8 @@ def run_simulation(
         correlations=correlations,
         min_coverage_ratio=min_ratio,
         cap_rules=_cap_rules(terms),
-        ranges=Ranges() if ranges else None,
+        # "is True": called from Python without this argument, ranges is a Query object, which is truthy
+        ranges=Ranges() if ranges is True else None,
     )
 
     # The outcome bar uses the exact figure: "below the covenant line" means
@@ -327,5 +328,5 @@ def run_simulation(
         ),
         bin_edges=list(result.bin_edges),
         bin_counts=list(result.bin_counts),
-        ranges=RangesOut(**asdict(Ranges())) if ranges else None,
+        ranges=RangesOut(**asdict(Ranges())) if ranges is True else None,
     )

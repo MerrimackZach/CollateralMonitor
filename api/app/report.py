@@ -81,6 +81,7 @@ def gather_report(
                 mass_tort_correlation=correlations["mass_tort"],
                 class_action_correlation=correlations["class_action"],
                 pi_correlation=correlations["pi"],
+                ranges=False,  # called directly, so every argument must be a real value
             ),
         )
         for name, correlations in SIM_SETTINGS.items()
