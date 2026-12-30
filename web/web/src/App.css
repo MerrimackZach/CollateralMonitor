@@ -16,8 +16,28 @@
   border: 1px solid #2563eb;
   border-radius: 6px;
   color: #2563eb;
+  background: transparent; /* a <button> now (it carries the sign-in token), so drop the browser's own fill */
+  font: inherit;
   font-size: 0.9em;
   text-decoration: none;
+  cursor: pointer;
+}
+
+.export-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (prefers-color-scheme: dark) {
+  .export-btn {
+    border-color: #60a5fa;
+    color: #93c5fd;
+  }
+
+  .export-btn:hover {
+    background: #1d4ed8;
+    color: #fff;
+  }
 }
 
 .export-btn:hover {
@@ -1590,64 +1610,4 @@ select {
   border-radius: 4px;
   border: 1px solid currentColor;
   opacity: 0.8;
-}
-
-/* Import sub-tab (docs/case_import.md) */
-.import-file {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin: 12px 0;
-  max-width: 420px;
-}
-
-.import-verdict {
-  font-weight: 600;
-  padding: 8px 12px;
-  border-radius: 4px;
-}
-
-.import-verdict.ok,
-.import-done {
-  border-left: 4px solid #16a34a;
-  background: rgba(22, 163, 74, 0.08);
-  padding: 8px 12px;
-}
-
-.import-verdict.bad {
-  border-left: 4px solid #dc2626;
-  background: rgba(220, 38, 38, 0.08);
-}
-
-.import-issues.warn h4 {
-  color: #b45309;
-}
-
-.import-issues.error h4 {
-  color: #dc2626;
-}
-
-.import-where {
-  white-space: nowrap;
-  width: 1%;
-  font-variant-numeric: tabular-nums;
-}
-
-.import-stages {
-  margin: 12px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-width: 420px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .import-issues.warn h4 { color: #fbbf24; }
-  .import-issues.error h4 { color: #f87171; }
-}
-
-/* New firm form */
-.new-firm {
-  margin: 12px 0;
-  border-left: 4px solid #1d9bf0;
 }
