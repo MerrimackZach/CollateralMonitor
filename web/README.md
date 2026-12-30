@@ -53,12 +53,17 @@ You need Docker Desktop and Node.js 22.12 or newer (the dashboard's build tool, 
 ```bash
 git clone https://github.com/MerrimackZach/CollateralMonitor.git
 cd CollateralMonitor
+cp .env.example .env                           # then set POSTGRES_PASSWORD in .env (see below)
+git config core.hooksPath .githooks            # turn on the hook that blocks secrets and real data
 docker compose up -d --build                   # Postgres + API; migrations run on start
 docker compose exec api python -m app.seed     # load the three demo firms
+docker compose exec api python -m app.users create you@example.com --role admin   # your sign-in
 cd web && npm ci && npm run dev                # dashboard at http://localhost:5173
 ```
 
 The API serves interactive documentation at http://localhost:8000/docs.
+
+**The database password and the sign-in signing key** live in `.env`, which Git ignores; `.env.example` shows how to make strong ones. Docker Compose refuses to start without them, every port is open to this computer only, and the dashboard asks you to sign in. See [docs/security_plan.md](docs/security_plan.md).
 
 ## Tests and CI
 
@@ -764,3 +769,95 @@ Track A (verification) is complete. Next is Track B: public court data sources a
 **Results:** a case can add more counted value than it is worth, because the caps are shares of the total and a bigger total loosens them (a $124k case adds $168k to Alpha), or much less, when it is too big for the single-case cap (a $592k class action adds $207k). For Bravo, a strong new case lowers the breach chance from 83% to 78% but leaves the loan $840k over its base: one case can't fix a maturity mismatch.
 
 **Testing:** 653 passing tests.
+
+### Track B: Assumption ranges, the synthetic firm study and the model study report
+
+**Goal:** Find out how much risk comes from the assumptions themselves being wrong, and which features of a portfolio drive its risk across many firms, not just the three demo firms.
+
+**Done** ([docs/assumption_ranges.md](docs/assumption_ranges.md), [docs/firm_study.md](docs/firm_study.md), each with a plan committed first)
+- **Assumption ranges:** each simulated future draws its own win chance per case type and stage (a Beta distribution, κ = 10 from the recalibration backtest) and a duration multiplier (σ = 0.5), shared by every case in the cell. They come from a separate random stream, so each case's luck is unchanged. `GET /firms/{id}/simulation?ranges=true`, a Risk-tab toggle, and a with-ranges breach chance on every screening result.
+- **300 synthetic firms** varying in size, case mix, state concentration, maturity and utilization, each with a loan sized on its borrowing base (`python -m app.firm_study`, 88 seconds). Every feature is compared with every result using Spearman correlations and a standardized regression, with 2,000-resample bootstrap ranges. Results are committed in `docs/firm_study/`, and a test rebuilds firms from the code to prove the committed file matches.
+- **Model study PDF** (`cd api && python -m app.model_study_pdf`, or **Export model study PDF** on the Assumptions tab, `GET /model-study/report.pdf`): four question cards, the demo firms under assumption ranges, the 300-firm drivers with a scatter and a coefficient chart, the plan's expectations checked, and a glossary.
+
+**Results**
+- **Lumpiness is the risk:** 84% of firms whose largest case is 20% or more of value would get a warning, against none under 10%. Class actions matter because they are the biggest single fees; holding the largest case and size fixed, class-action share adds nothing clear. Slow portfolios are riskier.
+- **The lending rules absorb some risks:** with loans sized on the borrowing base, maturity has no clear effect and state concentration lowers breach risk, because both shrink the loan instead.
+- **Assumption ranges widen outcomes,** but only errors shared across many cases matter. They pull likely breaches toward 50% (Bravo 83% → 57%; all 7 firms above 50% fall) and push unlikely ones up (16 of 300 firms cross the 5% warning line).
+
+**Testing:** 697 passing tests.
+
+### Track C: Per-case view
+
+**Goal:** For any case, show why it is worth what it is and how much the firm's loan leans on it.
+
+**Done** ([docs/per_case_view.md](docs/per_case_view.md))
+- `GET /firms/{id}/cases/{case_id}/explain`: the present value built up one multiplication at a time (projected fee → firm's share → MDL assessment → recovery chance → timing discount → paid before maturity), the case's rank and share, and the loan with the case and with it recovering nothing: borrowing base, counted value, coverage, P10 and breach chance. The case keeps its place with a fee of zero, so the other cases keep their simulated futures and the difference is this case alone.
+- An **Explain** button beside **Compare** on the Largest cases and Oldest cases tables, opening the panel above the table. The case tables now carry each case's id.
+
+**Result:** losing Alpha's largest case would raise its breach chance from 19.7% to 28.2%; a typical mass tort moves it by about a tenth of a point.
+
+**Testing:** 709 passing tests.
+
+### Security step 1: local only, secrets out of Git
+
+**Goal:** Protect real case data before any arrives ([docs/security_plan.md](docs/security_plan.md)).
+
+**Done**
+- Postgres and the API are published on 127.0.0.1 only, so nothing else on the network can connect.
+- The database password moved from the code to an ignored `.env` file (`.env.example` shows the format). Compose refuses to start without one, and `app/settings.py` builds the URL with no default password.
+- `data/private/` is the only place for real files and is ignored by Git. A pre-commit hook refuses to commit `.env` files or private files.
+- `test_security_basics.py` fails on a public port, a password in tracked code, or a tracked secret or private file, and runs the real hook in a throwaway repo.
+
+**Testing:** 719 passing tests.
+
+### Security step 2: sign-in and per-firm isolation
+
+**Goal:** Let other people sign in and enter their own (pseudonymized) firms without seeing anyone else's ([docs/security_plan.md](docs/security_plan.md)).
+
+**Done**
+- **Accounts** created by the admin (`python -m app.users create`), with passwords stored only as scrypt hashes, and two roles: admin and analyst.
+- **Signed, expiring tokens** (8 hours, HMAC-SHA256 with `AUTH_SECRET`) on every endpoint except `/health`, `/auth/login` and the docs. A new password cancels old tokens, a disabled account is refused at once, and five failed sign-ins mean a wait.
+- **Per-firm isolation:** each firm records who entered it. Analysts see their own firms and the demo firms, change only their own, and get 404 for anyone else's, the same answer as a firm that doesn't exist. Lists and reports that cover several firms include only what that user may see. Approving assumptions and the MDL Refresh are admin-only.
+- **Dashboard:** a sign-in screen, the user and role in the header with Sign out, demo firms marked read-only, admin-only controls hidden, and PDF exports that carry the token.
+- **Tests:** a walk over every route proving each needs a sign-in, plus isolation, read-only demo firms, admin-only actions, expired and forged tokens, the sign-in limit, and the account command.
+
+**Testing:** 745 passing tests.
+
+### Security step 3: audit log and deletion
+
+**Done** ([docs/security_plan.md](docs/security_plan.md))
+- **Audit log:** every request that names a firm (allowed or denied), every sign-in (never the password) and every purge, written and committed at once on its own connection. `python -m app.audit`, or `GET /audit` for the admin.
+- **Purge:** `python -m app.firm_purge <id> --yes` deletes everything held for a firm in one transaction and logs it. A dry run comes first, and demo firms are refused.
+- **A clearer lockout message** after five failed sign-ins.
+
+**Testing:** 753 passing tests.
+
+### CSV import, step 1: the checker
+
+**Goal:** Let a firm load its cases from a spreadsheet, without ever taking in identifying information ([docs/case_import.md](docs/case_import.md)).
+
+**Done**
+- `app/case_import.py` checks a CSV and saves nothing. Only the template's columns are accepted, with flexible header spelling. Columns that look like client names, docket numbers or other identifying data are refused by name, and so are cells that look like docket numbers, emails, phone numbers or SSNs, wherever they appear.
+- A firm's own wording is understood ("Personal Injury", "Mediation", "$150,000", "66.67%", 3/15/2024), and its own stage names can be mapped.
+- Every problem is reported with its line and column. Duplicate references are errors; possible duplicates and stale cases are warnings.
+- A template: `docs/case_import_template.csv`.
+
+**Testing:** 776 passing tests.
+
+### CSV import, step 2: the API
+
+**Done** ([docs/case_import.md](docs/case_import.md))
+- `POST /firms/{id}/import` checks a file first and saves only with `"save": true` and no errors, every row or none. The reply holds every error and warning, how each header was read, and a 20-row preview.
+- Cases gain `reference` (the firm's own code, unique within the firm, ignoring capitalization) and `stage_date`, through a migration.
+- `GET /import/template.csv`. Each saved import is recorded in the audit log, and only a firm's owner (or the admin) can import into it.
+
+**Testing:** 785 passing tests.
+
+### CSV import, step 3: the upload screen
+
+**Done** ([docs/case_import.md](docs/case_import.md))
+- An **Import** sub-tab on each firm the user may change. Picking a file checks it at once, showing a verdict, errors and warnings by line and column, and a 20-row preview. Stage names the app doesn't know get a small mapping form and **Check again**. **Import N cases** saves every row or none, and the firm's figures reload.
+- A template download button that carries the sign-in token.
+- A **+ New firm** button beside the firm picker: name, state, loan commitment, amount lent and an optional maturity date. Whoever creates a firm owns it, so a tester can set up their own firm and import into it without the API docs.
+
+**Testing:** 785 passing tests (the screen is checked by the TypeScript build and ESLint).
