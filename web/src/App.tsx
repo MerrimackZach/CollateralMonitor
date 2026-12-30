@@ -4,6 +4,7 @@ import { AssumptionsPage } from "./components/AssumptionsPage";
 import { DataRing } from "./components/DataRing";
 import { FirmPanel } from "./components/FirmPanel";
 import { MdlTracker } from "./components/MdlTracker";
+import { NewFirm } from "./components/NewFirm";
 import { PublicData } from "./components/PublicData";
 import { SignIn } from "./components/SignIn";
 import { SignedInContext } from "./session";
@@ -82,6 +83,7 @@ function Dashboard({ user, onSignOut }: { user: SignedInUser; onSignOut: () => v
   const pipeline = usePipeline(); // data freshness and Refresh, shared by every tab
   // A portfolio case sent to the Compare form; key changes on every click so the form starts fresh.
   const [seed, setSeed] = useState<{ case: CaseSeed; key: number } | null>(null);
+  const [creating, setCreating] = useState(false); // the New firm form is open
 
   const compareCase = (c: CaseSeed) => {
     setSeed((s) => ({ case: c, key: (s?.key ?? 0) + 1 }));
@@ -156,7 +158,24 @@ function Dashboard({ user, onSignOut }: { user: SignedInUser; onSignOut: () => v
             </select>
           </label>
         )}
+        {view === "portfolios" && !creating && (
+          <button type="button" className="cmp-row-btn" onClick={() => setCreating(true)}>
+            + New firm
+          </button>
+        )}
       </nav>
+
+      {creating && (
+        <NewFirm
+          onCancel={() => setCreating(false)}
+          onCreated={(firm) => {
+            setFirms((list) => [...list, firm].sort((a, b) => a.name.localeCompare(b.name)));
+            setSelectedId(firm.id);
+            setView("portfolios");
+            setCreating(false);
+          }}
+        />
+      )}
 
       {error && <p className="error">Could not load data: {error}</p>}
       {view === "public" && <PublicData seed={seed} />}

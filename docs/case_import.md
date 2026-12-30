@@ -35,6 +35,17 @@ The app needs no information that identifies a person or a lawsuit, so the check
 
 A firm's own stage names can be mapped onto the app's three, for example *Phase 2 → discovery*. Common ones are understood without a mapping: pleadings (filed); fact discovery, expert discovery and depositions (discovery); settlement, mediation and negotiation (settlement_talks).
 
+## On the dashboard
+
+To start a firm of your own, press **+ New firm** beside the firm picker (use a made-up name).
+
+Each firm you may change (your own; every firm for the admin) has an **Import** sub-tab:
+
+1. **Download the template** if you need one, fill it in, and save it as CSV.
+2. **Pick the file.** It is checked straight away; nothing is saved.
+3. **Fix what it reports.** Errors are listed by line and column. If your stage names aren't recognized, a small form asks which of the app's stages each one means; choose, then **Check again**.
+4. Look over the warnings and the 20-row preview, then press **Import N cases**. Every row is saved, or none. The firm's figures reload at once.
+
 ## Through the API
 
 - `GET /import/template.csv` downloads the template.

@@ -4,6 +4,7 @@ import type {
   LendingRange,
   ProposalReview,
   CaseExplanation,
+  ImportResult,
   SignIn,
   SignedInUser,
   ScreenReport,
@@ -26,8 +27,12 @@ import type {
   Valuation,
 } from "./types";
 
+// In development the dashboard (port 5173) calls the API on port 8000. A production build is served by the API
+// itself (app/dashboard.py), so it calls its own address: "" makes every request relative, which is what lets
+// one tunnel address carry both.
 const BASE_URL: string =
-  import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
+  import.meta.env.VITE_API_URL ??
+  (import.meta.env.PROD ? "" : "http://127.0.0.1:8000");
 
 // The API reports errors two ways: a plain message, or (for invalid input)
 // a list of problems. This turns either into one readable string.
@@ -85,7 +90,9 @@ async function request(path: string, init: RequestInit = {}): Promise<Response> 
       headers: { ...authHeaders(), ...(init.headers as Record<string, string> | undefined) },
     });
   } catch {
-    throw new Error(`Could not reach the API at ${BASE_URL}. Is it running?`);
+    throw new Error(
+      `Could not reach the API at ${BASE_URL || window.location.origin}. Is it running?`,
+    );
   }
   if (!response.ok) {
     const body: unknown = await response.json().catch(() => null);
@@ -198,3 +205,28 @@ export const modelStudyReportPath = "/model-study/report.pdf";
 // The per-case view: why a case is worth what it is, and how much the loan leans on it.
 export const getCaseExplanation = (firmId: number, caseId: number) =>
   get<CaseExplanation>(`/firms/${firmId}/cases/${caseId}/explain`);
+
+// The CSV import (docs/case_import.md): check a file, and save it only when asked.
+export const importTemplatePath = "/import/template.csv";
+export const importCases = (firmId: number, csv: string, stageNames: Record<string, string>, save: boolean) =>
+  post<ImportResult>(`/firms/${firmId}/import`, { csv, stage_names: stageNames, save });
+
+// A new firm and its loan. The maturity date, when given, is set on the new loan straight after.
+export async function createFirm(body: {
+  name: string;
+  state: string;
+  commitment_amount: string;
+  outstanding_balance: string;
+  maturity_date: string | null;
+}): Promise<FirmDetail> {
+  const { maturity_date, ...firm } = body;
+  const created = await post<FirmDetail>("/firms", firm);
+  if (maturity_date) {
+    await request(`/firms/${created.id}/facility`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ maturity_date }),
+    });
+  }
+  return created;
+}

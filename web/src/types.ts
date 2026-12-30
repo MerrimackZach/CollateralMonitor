@@ -723,3 +723,34 @@ export interface SignIn {
   expires_at: string;
   user: SignedInUser;
 }
+
+// The CSV import (docs/case_import.md): POST /firms/{id}/import.
+export interface ImportIssue {
+  line: number; // the spreadsheet's line; 1 is the header, 0 the whole file
+  column: string | null;
+  message: string;
+}
+
+export interface ImportPreviewRow {
+  line: number;
+  case_type: string;
+  stage: string;
+  filed_date: string;
+  projected_fee: string;
+  jurisdiction: string;
+  reference: string | null;
+  mdl_docket: string | null;
+  fee_share: string;
+  stage_date: string | null;
+}
+
+export interface ImportResult {
+  ok: boolean;
+  saved: boolean;
+  cases: number;
+  imported: number;
+  columns: Record<string, string>;
+  errors: ImportIssue[];
+  warnings: ImportIssue[];
+  preview: ImportPreviewRow[];
+}

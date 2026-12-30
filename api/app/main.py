@@ -12,6 +12,7 @@ from app.auth import router as auth_router
 from app.cases import router as cases_router
 from app.compare_routes import router as compare_router
 from app.concentration import router as concentration_router
+from app.dashboard import mount_dashboard
 from app.deps import SessionDep, get_firm_or_404
 from app.import_routes import router as import_router
 from app.lending_range import router as lending_range_router
@@ -116,3 +117,7 @@ def list_cases(
         query = query.where(Case.jurisdiction == jurisdiction)
     query = query.order_by(Case.id).limit(limit).offset(offset)
     return session.scalars(query).all()
+
+
+# Last, so every API address above is matched first: the built dashboard, when WEB_DIST_DIR points at it.
+mount_dashboard(app)
