@@ -6,6 +6,7 @@ from sqlalchemy import func, select
 from app.aging import router as aging_router
 from app.analytics import router as analytics_router
 from app.assumption_routes import router as assumption_router
+from app.audit_routes import router as audit_router
 from app.auth import CurrentUser, check_firm_access, current_user, visible_firms
 from app.auth import router as auth_router
 from app.cases import router as cases_router
@@ -62,6 +63,7 @@ app.include_router(stress_router, dependencies=PROTECTED)
 app.include_router(sensitivity_router, dependencies=PROTECTED)
 app.include_router(screening_router, dependencies=PROTECTED)
 app.include_router(model_study_router, dependencies=PROTECTED)
+app.include_router(audit_router, dependencies=PROTECTED)
 
 
 @app.get("/health")

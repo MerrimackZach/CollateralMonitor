@@ -20,7 +20,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import Select, or_, select
 from sqlalchemy.orm import Session
 
-from app import security
+from app import audit, security
 from app.deps import SessionDep
 from app.models import Firm, User
 from app.settings import auth_secret
@@ -91,11 +91,20 @@ def check_firm_access(request: Request, user: CurrentUser, session: SessionDep) 
     firm = session.get(Firm, int(raw))
     if firm is None:
         return  # the endpoint answers its own 404
-    if not can_see(user, firm):
-        raise HTTPException(status_code=404, detail=f"Firm {raw} not found")
     writing = request.method not in READ_METHODS and not request.url.path.endswith(READ_ONLY_POSTS)
+    action = "change" if writing else "read"
+
+    def log(outcome: str) -> None:
+        audit.record(user.email, action, outcome, user_id=user.id, firm_id=firm.id,
+                     detail=f"{request.method} {request.url.path}")
+
+    if not can_see(user, firm):
+        log("denied")
+        raise HTTPException(status_code=404, detail=f"Firm {raw} not found")
     if writing and not can_change(user, firm):
+        log("denied")
         raise HTTPException(status_code=403, detail="The demo firms are read-only; create your own firm to edit")
+    log("allowed")
 
 
 # ---------- the sign-in endpoints ----------
@@ -134,15 +143,21 @@ def login(body: LoginIn, session: SessionDep) -> TokenOut:
     email = normalize_email(body.email)
     wait = limiter.wait_seconds(email)
     if wait:
-        raise HTTPException(status_code=429, detail=f"Too many failed sign-ins; try again in {wait} seconds",
-                            headers={"Retry-After": str(wait)})
+        audit.record(email, "sign-in", "paused")
+        minutes = max(1, round(wait / 60))
+        raise HTTPException(
+            status_code=429, headers={"Retry-After": str(wait)},
+            detail=f"Sign-in is paused for this email for about {minutes} minute{'s' * (minutes != 1)} after "
+                   "5 failed attempts. Until then even the right password is refused.")
     user = session.scalar(select(User).where(User.email == email))
     # Check a password even for an unknown email, so both take the same time.
     ok = security.verify_password(body.password, user.password_hash if user else security.DUMMY_HASH)
     if user is None or not ok or not user.active:
         limiter.failed(email)
+        audit.record(email, "sign-in", "failed", user_id=user.id if user else None)
         raise _unauthorized("Wrong email or password")  # the same words either way
     limiter.succeeded(email)
+    audit.record(email, "sign-in", "allowed", user_id=user.id)
     token, expires = security.make_token(user.id, user.password_hash, auth_secret())
     return TokenOut(token=token, expires_at=datetime.fromtimestamp(expires, UTC), user=_user_out(user))
 

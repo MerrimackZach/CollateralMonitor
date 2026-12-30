@@ -31,6 +31,25 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
+class AuditEvent(Base):
+    """One entry in the audit log (docs/security_plan.md, step 3): who did what to which firm, and when.
+
+    The user is kept as an id and an email with no foreign key, so the log is written on its own connection
+    the moment something happens, and an entry outlives any change to the account.
+    """
+
+    __tablename__ = "audit_events"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)
+    user_id: Mapped[int | None] = mapped_column(nullable=True)
+    email: Mapped[str] = mapped_column(String(254))
+    action: Mapped[str] = mapped_column(String(40))  # read, change, sign-in, purge
+    firm_id: Mapped[int | None] = mapped_column(nullable=True, index=True)
+    outcome: Mapped[str] = mapped_column(String(40))  # allowed, denied, failed, done
+    detail: Mapped[str] = mapped_column(String(300), default="")  # the method and address, never data
+
+
 class Firm(Base):
     """A law firm that borrows."""
 

@@ -822,3 +822,12 @@ Track A (verification) is complete. Next is Track B: public court data sources a
 - **Tests:** a walk over every route proving each needs a sign-in, plus isolation, read-only demo firms, admin-only actions, expired and forged tokens, the sign-in limit, and the account command.
 
 **Testing:** 745 passing tests.
+
+### Security step 3: audit log and deletion
+
+**Done** ([docs/security_plan.md](docs/security_plan.md))
+- **Audit log:** every request that names a firm (allowed or denied), every sign-in (never the password) and every purge, written and committed at once on its own connection. `python -m app.audit`, or `GET /audit` for the admin.
+- **Purge:** `python -m app.firm_purge <id> --yes` deletes everything held for a firm in one transaction and logs it. A dry run comes first, and demo firms are refused.
+- **A clearer lockout message** after five failed sign-ins.
+
+**Testing:** 753 passing tests.
