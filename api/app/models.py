@@ -184,6 +184,7 @@ class AssumptionVersion(Base):
     k_timing: Mapped[str | None] = mapped_column(String(10))
     k_recovery: Mapped[str | None] = mapped_column(String(10))
     cells: Mapped[list] = mapped_column(JSON)  # engine.assumptions.cells_to_json, plus how each was reached
+    proposed_by: Mapped[str | None] = mapped_column(String(254))  # the account that proposed it from the app
     decided_by: Mapped[str | None] = mapped_column(String(100))  # typed in: the app has no sign-in yet
     decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     reason: Mapped[str | None] = mapped_column(Text)
