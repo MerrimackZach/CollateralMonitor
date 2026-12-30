@@ -107,7 +107,8 @@ Built before any real data arrives ([security_plan.md](security_plan.md)):
 
 ## Where to find things
 
-- [README](../README.md): quick start, architecture, and the build log, day by day.
+- [README](../README.md): the full guide, from the finance to the math to every part of the code, and how to run it.
+- [build_log.md](build_log.md): the day-by-day history.
 - [assumptions.md](assumptions.md): every number the model uses.
 - Studies, each with its plan: [public-data validation](public_data_validation.md), [backtest](backtest.md), [recalibration](recalibration.md), [stress tests](stress_tests.md), [borrowing base](borrowing_base.md), [assumption ranges](assumption_ranges.md), [the 300-firm study](firm_study.md).
 - Features: [screening](screening.md), [per-case view](per_case_view.md), [CSV import](case_import.md), [security](security_plan.md).
