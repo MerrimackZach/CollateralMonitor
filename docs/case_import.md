@@ -35,6 +35,13 @@ The app needs no information that identifies a person or a lawsuit, so the check
 
 A firm's own stage names can be mapped onto the app's three, for example *Phase 2 → discovery*. Common ones are understood without a mapping: pleadings (filed); fact discovery, expert discovery and depositions (discovery); settlement, mediation and negotiation (settlement_talks).
 
+## Through the API
+
+- `GET /import/template.csv` downloads the template.
+- `POST /firms/{id}/import` with `{"csv": "<the file's text>", "stage_names": {"Phase 2": "discovery"}, "save": false}` checks the file and returns every error and warning, how each header was read, and the first 20 rows as they would be saved. Nothing is saved.
+- The same call with `"save": true` saves the cases, every row or none, only if there are no errors. Saving is recorded in the audit log.
+- Analysts can import only into their own firms; the demo firms are read-only. References are unique within a firm, whatever their capitalization.
+
 ## Limits
 
 At most 5,000 cases and 2 MB per file.

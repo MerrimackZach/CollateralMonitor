@@ -843,3 +843,12 @@ Track A (verification) is complete. Next is Track B: public court data sources a
 - A template: `docs/case_import_template.csv`.
 
 **Testing:** 776 passing tests.
+
+### CSV import, step 2: the API
+
+**Done** ([docs/case_import.md](docs/case_import.md))
+- `POST /firms/{id}/import` checks a file first and saves only with `"save": true` and no errors, every row or none. The reply holds every error and warning, how each header was read, and a 20-row preview.
+- Cases gain `reference` (the firm's own code, unique within the firm, ignoring capitalization) and `stage_date`, through a migration.
+- `GET /import/template.csv`. Each saved import is recorded in the audit log, and only a firm's owner (or the admin) can import into it.
+
+**Testing:** 785 passing tests.

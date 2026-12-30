@@ -106,6 +106,10 @@ class Case(Base):
     mdl_docket: Mapped[str | None] = mapped_column(String(10))  # mass torts only, like 2738
     # The firm's share of the fee after referral or co-counsel splits (1 = keeps it all)
     fee_share: Mapped[Decimal] = mapped_column(Numeric(5, 4), default=Decimal(1), server_default="1")
+    # The firm's own short code for the case (never a court number), unique within the firm (docs/case_import.md)
+    reference: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    # When the case entered its current stage, if the firm said
+    stage_date: Mapped[date | None] = mapped_column(Date, nullable=True)
 
     firm: Mapped["Firm"] = relationship(back_populates="cases")
 

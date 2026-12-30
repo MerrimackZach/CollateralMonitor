@@ -49,6 +49,8 @@ class CaseOut(BaseModel):
     jurisdiction: str
     mdl_docket: str | None = None
     fee_share: Decimal  # the firm's share of the fee after any referral or co-counsel split
+    reference: str | None = None  # the firm's own code for the case (docs/case_import.md)
+    stage_date: date | None = None  # when it entered its current stage
 
 
 class TypeValuationOut(BaseModel):
