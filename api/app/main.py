@@ -1,11 +1,13 @@
 """FastAPI application: the web layer over the engine."""
-from fastapi import FastAPI, Query
+from fastapi import Depends, FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import func, select
 
 from app.aging import router as aging_router
 from app.analytics import router as analytics_router
 from app.assumption_routes import router as assumption_router
+from app.auth import CurrentUser, check_firm_access, current_user, visible_firms
+from app.auth import router as auth_router
 from app.cases import router as cases_router
 from app.compare_routes import router as compare_router
 from app.concentration import router as concentration_router
@@ -39,22 +41,27 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(analytics_router)
-app.include_router(concentration_router)
-app.include_router(aging_router)
-app.include_router(writes_router)
-app.include_router(cases_router)
-app.include_router(report_router)
-app.include_router(public_data_router)
-app.include_router(compare_router)
-app.include_router(mdl_tracker_router)
-app.include_router(pipeline_router)
-app.include_router(assumption_router)
-app.include_router(lending_range_router)
-app.include_router(stress_router)
-app.include_router(sensitivity_router)
-app.include_router(screening_router)
-app.include_router(model_study_router)
+# Every endpoint needs a signed-in user, and any address with a {firm_id} is checked against what that user may
+# see and change (app/auth.py, docs/security_plan.md). Only /health, /auth/login and the API docs are open.
+PROTECTED = [Depends(current_user), Depends(check_firm_access)]
+
+app.include_router(auth_router)  # open: this is where a token comes from
+app.include_router(analytics_router, dependencies=PROTECTED)
+app.include_router(concentration_router, dependencies=PROTECTED)
+app.include_router(aging_router, dependencies=PROTECTED)
+app.include_router(writes_router, dependencies=PROTECTED)
+app.include_router(cases_router, dependencies=PROTECTED)
+app.include_router(report_router, dependencies=PROTECTED)
+app.include_router(public_data_router, dependencies=PROTECTED)
+app.include_router(compare_router, dependencies=PROTECTED)
+app.include_router(mdl_tracker_router, dependencies=PROTECTED)
+app.include_router(pipeline_router, dependencies=PROTECTED)
+app.include_router(assumption_router, dependencies=PROTECTED)
+app.include_router(lending_range_router, dependencies=PROTECTED)
+app.include_router(stress_router, dependencies=PROTECTED)
+app.include_router(sensitivity_router, dependencies=PROTECTED)
+app.include_router(screening_router, dependencies=PROTECTED)
+app.include_router(model_study_router, dependencies=PROTECTED)
 
 
 @app.get("/health")
@@ -62,12 +69,13 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.get("/firms", response_model=list[FirmOut])
-def list_firms(session: SessionDep):
-    return session.scalars(select(Firm).order_by(Firm.name)).all()
+@app.get("/firms", response_model=list[FirmOut], dependencies=PROTECTED)
+def list_firms(session: SessionDep, user: CurrentUser):
+    """The firms this user may see: their own and the demo firms (an admin sees all)."""
+    return session.scalars(visible_firms(user).order_by(Firm.name)).all()
 
 
-@app.get("/firms/{firm_id}", response_model=FirmDetail)
+@app.get("/firms/{firm_id}", response_model=FirmDetail, dependencies=PROTECTED)
 def get_firm(firm_id: int, session: SessionDep):
     firm = get_firm_or_404(session, firm_id)
     case_count = session.scalar(
@@ -78,12 +86,13 @@ def get_firm(firm_id: int, session: SessionDep):
         id=firm.id,
         name=firm.name,
         state=firm.state,
+        demo=firm.demo,
         case_count=case_count,
         facility=FacilityOut.model_validate(facility) if facility else None,
     )
 
 
-@app.get("/firms/{firm_id}/cases", response_model=list[CaseOut])
+@app.get("/firms/{firm_id}/cases", response_model=list[CaseOut], dependencies=PROTECTED)
 def list_cases(
     firm_id: int,
     session: SessionDep,

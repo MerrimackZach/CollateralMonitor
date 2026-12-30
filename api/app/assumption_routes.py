@@ -5,11 +5,12 @@ the app has no sign-in yet.
 """
 from datetime import date, datetime
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
 from app import assumptions
+from app.auth import CurrentUser, require_admin, visible_firm_names
 from app.deps import SessionDep
 from app.models import AssumptionVersion
 from app.proposal_review import NAMES_NOTE, ProposalReview, review_version
@@ -63,15 +64,17 @@ def list_versions(session: SessionDep):
 
 
 @router.get("/{version_id}/review", response_model=ProposalReview)
-def get_review(version_id: int, session: SessionDep):
+def get_review(version_id: int, session: SessionDep, user: CurrentUser):
     try:
         version = assumptions.get_version(session, version_id)
-        return review_version(session, version, assumptions.in_force(session).id)
+        # Each firm's before-and-after, for the firms this user may see only
+        return review_version(session, version, assumptions.in_force(session).id,
+                              firm_names=visible_firm_names(session, user))
     except (LookupError, ValueError) as exc:
         raise _errors(exc) from None
 
 
-@router.post("/{version_id}/approve", response_model=VersionOut)
+@router.post("/{version_id}/approve", response_model=VersionOut, dependencies=[Depends(require_admin)])
 def approve_version(version_id: int, decision: DecisionIn, session: SessionDep):
     try:
         version, _ = assumptions.approve(session, version_id, decision.decided_by, decision.reason)
@@ -81,7 +84,7 @@ def approve_version(version_id: int, decision: DecisionIn, session: SessionDep):
     return _out(version, version.id)
 
 
-@router.post("/{version_id}/reject", response_model=VersionOut)
+@router.post("/{version_id}/reject", response_model=VersionOut, dependencies=[Depends(require_admin)])
 def reject_version(version_id: int, decision: DecisionIn, session: SessionDep):
     try:
         version = assumptions.reject(session, version_id, decision.decided_by, decision.reason)

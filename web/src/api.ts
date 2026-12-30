@@ -4,6 +4,8 @@ import type {
   LendingRange,
   ProposalReview,
   CaseExplanation,
+  SignIn,
+  SignedInUser,
   ScreenReport,
   ScreenRequest,
   SensitivityReport,
@@ -40,18 +42,87 @@ function describeError(status: number, body: unknown): string {
   return `Request failed with status ${status}`;
 }
 
-async function get<T>(path: string): Promise<T> {
+// ---------- sign-in (docs/security_plan.md) ----------
+// The token lives in sessionStorage: it survives a page reload but is gone when the tab closes, and it is sent
+// only to the API, in the Authorization header. On a 401 it is dropped and the app shows the sign-in screen.
+
+const TOKEN_KEY = "collateral-monitor-token";
+export const SIGNED_OUT_EVENT = "collateral-monitor-signed-out";
+
+function storage(): Storage | null {
+  try {
+    return window.sessionStorage;
+  } catch {
+    return null; // some browsers block storage; then the sign-in lasts until the page reloads
+  }
+}
+
+let memoryToken: string | null = null;
+
+export function getToken(): string | null {
+  return storage()?.getItem(TOKEN_KEY) ?? memoryToken;
+}
+
+export function setToken(token: string | null): void {
+  memoryToken = token;
+  const s = storage();
+  if (!s) return;
+  if (token) s.setItem(TOKEN_KEY, token);
+  else s.removeItem(TOKEN_KEY);
+}
+
+function authHeaders(): Record<string, string> {
+  const token = getToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+// One place every request goes through: adds the token, turns errors into messages, and signs out on a 401.
+async function request(path: string, init: RequestInit = {}): Promise<Response> {
   let response: Response;
   try {
-    response = await fetch(`${BASE_URL}${path}`);
+    response = await fetch(`${BASE_URL}${path}`, {
+      ...init,
+      headers: { ...authHeaders(), ...(init.headers as Record<string, string> | undefined) },
+    });
   } catch {
     throw new Error(`Could not reach the API at ${BASE_URL}. Is it running?`);
   }
   if (!response.ok) {
     const body: unknown = await response.json().catch(() => null);
+    if (response.status === 401 && path !== "/auth/login") {
+      setToken(null);
+      window.dispatchEvent(new Event(SIGNED_OUT_EVENT));
+    }
     throw new Error(describeError(response.status, body));
   }
-  return (await response.json()) as T;
+  return response;
+}
+
+async function get<T>(path: string): Promise<T> {
+  return (await (await request(path)).json()) as T;
+}
+
+export const signIn = async (email: string, password: string): Promise<SignIn> => {
+  const result = await post<SignIn>("/auth/login", { email, password });
+  setToken(result.token);
+  return result;
+};
+export const getMe = () => get<SignedInUser>("/auth/me");
+export const signOut = () => setToken(null); // the token is only in this tab; dropping it signs out
+
+// PDFs: a plain link can't carry the token, so fetch the file with it and hand the browser a download.
+export async function downloadFile(path: string, fallbackName: string): Promise<void> {
+  const response = await request(path);
+  const disposition = response.headers.get("Content-Disposition") ?? "";
+  const name = /filename="([^"]+)"/.exec(disposition)?.[1] ?? fallbackName;
+  const url = URL.createObjectURL(await response.blob());
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export const listFirms = () => get<Firm[]>("/firms");
@@ -78,27 +149,18 @@ export const getSimulation = (id: number, params: Record<string, number>) => {
 
 // The PDF summary is a download, not JSON, so the dashboard links to it
 // instead of fetching it. The API sends it as an attachment with a file name.
-export const reportUrl = (id: number) => `${BASE_URL}/firms/${id}/report.pdf`;
+export const reportPath = (id: number) => `/firms/${id}/report.pdf`;
 
 // Public court data (Track B): the results, and the PDF report as a download.
 export const getPublicData = () => get<PublicData>("/public-data");
-export const publicReportUrl = () => `${BASE_URL}/public-data/report.pdf`;
+export const publicReportPath = "/public-data/report.pdf";
 
 async function post<T>(path: string, body: unknown): Promise<T> {
-  let response: Response;
-  try {
-    response = await fetch(`${BASE_URL}${path}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-  } catch {
-    throw new Error(`Could not reach the API at ${BASE_URL}. Is it running?`);
-  }
-  if (!response.ok) {
-    const data: unknown = await response.json().catch(() => null);
-    throw new Error(describeError(response.status, data));
-  }
+  const response = await request(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
   return (await response.json()) as T;
 }
 
@@ -131,7 +193,7 @@ export const getSensitivity = (id: number) => get<SensitivityReport>(`/firms/${i
 export const screenCase = (id: number, body: ScreenRequest) => post<ScreenReport>(`/firms/${id}/screen`, body);
 
 // The model study PDF (assumption ranges and the synthetic firm study): a download, like the other reports.
-export const modelStudyReportUrl = () => `${BASE_URL}/model-study/report.pdf`;
+export const modelStudyReportPath = "/model-study/report.pdf";
 
 // The per-case view: why a case is worth what it is, and how much the loan leans on it.
 export const getCaseExplanation = (firmId: number, caseId: number) =>

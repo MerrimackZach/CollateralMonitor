@@ -4,11 +4,12 @@ GET  /public/pipeline          sources with real counts and freshness, plus the 
 POST /public/pipeline/refresh  start a refresh (runs in the background; poll GET for progress)
 """
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 from sqlalchemy import func, select
 
 import app.pipeline as pipeline
+from app.auth import CurrentUser, require_admin, visible_firms
 from app.compare_routes import public_cases
 from app.deps import SessionDep
 from app.models import Case, Firm
@@ -71,16 +72,18 @@ def _public_case_count() -> int:
 
 
 @router.get("", response_model=PipelineOut)
-def get_pipeline(session: SessionDep) -> PipelineOut:
-    cases = session.scalar(select(func.count()).select_from(Case)) or 0
-    firms = session.scalar(select(func.count()).select_from(Firm)) or 0
+def get_pipeline(session: SessionDep, user: CurrentUser) -> PipelineOut:
+    # Counts of the firms and cases this user may see, so other users' portfolios stay invisible
+    seen = visible_firms(user).with_only_columns(Firm.id).subquery()
+    cases = session.scalar(select(func.count()).select_from(Case).where(Case.firm_id.in_(select(seen.c.id)))) or 0
+    firms = session.scalar(select(func.count()).select_from(seen)) or 0
     return PipelineOut(
         sources=[Source(**s) for s in pipeline.sources(cases, firms, _public_case_count())],
         refresh=RefreshState(**pipeline.refresh_state()),
     )
 
 
-@router.post("/refresh", response_model=RefreshState, status_code=202)
+@router.post("/refresh", response_model=RefreshState, status_code=202, dependencies=[Depends(require_admin)])
 def post_refresh() -> RefreshState:
     pipeline.start_refresh(background=BACKGROUND)
     return RefreshState(**pipeline.refresh_state())

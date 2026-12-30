@@ -5,6 +5,7 @@ export interface Firm {
   id: number;
   name: string;
   state: string;
+  demo: boolean; // a synthetic demo firm: read-only for analysts
 }
 
 export interface Facility {
@@ -709,3 +710,16 @@ export interface CaseExplanation {
 
 // What a case table hands to its Explain button: the case's id, and which list it is in.
 export type ExplainHandler = (caseId: number, which: string) => void;
+
+// Sign-in (docs/security_plan.md): POST /auth/login and GET /auth/me.
+export interface SignedInUser {
+  id: number;
+  email: string;
+  role: "admin" | "analyst";
+}
+
+export interface SignIn {
+  token: string;
+  expires_at: string;
+  user: SignedInUser;
+}

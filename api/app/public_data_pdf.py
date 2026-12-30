@@ -413,7 +413,8 @@ def _footer(canvas, doc) -> None:
     canvas.restoreState()
 
 
-def gather_firms(session) -> list[FirmRevaluation]:
+def gather_firms(session, names: list[str] | None = None) -> list[FirmRevaluation]:
+    """Each firm (or only `names`, the signed-in user's) re-valued under the public-data what-ifs."""
     from sqlalchemy import select
 
     from app.models import Firm
@@ -425,6 +426,8 @@ def gather_firms(session) -> list[FirmRevaluation]:
     scenarios = build_scenarios(load_public_inputs(OUTPUT), LOOKUP)
     firms = []
     for name in session.scalars(select(Firm.name).order_by(Firm.name)).all():
+        if names is not None and name not in names:
+            continue
         terms = load_facility_terms(session, name)
         firms.append(FirmRevaluation(name, terms.min_coverage_ratio, firm_results(session, name, scenarios)))
     return firms

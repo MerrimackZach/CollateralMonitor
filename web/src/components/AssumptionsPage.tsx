@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { decideVersion, getProposalReview, modelStudyReportUrl } from "../api";
+import { decideVersion, getProposalReview, modelStudyReportPath } from "../api";
+import { useIsAdmin } from "../session";
+import { DownloadButton } from "./DownloadButton";
 import { formatMoney, formatPercent, label } from "../format";
 import type { AssumptionVersion, CellChange, FirmReview, ProposalReview } from "../types";
 
@@ -90,6 +92,7 @@ function FirmCard({ f }: { f: FirmReview }) {
 }
 
 function Decision({ review, onDecided }: { review: ProposalReview; onDecided: () => void }) {
+  const isAdmin = useIsAdmin();
   const [name, setName] = useState("");
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -112,6 +115,15 @@ function Decision({ review, onDecided }: { review: ProposalReview; onDecided: ()
       .catch((e: Error) => setError(e.message)) // the API's own words: out of date, missing reason, ...
       .finally(() => setBusy(false));
   };
+
+  if (!isAdmin) {
+    return (
+      <div className="decision">
+        <h4>Decide</h4>
+        <p className="muted">Only an admin can approve or reject a version.</p>
+      </div>
+    );
+  }
 
   return (
     <div className="decision">
@@ -168,9 +180,7 @@ export function AssumptionsPage({ versions, onDecided }: { versions: AssumptionV
       <p className="muted">
         What if these values are wrong, and what drives a portfolio's risk? The model study answers both, with
         assumption ranges on the demo firms and a study of 300 synthetic firms (docs/firm_study.md).{" "}
-        <a className="export-btn" href={modelStudyReportUrl()}>
-          Export model study PDF
-        </a>
+        <DownloadButton path={modelStudyReportPath} filename="model-study.pdf" label="Export model study PDF" />
       </p>
 
       {waiting === null ? (

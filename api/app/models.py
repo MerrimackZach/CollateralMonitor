@@ -3,6 +3,7 @@ from decimal import Decimal
 
 from sqlalchemy import (
     JSON,
+    Boolean,
     Date,
     DateTime,
     ForeignKey,
@@ -10,10 +11,24 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
+
+
+class User(Base):
+    """Someone who can sign in (docs/security_plan.md). Passwords are stored only as scrypt hashes."""
+
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(254), unique=True)
+    password_hash: Mapped[str] = mapped_column(String(200))
+    role: Mapped[str] = mapped_column(String(20))  # "admin" or "analyst"
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
 class Firm(Base):
@@ -24,6 +39,14 @@ class Firm(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(200), unique=True)
     state: Mapped[str] = mapped_column(String(2))
+    # Who entered it. None for the synthetic demo firms, which every user can read and only admins change.
+    owner_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), nullable=True,
+                                                 index=True)
+
+    @property
+    def demo(self) -> bool:
+        """A synthetic demo firm: no owner, readable by everyone."""
+        return self.owner_id is None
 
     facilities: Mapped[list["Facility"]] = relationship(back_populates="firm")
     cases: Mapped[list["Case"]] = relationship(back_populates="firm")

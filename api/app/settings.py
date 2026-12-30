@@ -54,6 +54,15 @@ class MissingSecret(RuntimeError):
     """No database password anywhere: the app won't fall back to a default one."""
 
 
+def auth_secret() -> str:
+    """The key that signs sign-in tokens (AUTH_SECRET). No default: a known key would let anyone make tokens."""
+    secret = os.getenv("AUTH_SECRET")
+    if not secret:
+        raise MissingSecret("No AUTH_SECRET. Add one to .env in the repo root (see .env.example and "
+                            "docs/security_plan.md).")
+    return secret
+
+
 def database_url() -> str:
     """DATABASE_URL if set; otherwise built from POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB,
     POSTGRES_HOST and POSTGRES_PORT. There is no default password."""

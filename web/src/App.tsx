@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
-import { listAssumptionVersions, listFirms } from "./api";
+import { getMe, getToken, listAssumptionVersions, listFirms, SIGNED_OUT_EVENT, signOut } from "./api";
 import { AssumptionsPage } from "./components/AssumptionsPage";
 import { DataRing } from "./components/DataRing";
 import { FirmPanel } from "./components/FirmPanel";
 import { MdlTracker } from "./components/MdlTracker";
 import { PublicData } from "./components/PublicData";
-import type { AssumptionVersion, CaseSeed, Firm } from "./types";
+import { SignIn } from "./components/SignIn";
+import { SignedInContext } from "./session";
+import type { AssumptionVersion, CaseSeed, Firm, SignedInUser } from "./types";
 import { usePipeline } from "./usePipeline";
 import "./App.css";
 
@@ -17,7 +19,59 @@ const VIEWS: { id: View; label: string }[] = [
   { id: "assumptions", label: "Assumptions" },
 ];
 
+// Signed in or not (docs/security_plan.md): the sign-in screen, or the dashboard for that user.
 function App() {
+  const [user, setUser] = useState<SignedInUser | null>(null);
+  const [checking, setChecking] = useState(() => getToken() !== null); // a token from before a reload
+  const [notice, setNotice] = useState<string | undefined>(undefined);
+
+  // Any request answered 401 (expired or cancelled sign-in) drops the token and lands here.
+  useEffect(() => {
+    const signedOut = () => {
+      setUser(null);
+      setNotice("Your sign-in ended. Sign in again to continue.");
+    };
+    window.addEventListener(SIGNED_OUT_EVENT, signedOut);
+    return () => window.removeEventListener(SIGNED_OUT_EVENT, signedOut);
+  }, []);
+
+  // After a page reload, check whether the saved token still works.
+  useEffect(() => {
+    if (getToken() === null) return;
+    getMe()
+      .then(setUser)
+      .catch(() => undefined) // not valid any more: show the sign-in screen
+      .finally(() => setChecking(false));
+  }, []);
+
+  if (checking) return <main className="app">Checking your sign-in…</main>;
+  if (user === null) {
+    return (
+      <SignIn
+        notice={notice}
+        onSignedIn={(u) => {
+          setUser(u);
+          setNotice(undefined);
+        }}
+      />
+    );
+  }
+  return (
+    <SignedInContext.Provider value={user}>
+      <Dashboard
+        key={user.id}
+        user={user}
+        onSignOut={() => {
+          signOut();
+          setUser(null);
+          setNotice(undefined);
+        }}
+      />
+    </SignedInContext.Provider>
+  );
+}
+
+function Dashboard({ user, onSignOut }: { user: SignedInUser; onSignOut: () => void }) {
   const [firms, setFirms] = useState<Firm[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -59,7 +113,17 @@ function App() {
           <h1>Litigation Portfolio Collateral Monitor</h1>
           <p className="subtitle">Synthetic data only</p>
         </div>
-        <DataRing view={pipeline} />
+        <div className="head-right">
+          <DataRing view={pipeline} />
+          <div className="signed-in">
+            <span>
+              {user.email} <span className="role-badge">{user.role}</span>
+            </span>
+            <button type="button" className="cmp-row-btn" onClick={onSignOut}>
+              Sign out
+            </button>
+          </div>
+        </div>
       </header>
 
       {/* Tabs on the left; the firm picker on the right, shared by every view that shows a firm. */}
@@ -86,7 +150,7 @@ function App() {
             <select value={selectedId ?? ""} onChange={(e) => setSelectedId(Number(e.target.value))}>
               {firms.map((f) => (
                 <option key={f.id} value={f.id}>
-                  {f.name}
+                  {f.demo && user.role !== "admin" ? `${f.name} (demo, read-only)` : f.name}
                 </option>
               ))}
             </select>

@@ -382,8 +382,9 @@ def demo_ranges(name: str, cases, terms, model) -> DemoRanges:
     return DemoRanges(name, float(terms.outstanding), **runs)
 
 
-def gather_demo_ranges(session) -> tuple[list[DemoRanges], int]:
-    """Every firm with a loan and at least one case, under the version in force; and that version's number."""
+def gather_demo_ranges(session, names: list[str] | None = None) -> tuple[list[DemoRanges], int]:
+    """Every firm with a loan and at least one case (or only `names`, the signed-in user's), under the version in
+    force; and that version's number."""
     from sqlalchemy import select
 
     from app import assumptions
@@ -392,9 +393,11 @@ def gather_demo_ranges(session) -> tuple[list[DemoRanges], int]:
 
     version = assumptions.in_force(session)
     model = assumptions.model_for(version)
-    names = session.scalars(select(Firm.name).join(Facility, Facility.firm_id == Firm.id).order_by(Firm.name)).all()
+    firms = session.scalars(select(Firm.name).join(Facility, Facility.firm_id == Firm.id).order_by(Firm.name)).all()
     out = []
-    for name in names:
+    for name in firms:
+        if names is not None and name not in names:
+            continue
         cases = load_case_inputs(session, name)
         if cases:
             out.append(demo_ranges(name, cases, load_facility_terms(session, name), model))

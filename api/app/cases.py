@@ -71,6 +71,7 @@ def delete_case(firm_id: int, case_id: int, session: SessionDep):
     session.delete(case)
     session.commit()
 
+
 @router.get("/{case_id}/explain", response_model=CaseExplanation)
 def explain(firm_id: int, case_id: int, session: SessionDep):
     """Why this case is worth what it is, and how much the loan leans on it (the per-case view).

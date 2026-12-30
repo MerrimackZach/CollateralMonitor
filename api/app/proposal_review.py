@@ -70,7 +70,9 @@ def _money(value: Decimal) -> str:
     return f"${value:,.0f}"
 
 
-def review_version(session: Session, version: AssumptionVersion, in_force_id: int) -> ProposalReview:
+def review_version(session: Session, version: AssumptionVersion, in_force_id: int,
+                   firm_names: list[str] | None = None) -> ProposalReview:
+    """firm_names limits the per-firm part to those firms (the signed-in user's); None means every firm."""
     if version.based_on is None:
         raise ValueError(f"Version {version.id} has no earlier version to compare with")
     before = cells_from_json(session.get(AssumptionVersion, version.based_on).cells)
@@ -94,6 +96,8 @@ def review_version(session: Session, version: AssumptionVersion, in_force_id: in
 
     firms = []
     with_loans = select(Firm).join(Facility, Facility.firm_id == Firm.id).order_by(Firm.name).distinct()
+    if firm_names is not None:
+        with_loans = with_loans.where(Firm.name.in_(firm_names))
     for firm in session.scalars(with_loans):
         cases = load_case_inputs(session, firm.name)
         terms = load_facility_terms(session, firm.name)

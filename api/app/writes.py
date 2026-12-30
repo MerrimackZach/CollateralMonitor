@@ -5,6 +5,7 @@ from fastapi import APIRouter, HTTPException
 from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
 
+from app.auth import CurrentUser
 from app.deps import SessionDep, get_firm_or_404
 from app.models import AdvanceRate, Case, ConcentrationLimit, Facility, Firm
 from app.schemas import FacilityOut, FirmDetail
@@ -15,8 +16,8 @@ router = APIRouter(tags=["write"])
 
 
 @router.post("/firms", response_model=FirmDetail, status_code=201)
-def create_firm(body: FirmCreate, session: SessionDep):
-    firm = Firm(name=body.name, state=body.state)
+def create_firm(body: FirmCreate, session: SessionDep, user: CurrentUser):
+    firm = Firm(name=body.name, state=body.state, owner_id=user.id)  # the person who enters it owns it
     session.add(firm)
     try:
         # The database enforces unique names, so two simultaneous requests
@@ -52,6 +53,7 @@ def create_firm(body: FirmCreate, session: SessionDep):
         id=firm.id,
         name=firm.name,
         state=firm.state,
+        demo=firm.demo,
         case_count=0,
         facility=FacilityOut.model_validate(facility),
     )

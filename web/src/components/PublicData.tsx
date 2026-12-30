@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { getPublicData, publicReportUrl } from "../api";
+import { getPublicData, publicReportPath } from "../api";
+import { DownloadButton } from "./DownloadButton";
 import { formatPercent, label } from "../format";
 import type { CaseSeed, PublicComparison, PublicData as PublicDataT } from "../types";
 import { CompareCase } from "./CompareCase";
@@ -72,9 +73,7 @@ export function PublicData({ seed }: { seed: { case: CaseSeed; key: number } | n
       <p className="subtitle">
         The model's assumptions against every federal civil case filed October 2021 to September 2026 (FJC
         Integrated Database) and the JPML's MDL reports.
-        <a className="export-btn" href={publicReportUrl()}>
-          Export PDF report
-        </a>
+        <DownloadButton path={publicReportPath} filename="public-data-validation.pdf" label="Export PDF report" />
       </p>
 
       <SubTabs label="Public data views" tabs={PUBLIC_VIEWS} value={view} onChange={setView} />

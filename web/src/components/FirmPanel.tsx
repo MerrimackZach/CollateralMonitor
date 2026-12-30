@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { getCovenantStatus, getFirm, reportUrl } from "../api";
+import { getCovenantStatus, getFirm, reportPath } from "../api";
+import { DownloadButton } from "./DownloadButton";
 import { HEADLINE, SYMBOL } from "../covenantWords";
 import { useFirmData } from "../useFirmData";
 import { Aging } from "./Aging";
@@ -83,9 +84,7 @@ export function FirmPanel({
         </div>
         {/* The report needs a credit facility, so only offer it when there is one. */}
         {facility !== null && (
-          <a className="export-btn" href={reportUrl(firmId)}>
-            Export PDF summary
-          </a>
+          <DownloadButton path={reportPath(firmId)} filename="firm-summary.pdf" label="Export PDF summary" />
         )}
       </div>
 

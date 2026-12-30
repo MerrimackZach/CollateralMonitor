@@ -13,6 +13,7 @@ from fastapi import APIRouter, HTTPException, Response
 from pydantic import BaseModel
 
 from app import public_data_pdf
+from app.auth import CurrentUser, visible_firm_names
 from app.deps import SessionDep
 from app.public_data_content import (
     CASE_TYPES,
@@ -138,9 +139,9 @@ def _mdls(data: PublicData) -> list[MdlOut]:
 
 
 @router.get("", response_model=PublicDataOut)
-def public_data(session: SessionDep) -> PublicDataOut:
+def public_data(session: SessionDep, user: CurrentUser) -> PublicDataOut:
     data = _load()
-    firms = public_data_pdf.gather_firms(session)
+    firms = public_data_pdf.gather_firms(session, visible_firm_names(session, user))
     typ = typical_mdl(data.mdls)
     return PublicDataOut(
         cards=[CardOut(**vars(c)) for c in summary_cards(data, firms)],
@@ -157,8 +158,8 @@ def public_data(session: SessionDep) -> PublicDataOut:
     response_class=Response,
     responses={200: {"content": {"application/pdf": {}}, "description": "The public-data validation report."}},
 )
-def public_data_report(session: SessionDep) -> Response:
-    pdf = public_data_pdf.render_public_pdf(_load(), public_data_pdf.gather_firms(session))
+def public_data_report(session: SessionDep, user: CurrentUser) -> Response:
+    pdf = public_data_pdf.render_public_pdf(_load(), public_data_pdf.gather_firms(session, visible_firm_names(session, user)))
     filename = f"public-data-validation-{date.today().isoformat()}.pdf"
     return Response(content=pdf, media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="{filename}"'})

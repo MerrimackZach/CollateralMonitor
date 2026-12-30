@@ -57,12 +57,13 @@ cp .env.example .env                           # then set POSTGRES_PASSWORD in .
 git config core.hooksPath .githooks            # turn on the hook that blocks secrets and real data
 docker compose up -d --build                   # Postgres + API; migrations run on start
 docker compose exec api python -m app.seed     # load the three demo firms
+docker compose exec api python -m app.users create you@example.com --role admin   # your sign-in
 cd web && npm ci && npm run dev                # dashboard at http://localhost:5173
 ```
 
 The API serves interactive documentation at http://localhost:8000/docs.
 
-**The database password** lives in `.env`, which Git ignores; make a strong one with `python -c "import secrets; print(secrets.token_urlsafe(24))"`. Docker Compose refuses to start without it, and every port is open to this computer only. See [docs/security_plan.md](docs/security_plan.md).
+**The database password and the sign-in signing key** live in `.env`, which Git ignores; `.env.example` shows how to make strong ones. Docker Compose refuses to start without them, every port is open to this computer only, and the dashboard asks you to sign in. See [docs/security_plan.md](docs/security_plan.md).
 
 ## Tests and CI
 
@@ -808,3 +809,16 @@ Track A (verification) is complete. Next is Track B: public court data sources a
 - `test_security_basics.py` fails on a public port, a password in tracked code, or a tracked secret or private file, and runs the real hook in a throwaway repo.
 
 **Testing:** 719 passing tests.
+
+### Security step 2: sign-in and per-firm isolation
+
+**Goal:** Let other people sign in and enter their own (pseudonymized) firms without seeing anyone else's ([docs/security_plan.md](docs/security_plan.md)).
+
+**Done**
+- **Accounts** created by the admin (`python -m app.users create`), with passwords stored only as scrypt hashes, and two roles: admin and analyst.
+- **Signed, expiring tokens** (8 hours, HMAC-SHA256 with `AUTH_SECRET`) on every endpoint except `/health`, `/auth/login` and the docs. A new password cancels old tokens, a disabled account is refused at once, and five failed sign-ins mean a wait.
+- **Per-firm isolation:** each firm records who entered it. Analysts see their own firms and the demo firms, change only their own, and get 404 for anyone else's, the same answer as a firm that doesn't exist. Lists and reports that cover several firms include only what that user may see. Approving assumptions and the MDL Refresh are admin-only.
+- **Dashboard:** a sign-in screen, the user and role in the header with Sign out, demo firms marked read-only, admin-only controls hidden, and PDF exports that carry the token.
+- **Tests:** a walk over every route proving each needs a sign-in, plus isolation, read-only demo firms, admin-only actions, expired and forged tokens, the sign-in limit, and the account command.
+
+**Testing:** 745 passing tests.

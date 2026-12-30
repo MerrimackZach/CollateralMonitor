@@ -14,6 +14,7 @@ class FirmOut(BaseModel):
     id: int
     name: str
     state: str
+    demo: bool = False  # a synthetic demo firm: read-only for analysts (docs/security_plan.md)
 
 
 class FacilityOut(BaseModel):

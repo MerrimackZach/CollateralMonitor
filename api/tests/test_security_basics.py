@@ -36,16 +36,18 @@ def test_compose_takes_the_password_from_env():
     services = compose()["services"]
     assert services["db"]["environment"]["POSTGRES_PASSWORD"].startswith("${POSTGRES_PASSWORD:?")
     assert "${POSTGRES_PASSWORD:?" in services["api"]["environment"]["DATABASE_URL"]
+    assert services["api"]["environment"]["AUTH_SECRET"].startswith("${AUTH_SECRET:?")  # no default signing key
 
 
 @needs_git
 def test_no_password_in_tracked_code():
-    """The old default, monitor:monitor, is allowed only for CI's throwaway database."""
+    """The old default user:password pair is allowed only for CI's throwaway database."""
+    old_default = "monitor" + ":" + "monitor"  # built in two pieces so this file doesn't contain it
     allowed = {".github/workflows/ci.yml"}
     for path in tracked():
         if path in allowed or not path.endswith((".py", ".ts", ".tsx", ".yml", ".yaml", ".ini", ".toml", ".json")):
             continue
-        assert "monitor:monitor" not in (REPO / path).read_text(errors="ignore"), path
+        assert old_default not in (REPO / path).read_text(errors="ignore"), path
 
 
 @needs_git
@@ -67,7 +69,8 @@ def test_gitignore_covers_them():
 
 def test_example_env_holds_no_real_password():
     values = settings.read_env_file(REPO / ".env.example")
-    assert values == {"POSTGRES_USER": "monitor", "POSTGRES_PASSWORD": "change-me", "POSTGRES_DB": "monitor"}
+    assert values == {"POSTGRES_USER": "monitor", "POSTGRES_PASSWORD": "change-me", "POSTGRES_DB": "monitor",
+                      "AUTH_SECRET": "change-me-too"}
 
 
 @pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
@@ -111,6 +114,14 @@ def test_load_never_overwrites(tmp_path, monkeypatch):
     assert settings.load_env_file(f) == ["SEC_TEST_B"]
     assert os.environ["SEC_TEST_A"] == "already-set" and os.environ["SEC_TEST_B"] == "from-file"
     monkeypatch.delenv("SEC_TEST_B")
+
+
+def test_auth_secret(monkeypatch):
+    monkeypatch.delenv("AUTH_SECRET", raising=False)
+    with pytest.raises(settings.MissingSecret):
+        settings.auth_secret()  # no default key, ever
+    monkeypatch.setenv("AUTH_SECRET", "k")
+    assert settings.auth_secret() == "k"
 
 
 def test_database_url(monkeypatch):
