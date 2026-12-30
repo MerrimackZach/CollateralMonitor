@@ -12,6 +12,15 @@ The model's assumptions live in dated versions ([recalibration.md](recalibration
 - **Every edit is visible.** Each changed cell records what it was before, so the review shows exactly what moved. Proposals and withdrawals are written to the audit log.
 - **Withdrawing.** The proposer or an admin can withdraw a proposal nobody has decided yet. A decided version never changes.
 
+## On the dashboard
+
+On the **Assumptions** tab, when no proposal is waiting:
+
+1. Press **Propose a change**. A grid shows every case type and stage with the version in force's values.
+2. Type new recovery chances (as percentages: 70 for 70%) or expected years. Changed rows are highlighted, and each shows what it was. Years measured from court data are greyed out.
+3. Write why, and press **Propose**. The usual review appears straight away: what changes, and every firm's figures before and after.
+4. An admin approves or rejects it. Until then, the person who proposed it (or an admin) can **Withdraw** it.
+
 ## Endpoints
 
 | Endpoint | Who | What |

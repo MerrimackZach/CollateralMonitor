@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
-import { decideVersion, getProposalReview, modelStudyReportPath } from "../api";
-import { useIsAdmin } from "../session";
+import { decideVersion, getProposalReview, modelStudyReportPath, withdrawVersion } from "../api";
+import { useIsAdmin, useSignedIn } from "../session";
 import { DownloadButton } from "./DownloadButton";
+import { ProposeChange } from "./ProposeChange";
 import { formatMoney, formatPercent, label } from "../format";
 import type { AssumptionVersion, CellChange, FirmReview, ProposalReview } from "../types";
 
-// The Assumptions tab (recalibration step 6b): every version, and the one waiting for a decision,
+// The Assumptions tab (recalibration step 6b): every version, the one waiting for a decision, and a form to
+// propose a change by typing new values (docs/editable_assumptions.md),
 // with everything the plan says a person must see before approving it. The rules (a written reason
 // when a borrowing base rises, no approving an out-of-date proposal) are enforced by the API;
 // this page shows them and passes on its answer.
@@ -150,8 +152,41 @@ function Decision({ review, onDecided }: { review: ProposalReview; onDecided: ()
   );
 }
 
+// Who proposed the waiting version, and a Withdraw button for them or an admin (the API checks this too).
+function Proposer({ version, onWithdrawn }: { version: AssumptionVersion; onWithdrawn: () => void }) {
+  const user = useSignedIn();
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const mayWithdraw = user !== null && (user.role === "admin" || user.email === version.proposed_by);
+
+  const withdraw = () => {
+    if (!window.confirm(`Withdraw version ${version.id}? It is deleted, and nothing changes.`)) return;
+    setBusy(true);
+    withdrawVersion(version.id)
+      .then(onWithdrawn)
+      .catch((e: Error) => setError(e.message))
+      .finally(() => setBusy(false));
+  };
+
+  return (
+    <div className="proposer">
+      <span className="muted">
+        {version.proposed_by ? `Proposed by ${version.proposed_by}` : "Proposed from court data"} on{" "}
+        {when(version.created_at)}.
+      </span>
+      {mayWithdraw && (
+        <button type="button" className="proposer-withdraw" disabled={busy} onClick={withdraw}>
+          Withdraw
+        </button>
+      )}
+      {error && <span className="error" role="alert"> {error}</span>}
+    </div>
+  );
+}
+
 export function AssumptionsPage({ versions, onDecided }: { versions: AssumptionVersion[]; onDecided: () => void }) {
   const waiting = versions.find((v) => v.status === "proposed") ?? null;
+  const inForce = versions.find((v) => v.in_force) ?? null;
   const [review, setReview] = useState<{ id: number; data: ProposalReview } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -183,8 +218,12 @@ export function AssumptionsPage({ versions, onDecided }: { versions: AssumptionV
         <DownloadButton path={modelStudyReportPath} filename="model-study.pdf" label="Export model study PDF" />
       </p>
 
+      {waiting !== null && <Proposer version={waiting} onWithdrawn={onDecided} />}
       {waiting === null ? (
-        <p className="muted">No proposal is waiting for a decision.</p>
+        <>
+          <p className="muted">No proposal is waiting for a decision.</p>
+          {inForce !== null && <ProposeChange inForce={inForce} onProposed={onDecided} />}
+        </>
       ) : error ? (
         <p className="error">Could not load the review of version {waiting.id}: {error}</p>
       ) : current === null ? (
@@ -272,7 +311,10 @@ export function AssumptionsPage({ versions, onDecided }: { versions: AssumptionV
                   {v.in_force && <span className="lr-whatif">in force</span>}
                 </td>
                 <td>{v.status}</td>
-                <td>{v.description}</td>
+                <td>
+                  {v.description}
+                  {v.proposed_by && <div className="muted">Proposed by {v.proposed_by}</div>}
+                </td>
                 <td>{v.decided_by ? `${v.decided_by}, ${when(v.decided_at)}` : "–"}</td>
                 <td>{v.reason ?? "–"}</td>
               </tr>

@@ -67,7 +67,7 @@ Each firm also gets a **one-page PDF summary** ([Alpha](docs/samples/demo-firm-a
 **Across firms:**
 - **Public data:** the model's assumptions tested against federal court records, with a PDF report, and a form to compare any case with the public cases most like it.
 - **MDL tracker:** the momentum of the large MDLs and each firm's exposure to them, with a live refresh from the court reports.
-- **Assumptions:** proposed changes to the model, shown with every firm's before and after, applied only when an admin approves them.
+- **Assumptions:** propose a change by typing new recovery chances or timing, or take one from the court-data recalibration; every firm's before and after is shown, and it applies only when an admin approves it (maker–checker).
 - **The model study PDF.**
 
 **Accounts:** sign-in, with an admin and analysts. Each analyst sees only their own firms plus three read-only demo firms (Alpha, Bravo and Charlie).
@@ -225,7 +225,7 @@ api/
   engine/       the finance: pure functions, no I/O
   app/          FastAPI: endpoints, database models, sign-in, PDFs, command-line tools
   migrations/   Alembic database migrations
-  tests/        790 tests: engine, API, PDFs, security, studies
+  tests/        808 tests: engine, API, PDFs, security, studies
 validation/     court data: download, extraction, analyses, backtest, recalibration
 web/src/        React + TypeScript dashboard
 docs/           assumptions, plans and results of every study, reports, the build log
@@ -285,7 +285,7 @@ docs/           assumptions, plans and results of every study, reports, the buil
 | **Shell** | `App.tsx` (sign-in gate, tabs, firm picker), `api.ts` (every request, the token, downloads), `session.ts` (who is signed in), `types.ts`, `format.ts`, `useFirmData.ts` |
 | **Sign-in and firms** | `SignIn`, `NewFirm`, `DownloadButton` |
 | **A firm** | `FirmPanel` (the header and sub-tabs), `KeyFigures`, `CovenantAlerts`, `LendingRange`, `Overview`, `Simulation`, `Histogram`, `RangeBars`, `StressTab`, `Tornado`, `ScreenTab`, `Concentration`, `ShareBars`, `Aging`, `CaseExplain`, `ImportTab` |
-| **Across firms** | `PublicData`, `PublicCharts`, `CompareCase`, `MdlTracker`, `DataRing` (data freshness and refresh), `AssumptionsPage` |
+| **Across firms** | `PublicData`, `PublicCharts`, `CompareCase`, `MdlTracker`, `DataRing` (data freshness and refresh), `AssumptionsPage`, `ProposeChange` (the edit grid) |
 | **Small pieces** | `SubTabs`, `StatCard`, `StatusBadge`, `UpdateNote` |
 
 ### 4.7 The court-data pipeline (`validation/`)
@@ -299,7 +299,7 @@ docs/           assumptions, plans and results of every study, reports, the buil
 
 ## 5. How it was checked
 
-- **790 automated tests,** run by GitHub Actions on every push, together with ruff, ESLint and the dashboard build. Each run builds its own test database, so nothing the app's users do can change a test result. Every engine module was checked against examples worked by hand.
+- **808 automated tests,** run by GitHub Actions on every push, together with ruff, ESLint and the dashboard build. Each run builds its own test database, so nothing the app's users do can change a test result. Every engine module was checked against examples worked by hand.
 - **Property-based tests** (Hypothesis) check rules that must always hold, on hundreds of random portfolios: credit is never negative, counted value never exceeds present value, and case order never changes the answer.
 - **Mutation checks:** I deliberately broke each new piece of logic and confirmed a test failed. A break that still passed meant a missing test, and I wrote it.
 - **Plans before results.** Every study committed its method and pass marks to Git before any results existed, with dated addenda for every later change:
@@ -359,7 +359,7 @@ The API documents itself at http://localhost:8000/docs.
 **Tests:**
 ```bash
 cd api && python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && cd ..
-python -m pytest                     # 790 tests; Postgres must be running
+python -m pytest                     # 808 tests; Postgres must be running
 ruff check api validation
 ```
 
@@ -385,7 +385,7 @@ ruff check api validation
 | **The model** | [borrowing_base.md](docs/borrowing_base.md) and its [plan](docs/borrowing_base_plan.md), [exact_covenant.md](docs/exact_covenant.md), [convergence.md](docs/convergence.md), [stress_tests.md](docs/stress_tests.md), [assumption_ranges.md](docs/assumption_ranges.md) and its [plan](docs/assumption_ranges_plan.md) |
 | **Court data** | [data_sources.md](docs/data_sources.md), validation [plan](docs/public_data_validation_plan.md) and [results](docs/public_data_validation.md), [part 2 plan](docs/public_data_validation_plan_2.md) and [results](docs/public_data_validation_2.md), [sensitivity](docs/public_data_sensitivity.md), [drivers](docs/public_data_drivers.md), [MDLs](docs/public_data_mdls.md), [re-valuation](docs/public_data_revaluation.md), [case studies](docs/case_studies.md) |
 | **Learning from it** | [backtest plan](docs/backtest_plan.md) and [results](docs/backtest.md), [recalibration plan](docs/recalibration_plan.md) and [results](docs/recalibration.md), [MDL tracker plan](docs/mdl_tracker_plan.md) |
-| **Features** | [screening.md](docs/screening.md), [per_case_view.md](docs/per_case_view.md), [case_import.md](docs/case_import.md), [security_plan.md](docs/security_plan.md), [sharing.md](docs/sharing.md) |
+| **Features** | [screening.md](docs/screening.md), [per_case_view.md](docs/per_case_view.md), [case_import.md](docs/case_import.md), [security_plan.md](docs/security_plan.md), [sharing.md](docs/sharing.md), [editable_assumptions.md](docs/editable_assumptions.md) |
 | **Studies** | [firm_study.md](docs/firm_study.md) and its [plan](docs/firm_study_plan.md) |
 | **Reports** | [model study](docs/model_study_report.pdf), [public data](docs/public_data_report.pdf), [sample firm PDFs](docs/samples/) |
 | **History** | [build_log.md](docs/build_log.md): the day-by-day record of what was built, what it showed, and why each decision was made |

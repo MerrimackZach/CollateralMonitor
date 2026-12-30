@@ -1,6 +1,8 @@
 import type {
   AgingReport,
+  AssumptionCell,
   AssumptionVersion,
+  CellEdit,
   LendingRange,
   ProposalReview,
   CaseExplanation,
@@ -188,6 +190,14 @@ export const listAssumptionVersions = () => get<AssumptionVersion[]>("/assumptio
 export const getProposalReview = (id: number) => get<ProposalReview>(`/assumptions/${id}/review`);
 export const decideVersion = (id: number, decision: "approve" | "reject", decided_by: string, reason: string) =>
   post<AssumptionVersion>(`/assumptions/${id}/${decision}`, { decided_by, reason });
+
+// Editable assumptions: a version's cells, a proposal made by typing new values, and withdrawing a proposal.
+export const getVersionCells = (id: number) => get<AssumptionCell[]>(`/assumptions/${id}/cells`);
+export const proposeEdit = (description: string, changes: CellEdit[]) =>
+  post<AssumptionVersion>("/assumptions/edits", { description, changes });
+export async function withdrawVersion(id: number): Promise<void> {
+  await request(`/assumptions/${id}`, { method: "DELETE" });
+}
 
 // A firm's safe, middle and aggressive borrowing base, and the 21 slider positions.
 export const getLendingRange = (id: number) => get<LendingRange>(`/firms/${id}/lending-range`);

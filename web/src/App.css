@@ -1466,6 +1466,64 @@ select {
   cursor: not-allowed;
 }
 
+/* Editable assumptions: the Propose button, the edit grid, and the proposer line with its Withdraw button. */
+.propose {
+  margin: 12px 0 4px;
+}
+
+.propose-open,
+.proposer-withdraw {
+  font: inherit;
+  padding: 6px 14px;
+  border: 1px solid #1d9bf0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.proposer-withdraw:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.propose-form {
+  max-width: 640px;
+}
+
+.propose-grid input {
+  width: 80px;
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  text-align: right;
+  background: transparent;
+  color: inherit;
+}
+
+.propose-grid input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.propose-was {
+  display: block;
+  font-size: 0.8rem;
+}
+
+.propose-changed td {
+  background: rgba(29, 155, 240, 0.12);
+}
+
+.proposer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
 /* The History table's Version column: the number and its "in force" tag stay on one line. */
 .version-cell {
   white-space: nowrap;

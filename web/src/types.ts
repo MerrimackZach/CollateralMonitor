@@ -455,7 +455,26 @@ export interface AssumptionVersion {
   decided_by: string | null;
   decided_at: string | null;
   reason: string | null;
+  proposed_by: string | null; // the account that proposed it from the dashboard
   in_force: boolean;
+}
+
+// One cell of a version (GET /assumptions/{id}/cells): text numbers, so nothing is rounded.
+export interface AssumptionCell {
+  case_type: string;
+  stage: string;
+  probability: string;
+  years: string;
+  measured_timing: boolean; // timing measured from court data: its years can't be typed in
+  edit: Record<string, { from: string; to: string }> | null;
+}
+
+// One change in a proposal (POST /assumptions/edits).
+export interface CellEdit {
+  case_type: string;
+  stage: string;
+  probability?: string;
+  years?: string;
 }
 
 // One firm under one set of assumptions (engine/review.py FirmFigures).
