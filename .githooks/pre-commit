@@ -1,0 +1,11 @@
+#!/bin/sh
+# Refuse to commit secrets or real case data (docs/security_plan.md).
+# Turn it on once per clone:  git config core.hooksPath .githooks
+blocked=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)\.env($|\.)|^data/private/' | grep -v -E '(^|/)\.env\.example$|^data/private/README\.md$')
+if [ -n "$blocked" ]; then
+  echo "Commit refused: these files may hold secrets or real case data:" >&2
+  echo "$blocked" | sed 's/^/  /' >&2
+  echo "Unstage them with: git restore --staged <file>" >&2
+  exit 1
+fi
+exit 0

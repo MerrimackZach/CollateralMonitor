@@ -5,6 +5,7 @@ named after the app's with "_test" added (monitor -> monitor_test), on the same 
 Each test run drops it, recreates it, runs every migration and seeds the demo firms, so the tests
 always start from a known state with version 1 of the assumptions in force, whatever has been
 approved or added in the app's own database. Set TEST_DATABASE_URL to use a different one.
+The password comes from the repo's .env file (docs/security_plan.md).
 
 Each test then runs inside a transaction that is rolled back.
 """
@@ -13,8 +14,11 @@ from pathlib import Path
 
 from sqlalchemy.engine import make_url
 
+from app.settings import database_url, load_env_file
+
 # This must run before anything imports app.database, which connects as soon as it is imported.
-_APP_URL = make_url(os.getenv("DATABASE_URL", "postgresql+psycopg://monitor:monitor@localhost:5432/monitor"))
+load_env_file()  # the repo's .env (docs/security_plan.md); CI sets DATABASE_URL instead
+_APP_URL = make_url(database_url())
 _TEST_URL = make_url(os.getenv("TEST_DATABASE_URL") or _APP_URL.set(database=f"{_APP_URL.database}_test"))
 if _TEST_URL.database == _APP_URL.database:
     raise RuntimeError("The test database must not be the app's database: the tests drop and rebuild it.")

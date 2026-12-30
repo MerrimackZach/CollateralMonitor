@@ -228,3 +228,11 @@ validation/raw/
 
 # MDL tracker refreshes write here; the committed results stay untouched
 validation/live/
+
+# Security (docs/security_plan.md): secrets and real data never go into Git.
+# .env is ignored above; these cover its variants, but keep the example.
+.env.*
+!.env.example
+# Real case files live in data/private/, which is ignored except for its README.
+data/private/*
+!data/private/README.md

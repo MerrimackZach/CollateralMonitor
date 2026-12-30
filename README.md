@@ -53,12 +53,16 @@ You need Docker Desktop and Node.js 22.12 or newer (the dashboard's build tool, 
 ```bash
 git clone https://github.com/MerrimackZach/CollateralMonitor.git
 cd CollateralMonitor
+cp .env.example .env                           # then set POSTGRES_PASSWORD in .env (see below)
+git config core.hooksPath .githooks            # turn on the hook that blocks secrets and real data
 docker compose up -d --build                   # Postgres + API; migrations run on start
 docker compose exec api python -m app.seed     # load the three demo firms
 cd web && npm ci && npm run dev                # dashboard at http://localhost:5173
 ```
 
 The API serves interactive documentation at http://localhost:8000/docs.
+
+**The database password** lives in `.env`, which Git ignores; make a strong one with `python -c "import secrets; print(secrets.token_urlsafe(24))"`. Docker Compose refuses to start without it, and every port is open to this computer only. See [docs/security_plan.md](docs/security_plan.md).
 
 ## Tests and CI
 
@@ -792,3 +796,15 @@ Track A (verification) is complete. Next is Track B: public court data sources a
 **Result:** losing Alpha's largest case would raise its breach chance from 19.7% to 28.2%; a typical mass tort moves it by about a tenth of a point.
 
 **Testing:** 709 passing tests.
+
+### Security step 1: local only, secrets out of Git
+
+**Goal:** Protect real case data before any arrives ([docs/security_plan.md](docs/security_plan.md)).
+
+**Done**
+- Postgres and the API are published on 127.0.0.1 only, so nothing else on the network can connect.
+- The database password moved from the code to an ignored `.env` file (`.env.example` shows the format). Compose refuses to start without one, and `app/settings.py` builds the URL with no default password.
+- `data/private/` is the only place for real files and is ignored by Git. A pre-commit hook refuses to commit `.env` files or private files.
+- `test_security_basics.py` fails on a public port, a password in tracked code, or a tracked secret or private file, and runs the real hook in a throwaway repo.
+
+**Testing:** 719 passing tests.
