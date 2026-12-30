@@ -1,0 +1,4 @@
+case_type,stage,filed_date,projected_fee,jurisdiction,reference,mdl_docket,fee_share,stage_date
+pi,discovery,2024-03-15,150000,NY,C-0001,,1,2025-01-10
+mass_tort,filed,2025-06-02,40000,TX,C-0002,2738,0.6667,
+class_action,settlement_talks,2022-11-30,2500000,CA,C-0003,,0.4,2026-05-01

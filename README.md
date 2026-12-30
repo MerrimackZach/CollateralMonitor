@@ -831,3 +831,15 @@ Track A (verification) is complete. Next is Track B: public court data sources a
 - **A clearer lockout message** after five failed sign-ins.
 
 **Testing:** 753 passing tests.
+
+### CSV import, step 1: the checker
+
+**Goal:** Let a firm load its cases from a spreadsheet, without ever taking in identifying information ([docs/case_import.md](docs/case_import.md)).
+
+**Done**
+- `app/case_import.py` checks a CSV and saves nothing. Only the template's columns are accepted, with flexible header spelling. Columns that look like client names, docket numbers or other identifying data are refused by name, and so are cells that look like docket numbers, emails, phone numbers or SSNs, wherever they appear.
+- A firm's own wording is understood ("Personal Injury", "Mediation", "$150,000", "66.67%", 3/15/2024), and its own stage names can be mapped.
+- Every problem is reported with its line and column. Duplicate references are errors; possible duplicates and stale cases are warnings.
+- A template: `docs/case_import_template.csv`.
+
+**Testing:** 776 passing tests.
