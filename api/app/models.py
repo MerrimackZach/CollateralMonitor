@@ -114,6 +114,23 @@ class Case(Base):
     firm: Mapped["Firm"] = relationship(back_populates="cases")
 
 
+class CaseDate(Base):
+    """A key date in a case: a trial, mediation, settlement conference, hearing or deadline (docs/key_dates.md).
+
+    Deleted with its case. The note is short and checked for identifying details, like the CSV import.
+    """
+
+    __tablename__ = "case_dates"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    case_id: Mapped[int] = mapped_column(ForeignKey("cases.id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(30))  # trial, mediation, settlement_conference, hearing, deadline, other
+    event_date: Mapped[date] = mapped_column(Date)
+    note: Mapped[str | None] = mapped_column(String(200))
+    created_by: Mapped[str | None] = mapped_column(String(254))  # the account that added it
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class MdlAssessment(Base):
     """An MDL's common-benefit assessment, where its court order is known.
 

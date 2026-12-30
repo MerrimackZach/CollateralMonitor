@@ -18,7 +18,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app import audit
-from app.models import AdvanceRate, Case, ConcentrationLimit, Facility, Firm, Valuation
+from app.models import AdvanceRate, Case, CaseDate, ConcentrationLimit, Facility, Firm, Valuation
 
 
 class PurgeError(Exception):
@@ -54,6 +54,7 @@ def purge_firm(session: Session, firm_id: int) -> PurgeCounts:
     case_ids = select(Case.id).where(Case.firm_id == firm_id)
     facility_ids = select(Facility.id).where(Facility.firm_id == firm_id)
     session.execute(delete(Valuation).where(Valuation.case_id.in_(case_ids)))
+    session.execute(delete(CaseDate).where(CaseDate.case_id.in_(case_ids)))
     session.execute(delete(Case).where(Case.firm_id == firm_id))
     session.execute(delete(AdvanceRate).where(AdvanceRate.facility_id.in_(facility_ids)))
     session.execute(delete(ConcentrationLimit).where(ConcentrationLimit.facility_id.in_(facility_ids)))

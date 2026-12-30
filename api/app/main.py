@@ -15,6 +15,7 @@ from app.concentration import router as concentration_router
 from app.dashboard import mount_dashboard
 from app.deps import SessionDep, get_firm_or_404
 from app.import_routes import router as import_router
+from app.key_dates import router as key_dates_router
 from app.lending_range import router as lending_range_router
 from app.mdl_tracker_routes import router as mdl_tracker_router
 from app.model_study_routes import router as model_study_router
@@ -67,6 +68,7 @@ app.include_router(screening_router, dependencies=PROTECTED)
 app.include_router(model_study_router, dependencies=PROTECTED)
 app.include_router(audit_router, dependencies=PROTECTED)
 app.include_router(import_router, dependencies=PROTECTED)
+app.include_router(key_dates_router, dependencies=PROTECTED)
 
 
 @app.get("/health")
