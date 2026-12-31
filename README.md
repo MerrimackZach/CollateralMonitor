@@ -50,7 +50,7 @@ The lender's questions are: what is the portfolio worth, how much can be lent ag
 
 ## 2. What the app does
 
-**For each firm**, a page with a covenant badge, five key figures and seven tabs:
+**For each firm**, a page with a covenant badge, five key figures and eight tabs:
 
 | Tab | What it shows |
 |---|---|
@@ -60,6 +60,7 @@ The lender's questions are: what is the portfolio worth, how much can be lent ag
 | **What if** | Screening: enter a case the firm might fund, and how much would be lent against it, and see what it does to the borrowing base, the caps, the covenants and the breach chance. Nothing is saved. |
 | **Concentration** | Value by state, MDL and case type against the caps, and the largest cases. **Explain** on a case builds its value step by step and shows how much the loan leans on it. **Compare** finds similar public court cases. |
 | **Aging** | How long cases have been open, by stage, and the oldest cases. |
+| **Key dates** | Trials, mediations, settlement conferences, hearings and deadlines per case, soonest first, flagged when coming up or passed, with each case's share of value so a trial on a big case stands out. |
 | **Import** | Load a firm's cases from a spreadsheet, checked line by line before anything is saved. |
 
 Each firm also gets a **one-page PDF summary** ([Alpha](docs/samples/demo-firm-alpha.pdf), [Bravo](docs/samples/demo-firm-bravo.pdf), [Charlie](docs/samples/demo-firm-charlie.pdf)).
@@ -225,7 +226,7 @@ api/
   engine/       the finance: pure functions, no I/O
   app/          FastAPI: endpoints, database models, sign-in, PDFs, command-line tools
   migrations/   Alembic database migrations
-  tests/        808 tests: engine, API, PDFs, security, studies
+  tests/        824 tests: engine, API, PDFs, security, studies
 validation/     court data: download, extraction, analyses, backtest, recalibration
 web/src/        React + TypeScript dashboard
 docs/           assumptions, plans and results of every study, reports, the build log
@@ -262,9 +263,9 @@ docs/           assumptions, plans and results of every study, reports, the buil
 
 | Area | Modules |
 |---|---|
-| **Setup** | `main.py` (the app and its routes), `dashboard.py` (serves the built dashboard, for sharing), `settings.py` (reads `.env`; no default secrets), `database.py`, `deps.py`, `models.py` (the 10 tables), `schemas.py` and `write_schemas.py` (reply and request shapes, with validation) |
+| **Setup** | `main.py` (the app and its routes), `dashboard.py` (serves the built dashboard, for sharing), `settings.py` (reads `.env`; no default secrets), `database.py`, `deps.py`, `models.py` (the 11 tables), `schemas.py` and `write_schemas.py` (reply and request shapes, with validation) |
 | **Data glue** | `services.py` (database rows to engine inputs), `assumptions.py` (versions in the database: propose, approve, reject, the version in force) |
-| **Firm endpoints** | `analytics.py` (valuation, borrowing base, covenant status, simulation), `concentration.py`, `aging.py`, `lending_range.py`, `stress_routes.py`, `sensitivity_routes.py`, `screening_routes.py`, `cases.py` (cases, and Explain), `writes.py` (create firms, change loans) |
+| **Firm endpoints** | `analytics.py` (valuation, borrowing base, covenant status, simulation), `concentration.py`, `aging.py`, `lending_range.py`, `stress_routes.py`, `sensitivity_routes.py`, `screening_routes.py`, `cases.py` (cases, and Explain), `key_dates.py` (trials, mediations and deadlines), `writes.py` (create firms, change loans) |
 | **Import** | `case_import.py` (the CSV checker), `import_routes.py` (check, then save every row or none) |
 | **Public data** | `public_data_routes.py`, `compare_routes.py`, `mdl_tracker_routes.py`, `pipeline.py` and `pipeline_routes.py` (the live refresh of court reports) |
 | **Assumptions** | `assumption_routes.py`, `proposal_review.py` |
@@ -272,10 +273,11 @@ docs/           assumptions, plans and results of every study, reports, the buil
 | **Reports** | `report.py` and `report_pdf.py` (the firm PDF), `public_data_content.py`, `public_data_charts.py` and `public_data_pdf.py`, `model_study_content.py`, `model_study_pdf.py` and `model_study_routes.py` |
 | **Data and studies** | `synthetic.py` (the case generator), `seed.py` (the demo firms), `firm_study.py` (the 300 firms), and printed summaries (`value_report.py`, `borrowing_report.py`, `simulation_report.py`, `convergence_report.py`, `exact_covenant_report.py`, `public_data_report.py`) |
 
-**The database's 10 tables:**
+**The database's 11 tables:**
 - `firms`, `facilities` (loans), `cases`, `advance_rates`, `concentration_limits` and `valuations` hold the portfolios;
 - `mdl_assessments` holds each MDL's common-benefit share;
 - `assumption_versions` keeps every set of assumptions, with who decided, when and why;
+- `case_dates` holds each case's key dates;
 - `users` and `audit_events` cover sign-in and the audit log.
 
 ### 4.6 The dashboard (`web/src/`)
@@ -284,7 +286,7 @@ docs/           assumptions, plans and results of every study, reports, the buil
 |---|---|
 | **Shell** | `App.tsx` (sign-in gate, tabs, firm picker), `api.ts` (every request, the token, downloads), `session.ts` (who is signed in), `types.ts`, `format.ts`, `useFirmData.ts` |
 | **Sign-in and firms** | `SignIn`, `NewFirm`, `DownloadButton` |
-| **A firm** | `FirmPanel` (the header and sub-tabs), `KeyFigures`, `CovenantAlerts`, `LendingRange`, `Overview`, `Simulation`, `Histogram`, `RangeBars`, `StressTab`, `Tornado`, `ScreenTab`, `Concentration`, `ShareBars`, `Aging`, `CaseExplain`, `ImportTab` |
+| **A firm** | `FirmPanel` (the header and sub-tabs), `KeyFigures`, `CovenantAlerts`, `LendingRange`, `Overview`, `Simulation`, `Histogram`, `RangeBars`, `StressTab`, `Tornado`, `ScreenTab`, `Concentration`, `ShareBars`, `Aging`, `CaseExplain`, `KeyDates` (the tab and the Summary box), `ImportTab` |
 | **Across firms** | `PublicData`, `PublicCharts`, `CompareCase`, `MdlTracker`, `DataRing` (data freshness and refresh), `AssumptionsPage`, `ProposeChange` (the edit grid) |
 | **Small pieces** | `SubTabs`, `StatCard`, `StatusBadge`, `UpdateNote` |
 
@@ -299,7 +301,7 @@ docs/           assumptions, plans and results of every study, reports, the buil
 
 ## 5. How it was checked
 
-- **808 automated tests,** run by GitHub Actions on every push, together with ruff, ESLint and the dashboard build. Each run builds its own test database, so nothing the app's users do can change a test result. Every engine module was checked against examples worked by hand.
+- **824 automated tests,** run by GitHub Actions on every push, together with ruff, ESLint and the dashboard build. Each run builds its own test database, so nothing the app's users do can change a test result. Every engine module was checked against examples worked by hand.
 - **Property-based tests** (Hypothesis) check rules that must always hold, on hundreds of random portfolios: credit is never negative, counted value never exceeds present value, and case order never changes the answer.
 - **Mutation checks:** I deliberately broke each new piece of logic and confirmed a test failed. A break that still passed meant a missing test, and I wrote it.
 - **Plans before results.** Every study committed its method and pass marks to Git before any results existed, with dated addenda for every later change:
@@ -332,7 +334,7 @@ Built before any real case data is loaded ([docs/security_plan.md](docs/security
   - signed tokens expire after 8 hours;
   - a new password cancels old tokens;
   - five failed attempts pause sign-in;
-  - a test checks that all 38 protected endpoints refuse requests without a token.
+  - a test checks that all 44 protected endpoints refuse requests without a token.
 - **Isolation:** analysts see their own firms plus the read-only demo firms. Anyone else's firm answers 404, exactly like a firm that doesn't exist. Approving assumptions is admin-only.
 - **Audit log:** every firm read or change (allowed or denied), every sign-in and every deletion.
 - **Import checks:** columns like client names or docket numbers are refused by name, and docket numbers, emails, phone numbers and SSNs are refused in any cell ([docs/case_import.md](docs/case_import.md)).
@@ -359,7 +361,7 @@ The API documents itself at http://localhost:8000/docs.
 **Tests:**
 ```bash
 cd api && python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && cd ..
-python -m pytest                     # 808 tests; Postgres must be running
+python -m pytest                     # 824 tests; Postgres must be running
 ruff check api validation
 ```
 
@@ -369,6 +371,7 @@ ruff check api validation
 |---|---|
 | `app.users create EMAIL [--role admin]` | Make an account (asks for the password twice). Also `list`, `disable`, `enable`, `set-password`. |
 | `app.audit [--firm ID] [--user EMAIL]` | Read the audit log. |
+| `app.key_dates demo` | Add sample key dates to the demo firms, relative to today. |
 | `app.firm_purge ID [--yes]` | Delete everything for a firm (a dry run without `--yes`). |
 | `app.firm_study` | Rerun the 300-firm study (about 90 seconds). |
 | `app.model_study_pdf`, `app.public_data_pdf` | Regenerate the reports in `docs/`. |
@@ -385,7 +388,7 @@ ruff check api validation
 | **The model** | [borrowing_base.md](docs/borrowing_base.md) and its [plan](docs/borrowing_base_plan.md), [exact_covenant.md](docs/exact_covenant.md), [convergence.md](docs/convergence.md), [stress_tests.md](docs/stress_tests.md), [assumption_ranges.md](docs/assumption_ranges.md) and its [plan](docs/assumption_ranges_plan.md) |
 | **Court data** | [data_sources.md](docs/data_sources.md), validation [plan](docs/public_data_validation_plan.md) and [results](docs/public_data_validation.md), [part 2 plan](docs/public_data_validation_plan_2.md) and [results](docs/public_data_validation_2.md), [sensitivity](docs/public_data_sensitivity.md), [drivers](docs/public_data_drivers.md), [MDLs](docs/public_data_mdls.md), [re-valuation](docs/public_data_revaluation.md), [case studies](docs/case_studies.md) |
 | **Learning from it** | [backtest plan](docs/backtest_plan.md) and [results](docs/backtest.md), [recalibration plan](docs/recalibration_plan.md) and [results](docs/recalibration.md), [MDL tracker plan](docs/mdl_tracker_plan.md) |
-| **Features** | [screening.md](docs/screening.md), [per_case_view.md](docs/per_case_view.md), [case_import.md](docs/case_import.md), [security_plan.md](docs/security_plan.md), [sharing.md](docs/sharing.md), [editable_assumptions.md](docs/editable_assumptions.md) |
+| **Features** | [screening.md](docs/screening.md), [per_case_view.md](docs/per_case_view.md), [case_import.md](docs/case_import.md), [security_plan.md](docs/security_plan.md), [sharing.md](docs/sharing.md), [editable_assumptions.md](docs/editable_assumptions.md), [key_dates.md](docs/key_dates.md) |
 | **Studies** | [firm_study.md](docs/firm_study.md) and its [plan](docs/firm_study_plan.md) |
 | **Reports** | [model study](docs/model_study_report.pdf), [public data](docs/public_data_report.pdf), [sample firm PDFs](docs/samples/) |
 | **History** | [build_log.md](docs/build_log.md): the day-by-day record of what was built, what it showed, and why each decision was made |

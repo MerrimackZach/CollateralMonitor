@@ -24,6 +24,11 @@ Every date gets a **status** against the as-of date:
 
 And every date carries its case's **share of the firm's present value**, under the assumptions in force. A case worth **5% or more** is **high impact**. The firm's summary counts high-impact cases with a date in the next 30 days.
 
+## On the dashboard
+
+- **Key dates tab** on each firm: every date, soonest first, with its status, whether it's high impact, its case and that case's share of value. For firms you may change, a form adds a date (cases listed largest first) and each row can be deleted.
+- **Summary tab:** a "Key dates needing attention" box appears when anything is in the next 30 days or has passed, with the first few dates and a link to the full list.
+
 ## Rules
 
 - Dates may be entered from 2 years back to 10 years ahead.

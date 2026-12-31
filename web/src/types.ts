@@ -773,3 +773,48 @@ export interface ImportResult {
   warnings: ImportIssue[];
   preview: ImportPreviewRow[];
 }
+
+// A firm's case as GET /firms/{id}/cases returns it: used to pick a case for a key date.
+export interface FirmCase {
+  id: number;
+  case_type: string;
+  stage: string;
+  filed_date: string;
+  projected_fee: string;
+  jurisdiction: string;
+  mdl_docket: string | null;
+  fee_share: string;
+  reference: string | null;
+  stage_date: string | null;
+}
+
+// Key dates (GET /firms/{id}/key-dates, docs/key_dates.md).
+export type KeyDateStatus = "past" | "soon" | "later";
+
+export interface KeyDate {
+  id: number;
+  case_id: number;
+  reference: string | null;
+  case_type: string;
+  stage: string;
+  kind: string;
+  kind_label: string;
+  event_date: string;
+  note: string | null;
+  days_away: number; // negative once the date has passed
+  status: KeyDateStatus;
+  share_of_value: number; // the case's share of the firm's present value
+  high_impact: boolean;
+}
+
+export interface KeyDates {
+  firm_id: number;
+  as_of: string;
+  soon_days: number;
+  high_impact_share: number;
+  past: number;
+  soon: number;
+  later: number;
+  high_impact_soon: number;
+  dates: KeyDate[];
+}

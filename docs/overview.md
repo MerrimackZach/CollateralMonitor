@@ -50,7 +50,7 @@ For example, Alpha's largest case: $4,383,002 × 40% (a co-counsel split) × 60%
 
 ## How I know it's right
 
-- **808 automated tests,** run on every push by GitHub Actions. Every engine module was checked against examples worked by hand.
+- **824 automated tests,** run on every push by GitHub Actions. Every engine module was checked against examples worked by hand.
 - **Property-based tests** (Hypothesis) check rules that must always hold on hundreds of random portfolios: available credit is never negative; counted value never exceeds present value; case order never changes the answer.
 - **Mutation checks:** I deliberately broke each new piece of logic and confirmed a test failed. A broken version that still passed meant a missing test, and I wrote it.
 - **Plans before results.** Every study (public-data validation, backtest, recalibration, borrowing-base changes, assumption ranges, the 300-firm study) had its method and pass marks committed to Git before any results, with dated addenda for every later change. The results couldn't be tuned to pass.
@@ -82,7 +82,7 @@ For example, Alpha's largest case: $4,383,002 × 40% (a co-counsel split) × 60%
 Built before any real data arrives ([security_plan.md](security_plan.md)):
 - **Local only:** the database and API listen on this computer only.
 - **Secrets:** the passwords and keys live in `.env`. A pre-commit hook and tests stop secrets or private files from reaching Git.
-- **Sign-in:** passwords stored only as scrypt hashes, 8-hour signed tokens on all 38 protected endpoints (a test checks every one), and a sign-in limit.
+- **Sign-in:** passwords stored only as scrypt hashes, 8-hour signed tokens on all 44 protected endpoints (a test checks every one), and a sign-in limit.
 - **Isolation:** per-firm, proven by tests that one analyst can't read another's firms.
 - **An audit log** of every firm read or change, every sign-in and every deletion.
 - **Deletion:** one command deletes everything for a firm on request.
@@ -91,8 +91,8 @@ Built before any real data arrives ([security_plan.md](security_plan.md)):
 
 | | |
 |---|---|
-| Automated tests | 808 |
-| API endpoints | 40 (38 need a sign-in) |
+| Automated tests | 824 |
+| API endpoints | 46 (44 need a sign-in) |
 | Simulated futures per run | 10,000 |
 | Federal cases behind the validation | 355,243 (and 417,678 in the comparable-cases file) |
 | Synthetic firms in the risk study | 300 |

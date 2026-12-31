@@ -9,6 +9,7 @@ import { CaseExplain } from "./CaseExplain";
 import { Concentration } from "./Concentration";
 import { CovenantAlerts } from "./CovenantAlerts";
 import { ImportTab } from "./ImportTab";
+import { KeyDatesTab, UpcomingDates } from "./KeyDates";
 import { KeyFigures } from "./KeyFigures";
 import { LendingRange } from "./LendingRange";
 import { Overview } from "./Overview";
@@ -18,7 +19,7 @@ import { StressTab } from "./StressTab";
 import { SubTabs } from "./SubTabs";
 import type { CaseSeed, CompareHandler, ExplainHandler } from "../types";
 
-type FirmView = "summary" | "risk" | "stress" | "whatif" | "concentration" | "aging" | "import";
+type FirmView = "summary" | "risk" | "stress" | "whatif" | "concentration" | "aging" | "keydates" | "import";
 const FIRM_VIEWS: { id: FirmView; label: string }[] = [
   { id: "summary", label: "Summary" },
   { id: "risk", label: "Risk" },
@@ -26,6 +27,7 @@ const FIRM_VIEWS: { id: FirmView; label: string }[] = [
   { id: "whatif", label: "What if" },
   { id: "concentration", label: "Concentration" },
   { id: "aging", label: "Aging" },
+  { id: "keydates", label: "Key dates" },
   { id: "import", label: "Import" }, // shown only for firms the user may change
 ];
 
@@ -109,6 +111,7 @@ export function FirmPanel({
 
       <SubTabs label="Firm views" tabs={views} value={current} onChange={setView} />
 
+      {current === "summary" && <UpcomingDates firmId={firmId} onSeeAll={() => setView("keydates")} />}
       {current === "summary" && facility !== null && <LendingRange firmId={firmId} />}
       {current === "summary" && status.data && <CovenantAlerts data={status.data} />}
       {current === "risk" && (
@@ -140,6 +143,7 @@ export function FirmPanel({
       )}
       {current === "concentration" && <Concentration firmId={firmId} onCompare={compare} onExplain={explain} />}
       {current === "aging" && <Aging firmId={firmId} onCompare={compare} onExplain={explain} />}
+      {current === "keydates" && <KeyDatesTab key={firmId} firmId={firmId} canChange={canChange} />}
       {current === "import" && <ImportTab key={firmId} firmId={firmId} onImported={() => setReload((n) => n + 1)} />}
     </>
   );

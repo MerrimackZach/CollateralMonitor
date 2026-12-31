@@ -3,6 +3,9 @@ import type {
   AssumptionCell,
   AssumptionVersion,
   CellEdit,
+  FirmCase,
+  KeyDate,
+  KeyDates,
   LendingRange,
   ProposalReview,
   CaseExplanation,
@@ -201,6 +204,15 @@ export async function withdrawVersion(id: number): Promise<void> {
 
 // A firm's safe, middle and aggressive borrowing base, and the 21 slider positions.
 export const getLendingRange = (id: number) => get<LendingRange>(`/firms/${id}/lending-range`);
+
+// A firm's cases, and its key dates (docs/key_dates.md).
+export const getCases = (id: number) => get<FirmCase[]>(`/firms/${id}/cases`);
+export const getKeyDates = (id: number) => get<KeyDates>(`/firms/${id}/key-dates`);
+export const addKeyDate = (firmId: number, caseId: number, body: { kind: string; event_date: string; note: string }) =>
+  post<KeyDate>(`/firms/${firmId}/cases/${caseId}/key-dates`, body);
+export async function deleteKeyDate(firmId: number, dateId: number): Promise<void> {
+  await request(`/firms/${firmId}/key-dates/${dateId}`, { method: "DELETE" });
+}
 
 // Stress tests and one-at-a-time sensitivity for a firm (docs/stress_tests.md).
 export const getStressTests = (id: number) => get<StressReport>(`/firms/${id}/stress-tests`);

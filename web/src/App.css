@@ -1669,3 +1669,111 @@ select {
   border: 1px solid currentColor;
   opacity: 0.8;
 }
+
+/* Key dates (docs/key_dates.md): status pills, the Summary box, the table and the add form. */
+.date-status {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.date-status.past {
+  background: rgba(245, 158, 11, 0.18);
+  color: #b45309;
+}
+
+.date-status.soon {
+  background: rgba(29, 155, 240, 0.16);
+  color: #1d6fb8;
+}
+
+.date-status.later {
+  background: rgba(107, 114, 128, 0.16);
+  color: #4b5563;
+}
+
+.date-status.high {
+  background: rgba(239, 68, 68, 0.16);
+  color: #b91c1c;
+}
+
+.upcoming-dates {
+  margin: 12px 0 20px;
+}
+
+.upcoming-list {
+  margin: 8px 0;
+  padding-left: 18px;
+  line-height: 1.8;
+}
+
+.link-button {
+  font: inherit;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #1d9bf0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.key-date-past td {
+  opacity: 0.85;
+}
+
+.key-date-form {
+  margin-top: 20px;
+}
+
+.key-date-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.key-date-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+.key-date-fields select,
+.key-date-fields input {
+  font: inherit;
+  padding: 5px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+}
+
+.key-date-note {
+  flex: 1 1 260px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .date-status.past {
+    color: #fbbf24;
+  }
+
+  .date-status.soon {
+    color: #60a5fa;
+  }
+
+  .date-status.later {
+    color: #9ca3af;
+  }
+
+  .date-status.high {
+    color: #f87171;
+  }
+
+  .link-button {
+    color: #60a5fa;
+  }
+}
